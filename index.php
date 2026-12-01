@@ -1,0 +1,299 @@
+<?php
+require_once __DIR__ . '/common/catalogue-photo.php';
+$title = 'Unicorn Technoflex | Custom Metal Components';
+$description = 'Unicorn Technoflex reviews custom metal component enquiries across investment casting, sand casting, forging and machining.';
+$canonicalPath = '';
+$base = '';
+$common = __DIR__ . '/common/';
+?>
+<!doctype html>
+<html lang="en">
+<?php require $common . 'head.php'; ?>
+<body id="top" data-root="<?= $base ?>">
+  <?php require $common . 'header.php'; ?>
+  <main>
+      <section class="hero grid-paper" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Unicorn Technoflex · Gujarat, India</span>
+            <h1>Custom Metal<br>
+              <span class="outline">Components</span>
+              <br>to Your <span class="accent">Drawing.</span>
+            </h1>
+            <p>Unicorn Technoflex works across investment casting, sand casting, forging and machining. Share your component drawing, material specification and expected quantity for a manufacturing review.</p>
+            <div class="hero-actions">
+              <a class="btn btn-orange" href="request-quote.php">Request a Quote <b>↗</b>
+              </a>
+              <a class="btn btn-outline" href="#processes">Explore Our Capabilities <b>↘</b>
+              </a>
+            </div>
+          </div>
+          <figure class="hero-photo"><img src="https://www.unicorntechnoflex.com/images/unicoentechnoflexindia.jpg" alt="Unicorn Technoflex"></figure>
+        </div>
+      </section>
+      <div class="ticker">
+        <div class="ticker-track" aria-hidden="true">
+          <span>Investment Casting</span>
+          <b>◆</b>
+          <span>Sand Casting</span>
+          <b>◆</b>
+          <span>Forging</span>
+          <b>◆</b>
+          <span>Machining</span>
+          <b>◆</b>
+          <span>Investment Casting</span>
+          <b>◆</b>
+          <span>Sand Casting</span>
+          <b>◆</b>
+          <span>Forging</span>
+          <b>◆</b>
+          <span>Machining</span>
+          <b>◆</b>
+        </div>
+      </div>
+      <section class="hero grid-paper" id="processes">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Manufacturing processes</span>
+              <h2>Four routes. <em>One drawing-led review.</em>
+              </h2>
+            </div>
+            <p>Choose a process to see which drawing, material and quantity details to include in your enquiry.</p>
+          </div>
+          <div class="feature-grid process-cards">
+            <a class="feature-card" href="processes/investment-casting.php">
+              
+              <div class="feature-copy">
+                <span class="card-number">01</span>
+                <h3>Investment Casting</h3>
+                <p>Complex shapes and detailed components, reviewed against your drawing and specification.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="processes/sand-casting.php">
+              
+              <div class="feature-copy">
+                <span class="card-number">02</span>
+                <h3>Sand Casting</h3>
+                <p>Casting routes and moulding methods are confirmed against the component and current supply scope.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="processes/forging.php">
+              
+              <div class="feature-copy">
+                <span class="card-number">03</span>
+                <h3>Forging</h3>
+                <p>Forged blanks and finished components, with tooling and operations confirmed per enquiry.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="processes/machining.php">
+              
+              <div class="feature-copy">
+                <span class="card-number">04</span>
+                <h3>Machining</h3>
+                <p>Machining requirements reviewed around the finished drawing, fits and inspection plan.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="section section-dark" id="products">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Product catalogue</span>
+              <h2>Components for <em>industrial work.</em>
+              </h2>
+            </div>
+            <p>Select a component family to prepare a quotation request.</p>
+          </div>
+          <div class="feature-grid product-grid">
+            <a class="feature-card" href="products/camlock-couplings.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('camlock-couplings') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">01</span>
+                <h3>Camlock Couplings</h3>
+                <p>Specify the mating connection, coupling size and service medium.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/hydrant-valves.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('hydrant-valves') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">02</span>
+                <h3>Hydrant Valves</h3>
+                <p>Include the inlet and outlet interfaces and required testing.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/forged-flanges.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('forged-flanges') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">03</span>
+                <h3>Forged Flanges</h3>
+                <p>Share the flange drawing, bolt pattern and material requirement.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/boiler-parts.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('boiler-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">04</span>
+                <h3>Boiler Parts</h3>
+                <p>Identify the assembly, service conditions and inspection requirements.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/pump-casting-parts.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('pump-casting-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">05</span>
+                <h3>Pump Casting Parts</h3>
+                <p>Mark mating faces, passages and machined features on the drawing.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/valve-casting-parts.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('valve-casting-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">06</span>
+                <h3>Valve Casting Parts</h3>
+                <p>Specify the body geometry, seating interfaces and required checks.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/forged-rings-bushes-washers.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('forged-rings-bushes-washers') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">07</span>
+                <h3>Forged Rings, Bushes &amp; Washers</h3>
+                <p>Provide inner and outer diameters, thickness and machining allowances.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/fabricated-parts.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('fabricated-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">08</span>
+                <h3>Fabricated Parts</h3>
+                <p>Share the assembly drawing, joint details and finishing requirements.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+            <a class="feature-card" href="products/machined-parts.php">
+              <img class="catalogue-photo" src="<?= cataloguePhoto('machined-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
+              <div class="feature-copy">
+                <span class="card-number">09</span>
+                <h3>Machined Parts</h3>
+                <p>Mark the datum surfaces, critical fits and surface finish.</p>
+                <span class="card-arrow">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="section section-paper">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">From drawing to production</span>
+              <h2>A clear path from <em>enquiry to approval.</em>
+              </h2>
+            </div>
+            <p>Review the drawing and sample requirements before agreeing the production schedule.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span>01</span>
+              <h3>Enquiry</h3>
+              <p>Share the component drawing, revision, material and expected quantities.</p>
+            </article>
+            <article class="step-card">
+              <span>02</span>
+              <h3>Drawing review</h3>
+              <p>Feasibility and process options are reviewed against the supplied details.</p>
+            </article>
+            <article class="step-card">
+              <span>03</span>
+              <h3>Sample plan</h3>
+              <p>Agree tooling, sample timing and inspection needs before development.</p>
+            </article>
+            <article class="step-card">
+              <span>04</span>
+              <h3>Sample approval</h3>
+              <p>Review sample results and confirm any required changes.</p>
+            </article>
+            <article class="step-card">
+              <span>05</span>
+              <h3>Production</h3>
+              <p>Confirm production schedule after approval and scope agreement.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container split-feature">
+          <div>
+            <div class="check-panel"><span class="eyebrow">Inspection planning</span><h3>Which features control acceptance?</h3><p>Mark critical bores, mating faces and datums on the drawing so the inspection scope reflects how the part fits into your assembly.</p></div>
+          </div>
+          <div class="split-copy">
+            <span class="eyebrow">Quality &amp; inspection</span>
+            <h2>Clear checks.<br>
+              <em>Useful records.</em>
+            </h2>
+            <p>Share the dimensions and characteristics you need inspected. We review the measurement method, reporting format and inspection stage with your enquiry.</p>
+            <ul class="check-list">
+              <li>Inspection scope confirmed against drawing</li>
+              <li>Measurement instruments listed from current records</li>
+              <li>Certificates shown only with current scope and site details</li>
+            </ul>
+            <a class="btn btn-outline" href="quality/quality-inspection.php">Explore quality pages <b>↗</b>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="section section-paper" id="industries">
+        <div class="container market-layout">
+          <div class="market-copy">
+            <span class="eyebrow">Industries we serve</span>
+            <h2>Parts shaped for<br>
+              <em>real applications.</em>
+            </h2>
+            <p>Choose your application to see which operating conditions and mating interfaces to include with your drawing.</p>
+            <a class="btn btn-outline" href="industries/automotive.php">See industries <b>↗</b>
+            </a>
+          </div>
+          <div class="market-list">
+            <a class="market-chip" href="industries/agricultural-equipment.php">
+              <span>01</span>Agricultural Equipment<b>↗</b>
+            </a>
+            <a class="market-chip" href="industries/automotive.php">
+              <span>02</span>Automotive<b>↗</b>
+            </a>
+            <a class="market-chip" href="industries/pumps-valves-industrial-equipment.php">
+              <span>03</span>Pumps, Valves &amp; Industrial Equipment<b>↗</b>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="bottom-cta">
+        <div class="container bottom-cta-inner">
+          <div>
+            <span class="eyebrow">Have a component drawing?</span>
+            <h2>Share the spec.<br>
+              <em>Start a review.</em>
+            </h2>
+            <p>Include drawing revision, material, expected quantity, finish requirements and delivery destination.</p>
+          </div>
+          <a class="btn btn-orange" href="request-quote.php">Request a Quote <b>↗</b>
+          </a>
+        </div>
+      </section>
+    </main>
+  <?php require $common . 'footer.php'; ?>
+</body>
+</html>

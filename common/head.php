@@ -1,0 +1,25 @@
+<?php
+$siteUrl = 'https://unicorntechnoflex.com';
+$pageUrl = $siteUrl . '/' . $canonicalPath;
+?>
+<head>
+    <link rel="canonical" href="<?= htmlspecialchars($pageUrl, ENT_QUOTES) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Unicorn Technoflex">
+    <meta property="og:title" content="<?= htmlspecialchars($title, ENT_QUOTES) ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($description, ENT_QUOTES) ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($pageUrl, ENT_QUOTES) ?>">
+    <meta property="og:image" content="<?= $siteUrl ?>/assets/img/unicornlogo.png">
+    <meta name="twitter:card" content="summary">
+    <?php if ($canonicalPath === ''): ?>
+    <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'Organization','name'=>'Unicorn Technoflex','url'=>$siteUrl,'logo'=>$siteUrl.'/assets/img/unicornlogo.png'], JSON_UNESCAPED_SLASHES) ?></script>
+    <?php endif; ?>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="theme-color" content="#ff5a1f">
+    <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="icon" href="<?= $base ?>assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
+    <script src="<?= $base ?>assets/js/main.js" defer></script>
+  </head>

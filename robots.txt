@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /common/
+Sitemap: https://unicorntechnoflex.com/sitemap.xml

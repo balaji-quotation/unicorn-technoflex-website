@@ -1,0 +1,18 @@
+<?php
+$title = 'Forged Flanges | Unicorn Technoflex';
+$description = 'A flange drawing should show how the part mates, seals and fastens.';
+$canonicalPath = 'products/forged-flanges.php';
+$base = '../';
+$common = __DIR__ . '/../common/';
+?>
+<!doctype html>
+<html lang="en">
+<?php require $common . 'head.php'; ?>
+<body id="top" data-root="<?= $base ?>">
+  <?php require $common . 'header.php'; ?>
+  <main>
+<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Forged Flanges</div><span class="eyebrow">Product specifications</span><h1>Forged Flanges</h1><p>A flange drawing should show how the part mates, seals and fastens. Identify the facing detail and whether you need a blank or a fully machined flange.</p></div></section><section class="section section-paper"><div class="container split-section"><div class="section-heading"><h2>What to send for a quote</h2></div><div class="check-panel"><ul class="check-list"><li>Flange drawing or applicable standard and designation</li><li>Bore, bolt circle and facing detail</li><li>Material grade and heat treatment</li><li>Inspection documents and order quantity</li></ul><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a></div></div></section>
+</main>
+  <?php require $common . 'footer.php'; ?>
+</body>
+</html>
