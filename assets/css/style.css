@@ -1550,3 +1550,12 @@ button,input,textarea,select {
 .whatsapp-panel textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; resize: vertical; }
 .whatsapp-panel button { padding: 12px; background: #087443; color: white; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
 @media print { .whatsapp-widget { display: none; } }
+
+.whatsapp-panel [hidden] { display: none; }
+.enquiry-log { display: grid; gap: 8px; max-height: min(30dvh, 240px); overflow: auto; }
+.enquiry-log p { margin: 0; padding: 10px; background: #f3f1ec; border-radius: 8px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.enquiry-log .buyer-reply { background: #e2f2e8; justify-self: end; }
+.enquiry-answer { display: grid; gap: 6px; }
+.enquiry-answer input { min-width: 0; width: 100%; padding: 9px; border: 1px solid #777; border-radius: 4px; font: inherit; }
+.enquiry-review button { width: 100%; }
+.whatsapp-panel a { text-decoration: underline; font-size: 14px; }
