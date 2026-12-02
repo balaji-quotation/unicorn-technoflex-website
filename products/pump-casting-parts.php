@@ -4,6 +4,10 @@ $description = 'For a pump housing or related casting, send views of the interna
 $canonicalPath = 'products/pump-casting-parts.php';
 $base = '../';
 $common = __DIR__ . '/../common/';
+$productName = 'Pump Casting Parts';
+$applicationTitle = 'Cast housings and covers for pumps';
+$applicationText = 'A pump casing directs fluid through the pump. Its cover, joint faces and locating bores must fit the adjoining components. Section views help explain the shape of passages hidden inside the casting.';
+$supplyDetails = 'For a raw casting, show machining stock on faces and bores. For a finished housing, specify the reference faces, bore alignment, gasket areas and any leak-test acceptance criteria.';
 ?>
 <!doctype html>
 <html lang="en">
@@ -11,7 +15,9 @@ $common = __DIR__ . '/../common/';
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main>
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Pump Casting Parts</div><span class="eyebrow">Product specifications</span><h1>Pump Casting Parts</h1><p>For a pump housing or related casting, send views of the internal passages as well as the outside profile. Mark the faces and bores that locate the casting in the assembly.</p></div></section><section class="section section-paper"><div class="container split-section"><div class="section-heading"><h2>What to send for a quote</h2></div><div class="check-panel"><ul class="check-list"><li>Section views and mating part details</li><li>Fluid exposure and material grade</li><li>Critical bores, sealing faces and machining allowances</li><li>Leak test or inspection criteria</li></ul><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a></div></div></section>
+<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Pump Casting Parts</div><span class="eyebrow">Product specifications</span><h1>Pump Casting Parts</h1><p>For a pump housing or related casting, send views of the internal passages as well as the outside profile. Mark the faces and bores that locate the casting in the assembly.</p></div></section>
+    <?php require $common . 'product-gallery.php'; ?>
+    <section class="section section-paper"><div class="container split-section"><div class="section-heading"><h2>What to send for a quote</h2></div><div class="check-panel"><ul class="check-list"><li>Section views and mating part details</li><li>Fluid exposure and material grade</li><li>Critical bores, sealing faces and machining allowances</li><li>Leak test or inspection criteria</li></ul><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a></div></div></section>
 </main>
   <?php require $common . 'footer.php'; ?>
 </body>
