@@ -1701,10 +1701,18 @@ html:has(.product-preview[open]) { overflow: hidden; }
 .footer a:focus-visible { outline: 2px solid #fa8f2f; outline-offset: 3px; }
 .footer .btn-orange { background: #fa8f2f; color: #191713; }
 
-.footer h3.footer-contact-heading { margin: 22px 0 10px; font-size: 23px; }
-.footer-contact-heading span { color: #fa8f2f; }
 .footer-contact { margin-top: 0; }
 .footer-contact a { display: flex; align-items: baseline; gap: 9px; }
 .footer-contact svg { flex: none; align-self: flex-start; margin-top: 2px; color: #fa8f2f; }
 .footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 16px; font-size: 14px; }
 .footer-social b { display: inline-block; background: #d5d1c8; color: #191713; border-radius: 2px; padding: 0 3px; font: bold 14px/17px sans-serif; }
+
+.footer-identity { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 32px; padding-bottom: 22px; margin-bottom: 26px; border-bottom: 1px solid #403e38; }
+.footer-identity p { margin: 0; max-width: 38ch; }
+.footer .footer-title { margin: 0 0 16px; color: #fff; font: 700 22px/1.2 var(--body); letter-spacing: -.02em; text-transform: none; }
+.footer .footer-title::after { content: "."; color: #fa8f2f; }
+.footer-links .footer-title { margin-bottom: 7px; }
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-identity { align-items: flex-start; flex-direction: column; }
+}
