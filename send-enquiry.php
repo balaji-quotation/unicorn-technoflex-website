@@ -33,10 +33,47 @@ if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
 $body .= "--$boundary--\r\n";
 $headers = ['MIME-Version'=>'1.0','Content-Type'=>'multipart/mixed; boundary="'.$boundary.'"','Reply-To'=>$email];
 $subject = $chat ? 'Website chat enquiry | Unicorn Technoflex' : 'Component quotation enquiry';
-if (!function_exists('mail') || !@mail($recipient, $subject, $body, $headers)) stopRequest(503, 'Email submission failed. Please use WhatsApp or try again later.');
 if ($chat) {
+    $password = getenv('UNICORN_SMTP_PASSWORD');
+    $localSecret = '/Applications/MAMP/conf/unicorn-chat-smtp.secret';
+    if (!$password && is_readable($localSecret)) {
+        $password = rtrim((string) file_get_contents($localSecret), "\r\n");
+    }
+    if (!$password || !function_exists('curl_init')) {
+        stopRequest(503, 'Email service is not configured.');
+    }
+
+    $message = fopen('php://temp', 'w+b');
+    fwrite($message, "From: Unicorn Technoflex <$recipient>\r\nTo: <$recipient>\r\nSubject: $subject\r\n");
+    fwrite($message, 'Date: ' . date(DATE_RFC2822) . "\r\n");
+    foreach ($headers as $key => $value) {
+        fwrite($message, "$key: $value\r\n");
+    }
+    fwrite($message, "\r\n" . $body);
+    rewind($message);
+
+    $smtp = curl_init('smtps://mail.unicorntechnoflex.com:465');
+    curl_setopt_array($smtp, [
+        CURLOPT_USERNAME => $recipient,
+        CURLOPT_PASSWORD => $password,
+        CURLOPT_MAIL_FROM => '<' . $recipient . '>',
+        CURLOPT_MAIL_RCPT => ['<' . $recipient . '>'],
+        CURLOPT_UPLOAD => true,
+        CURLOPT_INFILE => $message,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 30,
+    ]);
+    $sent = curl_exec($smtp);
+    $reply = curl_getinfo($smtp, CURLINFO_RESPONSE_CODE);
+    if ($sent === false || $reply !== 250) {
+        error_log(sprintf('Chat SMTP failed (curl %d, SMTP %d)', curl_errno($smtp), $reply));
+        stopRequest(503, 'Email submission failed. Please retry or contact us on WhatsApp.');
+    }
+    fclose($message);
     header('Content-Type: application/json; charset=UTF-8');
     echo json_encode(['accepted' => true]);
     exit;
 }
+if (!function_exists('mail') || !@mail($recipient, $subject, $body, $headers)) stopRequest(503, 'Email submission failed. Please use WhatsApp or try again later.');
 echo 'Your enquiry has been accepted for email delivery.';
