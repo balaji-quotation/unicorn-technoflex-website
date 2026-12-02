@@ -1682,3 +1682,8 @@ html:has(.product-preview[open]) { overflow: hidden; }
 
 .industry-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .industry-cards { grid-template-columns: 1fr; } .industry-cards .feature-card { min-height: auto; } }
+
+.component-quote { background: #fa8f2f; padding-block: clamp(36px, 5vw, 64px); text-align: center; }
+.component-quote h2 { margin: 0 auto; color: #191713; }
+.component-quote p { max-width: 56ch; margin: 16px auto 22px; font-size: 16px; }
+.component-quote .btn:focus-visible { outline: 3px solid #191713; outline-offset: 4px; }
