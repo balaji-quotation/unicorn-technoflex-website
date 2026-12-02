@@ -1605,3 +1605,27 @@ button,input,textarea,select {
 @media (prefers-reduced-motion: reduce) {
   .process-cards .feature-card { transition: none; }
 }
+
+#casting-steps { scroll-margin-top: 8rem; }
+.casting-sequence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  list-style: none;
+  margin: 0;
+  padding: 1px;
+  background: #29251f;
+}
+.casting-sequence li {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 2vw, 30px);
+  padding: clamp(20px, 3vw, 40px);
+  background: #eeeae1;
+}
+.casting-number { color: #fa8f2f; background: #191713; padding: 5px 9px; font: 750 18px/1.2 var(--display); }
+.casting-sequence h3 { margin: 0 0 10px; font: 800 clamp(24px, 2.3vw, 34px)/1.1 var(--display); }
+.casting-sequence p { margin: 0; line-height: 1.6; }
+.casting-related { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block: 32px; }
+.casting-related a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) { .casting-sequence { grid-template-columns: 1fr; } }
