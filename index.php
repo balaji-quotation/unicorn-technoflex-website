@@ -298,17 +298,11 @@ $common = __DIR__ . '/common/';
           </div>
         </div>
       </section>
-      <section class="bottom-cta">
-        <div class="container bottom-cta-inner">
-          <div>
-            <span class="eyebrow">Have a component drawing?</span>
-            <h2>Share the spec.<br>
-              <em>Start a review.</em>
-            </h2>
-            <p>Include drawing revision, material, expected quantity, finish requirements and delivery destination.</p>
-          </div>
-          <a class="btn btn-orange" href="request-quote.php">Request a Quote <b>↗</b>
-          </a>
+      <section class="bottom-cta component-quote" id="component-quote" aria-labelledby="component-quote-heading">
+        <div class="container">
+          <h2 id="component-quote-heading">Get a quote for<br>your component.</h2>
+          <p>Send your latest drawing with the revision number, material grade, required quantity and delivery destination. Mark any surfaces that need a specific finish.</p>
+          <a class="btn btn-orange" href="request-quote.php">Request a Quote <b aria-hidden="true">↗</b></a>
         </div>
       </section>
     </main>
