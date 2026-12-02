@@ -56,10 +56,9 @@ $common = __DIR__ . '/common/';
           <div class="section-heading">
             <div>
               <span class="eyebrow">Manufacturing processes</span>
-              <h2>Four routes. <em>One drawing-led review.</em>
-              </h2>
+              <h2>Casting, forging <em>and machining.</em></h2>
             </div>
-            <p>Choose a process to see which drawing, material and quantity details to include in your enquiry.</p>
+            <p>Explore the four processes below to see what to specify when requesting a quote for your component.</p>
           </div>
           <div class="feature-grid process-cards">
             <a class="feature-card" href="processes/investment-casting.php">
@@ -67,8 +66,8 @@ $common = __DIR__ . '/common/';
               <div class="feature-copy">
                 <span class="card-number">01</span>
                 <h3>Investment Casting</h3>
-                <p>Complex shapes and detailed components, reviewed against your drawing and specification.</p>
-                <span class="card-arrow">↗</span>
+                <p>For parts with fine details and complex contours. Mark the surfaces that need machining and the dimensions that matter for assembly.</p>
+                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
               </div>
             </a>
             <a class="feature-card" href="processes/sand-casting.php">
@@ -76,8 +75,8 @@ $common = __DIR__ . '/common/';
               <div class="feature-copy">
                 <span class="card-number">02</span>
                 <h3>Sand Casting</h3>
-                <p>Casting routes and moulding methods are confirmed against the component and current supply scope.</p>
-                <span class="card-arrow">↗</span>
+                <p>For cast housings and bodies. Show internal passages, wall sections and the faces that will be machined after casting.</p>
+                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
               </div>
             </a>
             <a class="feature-card" href="processes/forging.php">
@@ -85,8 +84,8 @@ $common = __DIR__ . '/common/';
               <div class="feature-copy">
                 <span class="card-number">03</span>
                 <h3>Forging</h3>
-                <p>Forged blanks and finished components, with tooling and operations confirmed per enquiry.</p>
-                <span class="card-arrow">↗</span>
+                <p>For forged blanks and finished parts. Specify the material grade, heat treatment and machining allowance for the finished profile.</p>
+                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
               </div>
             </a>
             <a class="feature-card" href="processes/machining.php">
@@ -94,8 +93,8 @@ $common = __DIR__ . '/common/';
               <div class="feature-copy">
                 <span class="card-number">04</span>
                 <h3>Machining</h3>
-                <p>Machining requirements reviewed around the finished drawing, fits and inspection plan.</p>
-                <span class="card-arrow">↗</span>
+                <p>For components with precise fits and mating surfaces. Identify the datums, tolerances and surface finishes on your drawing.</p>
+                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
               </div>
             </a>
           </div>
