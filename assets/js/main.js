@@ -96,6 +96,8 @@ if (whatsappWidget) {
   if (!replyForm) return;
 
   const reviewForm = document.querySelector('.enquiry-review');
+  const contact = document.querySelector('.enquiry-contact');
+  const status = document.querySelector('.enquiry-status');
   const log = document.querySelector('.enquiry-log');
   const input = replyForm.querySelector('input');
   const steps = [
@@ -136,10 +138,38 @@ if (whatsappWidget) {
       addMessage(steps[step][1]);
       input.focus();
     } else {
-      addMessage('Your enquiry draft is ready. Review the details and add your drawing reference and contact information. Our team uses these specifications to assess the manufacturing route, pricing and lead time.');
+      addMessage(contact ? 'Your component brief is ready. Add your name and work email to send these details and this conversation to our team for review.' : 'Your enquiry draft is ready. Open the quotation form to review your details.');
       replyForm.hidden = true;
       reviewForm.hidden = false;
-      reviewForm.querySelector('button').focus();
+      if (contact) contact.hidden = false;
+      (contact?.elements.namedItem('name') || reviewForm.querySelector('button')).focus();
+    }
+  });
+
+  contact?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = contact.querySelector('button');
+    if (button.disabled) return;
+    button.disabled = true;
+    status.textContent = 'Submitting your enquiry…';
+    const data = new FormData(contact);
+    for (const [key, value] of new FormData(reviewForm)) data.set(key, value);
+    data.set('channel', 'chat');
+    data.set('conversation', Array.from(log.children, line => {
+      const speaker = line.classList.contains('buyer-reply') ? 'Buyer' : 'Quotation assistant';
+      return speaker + ': ' + line.textContent;
+    }).join('\n\n'));
+    try {
+      const response = await fetch(contact.action, { method: 'POST', body: data });
+      if (!response.ok) throw new Error('Submission failed');
+      const result = await response.json();
+      if (!result.accepted) throw new Error('Submission unconfirmed');
+      contact.hidden = true;
+      reviewForm.hidden = true;
+      status.textContent = 'Thank you. Your enquiry has been accepted for email delivery. Our team can reply to the address you provided.';
+    } catch {
+      button.disabled = false;
+      status.textContent = 'We could not confirm submission. Your details are still here. Please retry or contact Kishan on WhatsApp.';
     }
   });
 
