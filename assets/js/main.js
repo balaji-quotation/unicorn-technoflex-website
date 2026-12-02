@@ -186,3 +186,24 @@ if (whatsappWidget) {
     quote.elements.namedItem('name').focus();
   });
 })();
+
+(() => {
+  const gallery = document.querySelector('.product-photo-gallery');
+  const preview = document.querySelector('.product-preview');
+  if (!gallery || !preview || typeof preview.showModal !== 'function') return;
+  const image = preview.querySelector('img');
+  gallery.addEventListener('click', event => {
+    const link = event.target.closest('a.product-photo-slot');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    preview.showModal();
+  });
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+  preview.addEventListener('keydown', event => {
+    if (event.key === 'Escape') event.stopPropagation();
+  });
+})();
