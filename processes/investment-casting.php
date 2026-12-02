@@ -4,6 +4,25 @@ $description = 'Investment casting uses a wax pattern and a ceramic shell to for
 $canonicalPath = 'processes/investment-casting.php';
 $base = '../';
 $common = __DIR__ . '/../common/';
+
+function castingPhoto(string $slot, string $label): void
+{
+    $stem = 'assets/img/processes/investment-' . $slot;
+    $source = '';
+    foreach (['jpg', 'webp', 'png', 'jpeg'] as $format) {
+        if (is_file(dirname(__DIR__) . '/' . $stem . '.' . $format)) {
+            $source = '../' . $stem . '.' . $format;
+            break;
+        }
+    }
+    ?>
+    <div class="casting-frame"<?= $source === '' ? ' aria-hidden="true"' : '' ?>>
+      <?php if ($source !== ''): ?>
+        <img src="<?= htmlspecialchars($source, ENT_QUOTES) ?>" alt="<?= htmlspecialchars($label, ENT_QUOTES) ?>" loading="<?= $slot === 'hero' ? 'eager' : 'lazy' ?>">
+      <?php endif; ?>
+    </div>
+    <?php
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -11,42 +30,68 @@ $common = __DIR__ . '/../common/';
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main>
-<section class="page-hero grid-paper"><div class="container casting-intro"><div class="page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Investment Casting</div><span class="eyebrow">Manufacturing process</span><h1>Investment Casting</h1><p>Investment casting uses a wax pattern and a ceramic shell to form metal parts with detailed profiles. For example, a housing can be cast with a curved outer profile, then machined where a shaft must fit.</p><div class="hero-actions"><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a><a class="btn btn-outline" href="#casting-steps">See the process ↓</a></div></div><figure class="casting-photo">
-              <img src="../assets/img/processes/wax-presses.webp" width="773" height="411" alt="Row of wax presses used to make investment casting patterns" loading="lazy">
-              <figcaption>Wax presses form the patterns used to build the ceramic mould.</figcaption>
-            </figure></div></section>
+<section class="page-hero grid-paper"><div class="container casting-intro"><div class="page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Investment Casting</div><span class="eyebrow">Manufacturing process</span><h1>Investment Casting</h1><p>Investment casting uses a wax pattern and a ceramic shell to form metal parts with detailed profiles. For example, a housing can be cast with a curved outer profile, then machined where a shaft must fit.</p><div class="hero-actions"><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a><a class="btn btn-outline" href="#casting-steps">See the process ↓</a></div></div><?php castingPhoto('hero', 'Investment casting facility'); ?></div></section>
     <section class="section" id="casting-steps">
       <div class="container">
         <div class="section-heading"><div><span class="eyebrow">Step by step</span><h2>From drawing to <em>finished casting.</em></h2></div>
           <p>Follow a typical part through the foundry. Your drawing determines which finishing operations and inspection checks are needed.</p>
         </div>
         <ol class="casting-sequence">
-          <li><span class="casting-number" aria-hidden="true">01</span>
-            <div><h3>Review your drawing</h3><p>We review the part shape, material and quantity. Mark the faces, holes and threads that must fit another component so we can plan any machining.</p></div>
+          <li>
+            <?php castingPhoto('step-01', 'Review your drawing'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">01</span>
+              <div><h3>Review your drawing</h3><p>We review the part shape, material and quantity. Mark the faces, holes and threads that must fit another component so we can plan any machining.</p></div>
+            </div>
           </li>
-          <li><span class="casting-number" aria-hidden="true">02</span>
-            <div><h3>Make a wax pattern</h3><p>A tool forms a wax copy of the part. Each wax copy will produce one metal casting.</p></div>
+          <li>
+            <?php castingPhoto('step-02', 'Make a wax pattern'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">02</span>
+              <div><h3>Make a wax pattern</h3><p>A tool forms a wax copy of the part. Each wax copy will produce one metal casting.</p></div>
+            </div>
           </li>
-          <li><span class="casting-number" aria-hidden="true">03</span>
-            <div><h3>Join the wax patterns</h3><p>Several copies are attached to a central wax stem. This tree shape creates a path for metal to reach each part.</p></div>
+          <li>
+            <?php castingPhoto('step-03', 'Join the wax patterns'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">03</span>
+              <div><h3>Join the wax patterns</h3><p>Several copies are attached to a central wax stem. This tree shape creates a path for metal to reach each part.</p></div>
+            </div>
           </li>
-          <li><span class="casting-number" aria-hidden="true">04</span>
-            <div><h3>Build a ceramic shell</h3><p>The wax tree is dipped in a ceramic mixture, coated with grains and dried. These layers build a rigid shell around the wax.</p></div>
+          <li>
+            <?php castingPhoto('step-04', 'Build a ceramic shell'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">04</span>
+              <div><h3>Build a ceramic shell</h3><p>The wax tree is dipped in a ceramic mixture, coated with grains and dried. These layers build a rigid shell around the wax.</p></div>
+            </div>
           </li>
-          <li><span class="casting-number" aria-hidden="true">05</span>
-            <div><h3>Remove the wax</h3><p>Heat removes the wax. The empty shell retains the shape of the parts and is fired to prepare it for pouring.</p></div>
+          <li>
+            <?php castingPhoto('step-05', 'Remove the wax'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">05</span>
+              <div><h3>Remove the wax</h3><p>Heat removes the wax. The empty shell retains the shape of the parts and is fired to prepare it for pouring.</p></div>
+            </div>
           </li>
-          <li><span class="casting-number" aria-hidden="true">06</span>
-            <div><h3>Pour and cool the metal</h3><p>Molten alloy flows through the central channel into each cavity. As it cools, the metal solidifies in the shape of the original pattern.</p></div>
+          <li>
+            <?php castingPhoto('step-06', 'Pour and cool the metal'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">06</span>
+              <div><h3>Pour and cool the metal</h3><p>Molten alloy flows through the central channel into each cavity. As it cools, the metal solidifies in the shape of the original pattern.</p></div>
+            </div>
           </li>
-          <li><span class="casting-number" aria-hidden="true">07</span>
-            <div><h3>Separate and finish the parts</h3><p>The shell is broken away. Each part is cut from the tree and the cut area is ground smooth. Heat treatment, machining or surface finishing follows if specified.</p><figure class="casting-photo">
-              <img src="../assets/img/processes/cnc-machining.webp" width="1024" height="556" alt="Operator beside a row of CNC milling machines" loading="lazy">
-              <figcaption>CNC milling is used when a cast face or feature needs machining to meet the drawing.</figcaption>
-            </figure></div>
+          <li>
+            <?php castingPhoto('step-07', 'Separate and finish the parts'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">07</span>
+              <div><h3>Separate and finish the parts</h3><p>The shell is broken away. Each part is cut from the tree and the cut area is ground smooth. Heat treatment, machining or surface finishing follows if specified.</p></div>
+            </div>
           </li>
-          <li><span class="casting-number" aria-hidden="true">08</span>
-            <div><h3>Inspect the finished casting</h3><p>The agreed dimensions and finish are checked against your drawing. Where sample approval is required, you review the sample and inspection results before production proceeds.</p></div>
+          <li>
+            <?php castingPhoto('step-08', 'Inspect the finished casting'); ?>
+            <div class="casting-step-copy">
+              <span class="casting-number" aria-hidden="true">08</span>
+              <div><h3>Inspect the finished casting</h3><p>The agreed dimensions and finish are checked against your drawing. Where sample approval is required, you review the sample and inspection results before production proceeds.</p></div>
+            </div>
           </li>
         </ol>
       </div>
