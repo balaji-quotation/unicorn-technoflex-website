@@ -234,24 +234,30 @@ $common = __DIR__ . '/common/';
           </div>
         </div>
       </section>
-      <section class="section">
+      <section class="section" id="quality-inspection">
         <div class="container split-feature">
           <div>
-            <div class="check-panel"><span class="eyebrow">Inspection planning</span><h3>Which features control acceptance?</h3><p>Mark critical bores, mating faces and datums on the drawing so the inspection scope reflects how the part fits into your assembly.</p></div>
+            <?php $inspectionPhoto = 'assets/img/quality-inspection.jpg'; ?>
+            <div class="casting-frame"<?= is_file(__DIR__ . '/' . $inspectionPhoto) ? '' : ' aria-hidden="true"' ?>>
+              <?php if (is_file(__DIR__ . '/' . $inspectionPhoto)): ?>
+                <img src="<?= $inspectionPhoto ?>" alt="Component inspection" loading="lazy">
+              <?php endif; ?>
+            </div>
+            <div class="check-panel">
+              <h3>Show us where the part must fit</h3>
+              <p>For a housing that fits over a shaft, mark the bore diameter and its tolerance. Identify the face or axis from which it should be measured.</p>
+            </div>
           </div>
           <div class="split-copy">
             <span class="eyebrow">Quality &amp; inspection</span>
-            <h2>Clear checks.<br>
-              <em>Useful records.</em>
-            </h2>
-            <p>Share the dimensions and characteristics you need inspected. We review the measurement method, reporting format and inspection stage with your enquiry.</p>
+            <h2>How will your part<br><em>be inspected?</em></h2>
+            <p>Send your drawing with the features that matter to your assembly marked. We use it to agree what to measure, when to check it and what to record.</p>
             <ul class="check-list">
-              <li>Inspection scope confirmed against drawing</li>
-              <li>Measurement instruments listed from current records</li>
-              <li>Certificates shown only with current scope and site details</li>
+              <li>Which dimensions, fits and tolerances need checking?</li>
+              <li>What should be checked on the first sample and on production parts?</li>
+              <li>Which inspection reports or material certificates does your order require?</li>
             </ul>
-            <a class="btn btn-outline" href="quality/quality-inspection.php">Explore quality pages <b>↗</b>
-            </a>
+            <a class="btn btn-outline" href="quality/quality-inspection.php">View inspection details <b>↗</b></a>
           </div>
         </div>
       </section>
