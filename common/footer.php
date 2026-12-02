@@ -5,11 +5,16 @@
         <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" alt="Unicorn Technoflex">
       </a>
       <p>Custom cast, forged and machined components to your drawing.</p>
+      <h3 class="footer-contact-heading">Contact us<span>.</span></h3>
       <address class="footer-contact">
-        <span>Gujarat, India</span>
-        <a href="mailto:kishan@unicorntechnoflex.com">kishan@unicorntechnoflex.com</a>
-        <a href="https://wa.me/919727201111">WhatsApp +91 97272 01111</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Plot+74+75+Rolex+Industrial+Park+NH+27+Bhojpara+Gujarat+360311+India"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Plot No. 74, 75, Rolex Industrial Park,<br>NH 27, Bhojpara, Gujarat 360311, India</span></a>
+        <a href="tel:+919727201111"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>+91 97272 01111</span></a>
+        <a href="mailto:kishan@unicorntechnoflex.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>kishan@unicorntechnoflex.com</span></a>
       </address>
+      <div class="footer-social">
+        <a href="https://in.linkedin.com/in/unicorntechnoflex" aria-label="Unicorn Technoflex on LinkedIn"><b aria-hidden="true">in</b> LinkedIn</a>
+        <a href="https://wa.me/919727201111">WhatsApp ↗</a>
+      </div>
     </div>
     <nav class="footer-links" aria-label="Footer manufacturing links">
       <h3>Manufacturing</h3>
