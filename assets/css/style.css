@@ -1700,3 +1700,11 @@ html:has(.product-preview[open]) { overflow: hidden; }
 .footer-document small { margin-top: 5px; color: #d5d1c8; font-size: 13px; line-height: 1.45; }
 .footer a:focus-visible { outline: 2px solid #fa8f2f; outline-offset: 3px; }
 .footer .btn-orange { background: #fa8f2f; color: #191713; }
+
+.footer h3.footer-contact-heading { margin: 22px 0 10px; font-size: 23px; }
+.footer-contact-heading span { color: #fa8f2f; }
+.footer-contact { margin-top: 0; }
+.footer-contact a { display: flex; align-items: baseline; gap: 9px; }
+.footer-contact svg { flex: none; align-self: flex-start; margin-top: 2px; color: #fa8f2f; }
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 16px; font-size: 14px; }
+.footer-social b { display: inline-block; background: #d5d1c8; color: #191713; border-radius: 2px; padding: 0 3px; font: bold 14px/17px sans-serif; }
