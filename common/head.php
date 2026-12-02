@@ -19,7 +19,7 @@ $pageUrl = $siteUrl . '/' . $canonicalPath;
     <meta name="description" content="<?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="theme-color" content="#ff5a1f">
     <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></title>
-    <link rel="icon" href="<?= $base ?>assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= $base ?>assets/img/favicon-01.png" type="image/png" sizes="36x36">
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
     <script src="<?= $base ?>assets/js/main.js" defer></script>
   </head>

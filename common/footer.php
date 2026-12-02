@@ -14,6 +14,7 @@
         <a href="mailto:kishan@unicorntechnoflex.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>kishan@unicorntechnoflex.com</span></a>
       </address>
       <div class="footer-social">
+        <a href="https://www.facebook.com/unicorntechnoflex" aria-label="Unicorn Technoflex on Facebook"><b aria-hidden="true">f</b> Facebook</a>
         <a href="https://in.linkedin.com/in/unicorntechnoflex" aria-label="Unicorn Technoflex on LinkedIn"><b aria-hidden="true">in</b> LinkedIn</a>
         <a href="https://wa.me/919727201111">WhatsApp ↗</a>
       </div>
