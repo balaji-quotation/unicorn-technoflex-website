@@ -1,12 +1,8 @@
 <footer class="footer">
       <div class="container footer-grid">
         <div class="footer-about">
-          <a class="brand footer-brand" href="<?= $base ?>index.php">
-            <span class="brand-symbol">U</span>
-            <span class="brand-copy">
-              <strong>UNICORN<span>TECHNOFLEX</span>
-              </strong>
-            </span>
+          <a class="brand footer-brand" href="<?= $base ?>index.php" aria-label="Unicorn Technoflex home">
+            <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" alt="Unicorn Technoflex">
           </a>
           <p>Custom metal components reviewed against your drawing, material specification and supply requirements.</p>
         </div>
