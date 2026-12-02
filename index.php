@@ -261,26 +261,39 @@ $common = __DIR__ . '/common/';
           </div>
         </div>
       </section>
-      <section class="section section-paper" id="industries">
-        <div class="container market-layout">
-          <div class="market-copy">
-            <span class="eyebrow">Industries we serve</span>
-            <h2>Parts shaped for<br>
-              <em>real applications.</em>
-            </h2>
-            <p>Choose your application to see which operating conditions and mating interfaces to include with your drawing.</p>
-            <a class="btn btn-outline" href="industries/automotive.php">See industries <b>↗</b>
-            </a>
+      <section class="section section-paper" id="industries" aria-labelledby="industries-heading">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Industries we serve</span>
+              <h2 id="industries-heading">Where will your <em>part be used?</em></h2>
+            </div>
+            <p>Choose your industry to see which details to include with your component drawing.</p>
           </div>
-          <div class="market-list">
-            <a class="market-chip" href="industries/agricultural-equipment.php">
-              <span>01</span>Agricultural Equipment<b>↗</b>
+          <div class="feature-grid process-cards industry-cards">
+            <a class="feature-card" href="industries/agricultural-equipment.php">
+              <div class="feature-copy">
+                <span class="card-number" aria-hidden="true">01</span>
+                <h3>Agricultural Equipment</h3>
+                <p>Show how the part mounts to the machine, which surfaces wear in the field and when you need parts for the season.</p>
+                <span class="process-link">View industry <span aria-hidden="true">→</span></span>
+              </div>
             </a>
-            <a class="market-chip" href="industries/automotive.php">
-              <span>02</span>Automotive<b>↗</b>
+            <a class="feature-card" href="industries/automotive.php">
+              <div class="feature-copy">
+                <span class="card-number" aria-hidden="true">02</span>
+                <h3>Automotive</h3>
+                <p>Identify the drawing revision, critical fits and the inspection records your team needs for sample approval.</p>
+                <span class="process-link">View industry <span aria-hidden="true">→</span></span>
+              </div>
             </a>
-            <a class="market-chip" href="industries/pumps-valves-industrial-equipment.php">
-              <span>03</span>Pumps, Valves &amp; Industrial Equipment<b>↗</b>
+            <a class="feature-card" href="industries/pumps-valves-industrial-equipment.php">
+              <div class="feature-copy">
+                <span class="card-number" aria-hidden="true">03</span>
+                <h3>Pumps, Valves &amp; Industrial Equipment</h3>
+                <p>Mark sealing faces, bores and mating connections. For parts in contact with fluid, specify the medium and any required tests.</p>
+                <span class="process-link">View industry <span aria-hidden="true">→</span></span>
+              </div>
             </a>
           </div>
         </div>
