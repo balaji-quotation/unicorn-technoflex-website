@@ -39,11 +39,20 @@
     </footer>
 
 <details class="whatsapp-widget">
-  <summary class="whatsapp-contact">WhatsApp</summary>
-  <form class="whatsapp-panel" action="https://wa.me/919727201111" method="get" target="_blank" rel="noopener noreferrer">
-    <strong>Chat with Unicorn Technoflex</strong>
-    <label for="whatsapp-message">Your message</label>
-    <textarea id="whatsapp-message" name="text" rows="3" maxlength="2000" placeholder="Which component do you need?" required></textarea>
-    <button type="submit">Continue in WhatsApp ↗</button>
-  </form>
+  <summary class="whatsapp-contact">Enquiry chat</summary>
+  <section class="whatsapp-panel" aria-label="Quotation assistant">
+    <strong>Unicorn Technoflex · Quotation assistant</strong>
+    <div class="enquiry-log" role="log" aria-label="Conversation">
+      <p>Which component would you like us to quote? A part name or drawing number is enough to begin.</p>
+    </div>
+    <form class="enquiry-answer" hidden>
+      <label for="enquiry-reply">Your reply</label>
+      <input id="enquiry-reply" maxlength="250" required autocomplete="off">
+      <button type="submit">Reply</button>
+    </form>
+    <form class="enquiry-review" method="post" action="<?= $base ?>request-quote.php#quoteForm">
+      <button type="submit">Open quotation form</button>
+    </form>
+    <a href="https://wa.me/919727201111" target="_blank" rel="noopener noreferrer">Talk to Kishan on WhatsApp ↗</a>
+  </section>
 </details>
