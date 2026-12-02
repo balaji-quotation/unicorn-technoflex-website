@@ -90,3 +90,69 @@ if (whatsappWidget) {
     if (!whatsappWidget.contains(event.target)) whatsappWidget.open = false;
   });
 }
+
+(() => {
+  const replyForm = document.querySelector('.enquiry-answer');
+  if (!replyForm) return;
+
+  const reviewForm = document.querySelector('.enquiry-review');
+  const log = document.querySelector('.enquiry-log');
+  const input = replyForm.querySelector('input');
+  const steps = [
+    ['part', 'Which component would you like us to quote?'],
+    ['production_qty', 'What production quantity should we review? An estimated batch size or annual volume is fine.'],
+    ['material', 'Which material grade does your drawing specify? If it is still under review, enter “To be confirmed”.']
+  ];
+  let step = 0;
+  replyForm.hidden = false;
+  reviewForm.hidden = true;
+
+  function addMessage(message, buyer = false) {
+    const line = document.createElement('p');
+    line.textContent = message;
+    if (buyer) line.className = 'buyer-reply';
+    log.append(line);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  replyForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const answer = input.value.trim();
+    if (!answer) return;
+    input.value = '';
+    addMessage(answer, true);
+    if (/^(hi|hello|hey|good morning)[!. ]*$/i.test(answer)) {
+      addMessage(steps[step][1]);
+      input.focus();
+      return;
+    }
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = steps[step][0];
+    field.value = answer;
+    reviewForm.append(field);
+    step++;
+    if (step < steps.length) {
+      addMessage(steps[step][1]);
+      input.focus();
+    } else {
+      addMessage('Your enquiry draft is ready. Review the details and add your drawing reference and contact information. Our team uses these specifications to assess the manufacturing route, pricing and lead time.');
+      replyForm.hidden = true;
+      reviewForm.hidden = false;
+      reviewForm.querySelector('button').focus();
+    }
+  });
+
+  reviewForm.addEventListener('submit', event => {
+    const quote = document.getElementById('quoteForm');
+    if (!quote) return;
+    event.preventDefault();
+    for (const [name, value] of new FormData(reviewForm)) {
+      const field = quote.elements.namedItem(name);
+      if (field && !field.value) field.value = value;
+    }
+    whatsappWidget.open = false;
+    quote.scrollIntoView();
+    quote.elements.namedItem('name').focus();
+  });
+})();
