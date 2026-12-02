@@ -1571,7 +1571,7 @@ button,input,textarea,select {
 .process-cards .feature-card {
   --process-text: #191713;
   --process-body: #413e37;
-  --process-accent: #ac350e;
+  --process-accent: #fa8f2f;
   color: var(--process-text);
   background: #eeeae1;
   border-color: #191713;
@@ -1598,10 +1598,10 @@ button,input,textarea,select {
 .process-cards .feature-card:is(:hover, :focus-visible) {
   --process-text: #f5f2ea;
   --process-body: #d8d3c8;
-  --process-accent: #ff825b;
+  --process-accent: #fa8f2f;
   background: #171510;
 }
-.process-cards .feature-card:focus-visible { outline: 3px solid #ff825b; outline-offset: -4px; }
+.process-cards .feature-card:focus-visible { outline: 3px solid #fa8f2f; outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) {
   .process-cards .feature-card { transition: none; }
 }
