@@ -3,6 +3,11 @@ $title = 'Request a Quote | Unicorn Technoflex';
 $description = 'Prepare a quotation enquiry for your custom metal component.';
 $canonicalPath = 'request-quote.php';
 $base = '';
+function enquiryValue(string $field): string
+{
+    $value = $_POST[$field] ?? '';
+    return is_string($value) ? htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : '';
+}
 $common = __DIR__ . '/common/';
 ?>
 <!doctype html>
@@ -11,7 +16,7 @@ $common = __DIR__ . '/common/';
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main>
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Prepare a quotation enquiry for your custom metal component. Include the drawing revision, material grade, sample and production quantities, and delivery destination.</p></div></section><section class="section"><div class="container quote-layout"><div><h2>Your part details</h2><p>Use this form to prepare a WhatsApp enquiry for our team.</p></div><form method="post" action="send-enquiry.php" enctype="multipart/form-data" id="quoteForm" class="quote-form">
+<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Prepare a quotation enquiry for your custom metal component. Include the drawing revision, material grade, sample and production quantities, and delivery destination.</p></div></section><section class="section"><div class="container quote-layout"><div><h2>Your part details</h2><p>Review your component details and add your contact information for a manufacturing review.</p></div><form method="post" action="send-enquiry.php" enctype="multipart/form-data" id="quoteForm" class="quote-form">
             <div class="form-row">
               <label>Name <input required name="name" autocomplete="name">
               </label>
@@ -25,9 +30,9 @@ $common = __DIR__ . '/common/';
               </label>
             </div>
             <div class="form-row">
-              <label>Part name / number <input name="part">
+              <label>Part name / number <input name="part" value="<?= enquiryValue('part') ?>">
               </label>
-              <label>Material specification <input name="material">
+              <label>Material specification <input name="material" value="<?= enquiryValue('material') ?>">
               </label>
             </div>
             <fieldset>
@@ -46,7 +51,7 @@ $common = __DIR__ . '/common/';
             <div class="form-row">
               <label>Sample quantity <input name="sample_qty" inputmode="numeric">
               </label>
-              <label>Production quantity <input name="production_qty" inputmode="numeric">
+              <label>Production quantity <input name="production_qty" value="<?= enquiryValue('production_qty') ?>" inputmode="numeric">
               </label>
             </div>
             <div class="form-row">
