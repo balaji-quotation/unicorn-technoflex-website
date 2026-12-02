@@ -31,5 +31,9 @@
         <?php endif; ?>
       <?php endfor; ?>
     </div>
+    <dialog class="product-preview" aria-label="Product photo preview">
+      <form method="dialog"><button aria-label="Close photo preview" autofocus>Close ×</button></form>
+      <img alt="">
+    </dialog>
   </div>
 </section>
