@@ -1700,6 +1700,7 @@ html:has(.product-preview[open]) { overflow: hidden; }
 .footer-document small { margin-top: 5px; color: #d5d1c8; font-size: 13px; line-height: 1.45; }
 .footer a:focus-visible { outline: 2px solid #fa8f2f; outline-offset: 3px; }
 .footer .btn-orange { background: #fa8f2f; color: #191713; }
+.footer .btn-orange:is(:hover, :focus-visible) { background: #fff; border-color: #fa8f2f; color: #191713; }
 
 .footer-contact { margin-top: 0; }
 .footer-contact a { display: flex; align-items: baseline; gap: 9px; }
