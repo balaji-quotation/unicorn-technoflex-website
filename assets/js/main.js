@@ -76,3 +76,17 @@ document.addEventListener('keydown', event => {
     document.getElementById('menuToggle').focus();
   }
 });
+
+const whatsappWidget = document.querySelector('.whatsapp-widget');
+if (whatsappWidget) {
+  whatsappWidget.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      whatsappWidget.open = false;
+      whatsappWidget.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!whatsappWidget.contains(event.target)) whatsappWidget.open = false;
+  });
+}
