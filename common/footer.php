@@ -1,11 +1,13 @@
 <footer class="footer">
-  <div class="container footer-grid">
-    <div class="footer-about">
+  <div class="container footer-about footer-identity">
       <a class="brand footer-brand" href="<?= $base ?>index.php" aria-label="Unicorn Technoflex home">
         <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" alt="Unicorn Technoflex">
       </a>
       <p>Custom cast, forged and machined components to your drawing.</p>
-      <h3 class="footer-contact-heading">Contact us<span>.</span></h3>
+  </div>
+  <div class="container footer-grid">
+    <section aria-labelledby="footer-contact-title">
+      <h2 class="footer-title" id="footer-contact-title">Contact Us</h2>
       <address class="footer-contact">
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Plot+74+75+Rolex+Industrial+Park+NH+27+Bhojpara+Gujarat+360311+India"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Plot No. 74, 75, Rolex Industrial Park,<br>NH 27, Bhojpara, Gujarat 360311, India</span></a>
         <a href="tel:+919727201111"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>+91 97272 01111</span></a>
@@ -15,9 +17,9 @@
         <a href="https://in.linkedin.com/in/unicorntechnoflex" aria-label="Unicorn Technoflex on LinkedIn"><b aria-hidden="true">in</b> LinkedIn</a>
         <a href="https://wa.me/919727201111">WhatsApp ↗</a>
       </div>
-    </div>
+    </section>
     <nav class="footer-links" aria-label="Footer manufacturing links">
-      <h3>Manufacturing</h3>
+      <h2 class="footer-title">Our Capabilities</h2>
       <a href="<?= $base ?>processes/investment-casting.php">Investment casting</a>
       <a href="<?= $base ?>processes/sand-casting.php">Sand casting</a>
       <a href="<?= $base ?>processes/forging.php">Forging</a>
@@ -25,7 +27,7 @@
       <a href="<?= $base ?>index.php#products">Product catalogue</a>
     </nav>
     <nav class="footer-links" aria-label="Footer buyer resources">
-      <h3>Buyer resources</h3>
+      <h2 class="footer-title">Buyer Resources</h2>
       <a href="<?= $base ?>company/about.php">About the company</a>
       <a href="<?= $base ?>quality/quality-inspection.php">Quality &amp; inspection</a>
       <a href="<?= $base ?>resources/drawing-submission-guide.php">Drawing submission guide</a>
@@ -33,12 +35,13 @@
       <a href="<?= $base ?>contact.php">Contact our team</a>
     </nav>
     <div class="footer-cta">
+      <h2 class="footer-title">Quality Documents</h2>
       <a class="footer-document" href="<?= $base ?>quality/certificates-documents.php">
         <svg width="36" height="42" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M23 2H4v34h13M23 2l9 9v8M23 2v9h9M9 15h14M9 20h9"/>
           <circle cx="25" cy="26" r="6"/><path d="m21 31-2 9 6-4 5 4-1-9"/>
         </svg>
-        <span><strong>Certificates &amp; documents</strong><small>Request records for your part and manufacturing site.</small></span>
+        <span><strong>Certificates &amp; Reports</strong><small>Request records for your part and manufacturing site.</small></span>
       </a>
       <a class="btn btn-orange" href="<?= $base ?>request-quote.php">Request a Quote <b aria-hidden="true">↗</b></a>
     </div>
