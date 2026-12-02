@@ -1679,3 +1679,6 @@ a.product-photo-slot:is(:hover, :focus-visible) { outline: 3px solid #fa8f2f; ou
 .preview-close { background: #fff; color: #fa8f2f; font: 300 36px/1 sans-serif; }
 .preview-expand { position: absolute; top: 0; right: 0; background: #151412cc; color: #fff; font: 26px/1 sans-serif; }
 html:has(.product-preview[open]) { overflow: hidden; }
+
+.industry-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .industry-cards { grid-template-columns: 1fr; } .industry-cards .feature-card { min-height: auto; } }
