@@ -15,7 +15,12 @@ $supplyDetails = 'For a coupling body, mark the groove, gasket pocket and hose o
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main>
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Camlock Couplings</div><span class="eyebrow">Product specifications</span><h1>Camlock Couplings</h1><p>For a camlock coupling enquiry, identify both mating ends. The connection profile, seal interface and operating medium help define the component you need.</p></div></section>
+<section class="page-hero grid-paper">
+      <div class="container casting-intro">
+        <div class="page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Camlock Couplings</div><span class="eyebrow">Product specifications</span><h1>Camlock Couplings</h1><p>For a camlock coupling enquiry, identify both mating ends. The connection profile, seal interface and operating medium help define the component you need.</p></div>
+        <?php require $common . 'product-title-photo.php'; ?>
+      </div>
+    </section>
     <?php require $common . 'product-gallery.php'; ?>
     <section class="section section-paper"><div class="container split-section"><div class="section-heading"><h2>What to send for a quote</h2></div><div class="check-panel"><ul class="check-list"><li>Coupling type and mating profile</li><li>End connection, dimensions and seal details</li><li>Material, service medium and operating conditions</li><li>Quantity and any required testing</li></ul><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a></div></div></section>
 </main>
