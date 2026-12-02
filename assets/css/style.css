@@ -1565,3 +1565,43 @@ button,input,textarea,select {
 .enquiry-contact input { min-width: 0; font: inherit; padding: 8px; border: 1px solid #777; border-radius: 4px; }
 .enquiry-status { margin: 0; }
 .enquiry-status:empty { display: none; }
+
+/* Home manufacturing process cards */
+.process-cards { border-color: #191713; }
+.process-cards .feature-card {
+  --process-text: #191713;
+  --process-body: #413e37;
+  --process-accent: #ac350e;
+  color: var(--process-text);
+  background: #eeeae1;
+  border-color: #191713;
+  transform: none;
+  transition: background-color .18s, color .18s;
+}
+.process-cards .feature-copy {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.3vw, 38px);
+}
+.process-cards .feature-copy h3 { font-size: clamp(24px, 2vw, 34px); color: inherit; }
+.process-cards .feature-copy p { color: var(--process-body); line-height: 1.55; }
+.process-cards .card-number { color: var(--process-accent); margin-bottom: 20px; }
+.process-cards .process-link {
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--process-accent);
+  font: 750 15px/1.2 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.process-link span { display: inline-block; margin-left: 6px; }
+.process-cards .feature-card:is(:hover, :focus-visible) {
+  --process-text: #f5f2ea;
+  --process-body: #d8d3c8;
+  --process-accent: #ff825b;
+  background: #171510;
+}
+.process-cards .feature-card:focus-visible { outline: 3px solid #ff825b; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .process-cards .feature-card { transition: none; }
+}
