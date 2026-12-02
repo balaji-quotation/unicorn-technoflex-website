@@ -11,7 +11,10 @@ $common = __DIR__ . '/../common/';
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main>
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Investment Casting</div><span class="eyebrow">Manufacturing process</span><h1>Investment Casting</h1><p>Investment casting uses a wax pattern and a ceramic shell to form metal parts with detailed profiles. For example, a housing can be cast with a curved outer profile, then machined where a shaft must fit.</p><div class="hero-actions"><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a><a class="btn btn-outline" href="#casting-steps">See the process ↓</a></div></div></section>
+<section class="page-hero grid-paper"><div class="container casting-intro"><div class="page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Investment Casting</div><span class="eyebrow">Manufacturing process</span><h1>Investment Casting</h1><p>Investment casting uses a wax pattern and a ceramic shell to form metal parts with detailed profiles. For example, a housing can be cast with a curved outer profile, then machined where a shaft must fit.</p><div class="hero-actions"><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a><a class="btn btn-outline" href="#casting-steps">See the process ↓</a></div></div><figure class="casting-photo">
+              <img src="../assets/img/processes/wax-presses.webp" width="773" height="411" alt="Row of wax presses used to make investment casting patterns" loading="lazy">
+              <figcaption>Wax presses form the patterns used to build the ceramic mould.</figcaption>
+            </figure></div></section>
     <section class="section" id="casting-steps">
       <div class="container">
         <div class="section-heading"><div><span class="eyebrow">Step by step</span><h2>From drawing to <em>finished casting.</em></h2></div>
@@ -37,7 +40,10 @@ $common = __DIR__ . '/../common/';
             <div><h3>Pour and cool the metal</h3><p>Molten alloy flows through the central channel into each cavity. As it cools, the metal solidifies in the shape of the original pattern.</p></div>
           </li>
           <li><span class="casting-number" aria-hidden="true">07</span>
-            <div><h3>Separate and finish the parts</h3><p>The shell is broken away. Each part is cut from the tree and the cut area is ground smooth. Heat treatment, machining or surface finishing follows if specified.</p></div>
+            <div><h3>Separate and finish the parts</h3><p>The shell is broken away. Each part is cut from the tree and the cut area is ground smooth. Heat treatment, machining or surface finishing follows if specified.</p><figure class="casting-photo">
+              <img src="../assets/img/processes/cnc-machining.webp" width="1024" height="556" alt="Operator beside a row of CNC milling machines" loading="lazy">
+              <figcaption>CNC milling is used when a cast face or feature needs machining to meet the drawing.</figcaption>
+            </figure></div>
           </li>
           <li><span class="casting-number" aria-hidden="true">08</span>
             <div><h3>Inspect the finished casting</h3><p>The agreed dimensions and finish are checked against your drawing. Where sample approval is required, you review the sample and inspection results before production proceeds.</p></div>

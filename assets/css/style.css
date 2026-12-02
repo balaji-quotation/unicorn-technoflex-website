@@ -1629,3 +1629,10 @@ button,input,textarea,select {
 .casting-related { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block: 32px; }
 .casting-related a { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 720px) { .casting-sequence { grid-template-columns: 1fr; } }
+
+.casting-intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.casting-photo { margin: 0; min-width: 0; }
+.casting-photo img { display: block; width: 100%; height: auto; }
+.casting-photo figcaption { padding: 10px 12px; background: #191713; color: #f5f2ea; border-left: 3px solid #fa8f2f; font-size: 15px; line-height: 1.45; }
+.casting-sequence .casting-photo { margin-top: 16px; }
+@media (max-width: 800px) { .casting-intro { grid-template-columns: 1fr; } }
