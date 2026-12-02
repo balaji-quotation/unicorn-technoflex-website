@@ -21,14 +21,17 @@
                   break;
               }
           }
+          $demo = $photo === '';
+          if ($demo) {
+              $sample = $slot % 2 ? 'cnc-machining.webp' : 'wax-presses.webp';
+              $photo = $base . 'assets/img/processes/' . $sample;
+          }
+          $label = $demo ? 'Sample workshop photo ' . $slot : $productName . ', view ' . $slot;
       ?>
-        <?php if ($photo !== ''): ?>
           <a class="product-photo-slot" href="<?= htmlspecialchars($photo) ?>">
-            <img src="<?= htmlspecialchars($photo) ?>" loading="lazy" width="640" height="480" alt="<?= htmlspecialchars($productName) ?>, view <?= $slot ?>">
+            <img src="<?= htmlspecialchars($photo) ?>" loading="lazy" width="640" height="480" alt="<?= htmlspecialchars($label) ?>">
+            <?php if ($demo): ?><small style="position:absolute;bottom:6px;left:6px;background:#191713;color:white;padding:3px 7px">Sample photo</small><?php endif; ?>
           </a>
-        <?php else: ?>
-          <div class="product-photo-slot is-empty" aria-hidden="true"></div>
-        <?php endif; ?>
       <?php endfor; ?>
     </div>
     <dialog class="product-preview" aria-label="Product photo preview">
