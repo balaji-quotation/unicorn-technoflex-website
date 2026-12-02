@@ -38,4 +38,12 @@
       </div>
     </footer>
 
-<a class="whatsapp-contact" href="https://wa.me/919727201111" target="_blank" rel="noopener noreferrer" aria-label="Chat with Unicorn Technoflex on WhatsApp">WhatsApp ↗</a>
+<details class="whatsapp-widget">
+  <summary class="whatsapp-contact">WhatsApp</summary>
+  <form class="whatsapp-panel" action="https://wa.me/919727201111" method="get" target="_blank" rel="noopener noreferrer">
+    <strong>Chat with Unicorn Technoflex</strong>
+    <label for="whatsapp-message">Your message</label>
+    <textarea id="whatsapp-message" name="text" rows="3" maxlength="2000" placeholder="Which component do you need?" required></textarea>
+    <button type="submit">Continue in WhatsApp ↗</button>
+  </form>
+</details>
