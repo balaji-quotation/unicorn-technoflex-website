@@ -50,6 +50,12 @@
       <input id="enquiry-reply" maxlength="250" required autocomplete="off">
       <button type="submit">Reply</button>
     </form>
+    <form class="enquiry-contact" action="<?= $base ?>send-enquiry.php" method="post" hidden>
+      <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <button type="submit">Send enquiry to Unicorn Technoflex</button>
+    </form>
+    <p class="enquiry-status" role="status"></p>
     <form class="enquiry-review" method="post" action="<?= $base ?>request-quote.php#quoteForm">
       <button type="submit">Open quotation form</button>
     </form>
