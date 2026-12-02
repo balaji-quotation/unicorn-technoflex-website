@@ -34,9 +34,13 @@
           </a>
       <?php endfor; ?>
     </div>
-    <dialog class="product-preview" aria-label="Product photo preview">
-      <form method="dialog"><button aria-label="Close photo preview" autofocus>Close ×</button></form>
+    <dialog class="product-preview" aria-labelledby="preview-caption">
       <img alt="">
+      <button type="button" class="preview-expand" aria-label="Enlarge photo" aria-pressed="false">⤢</button>
+      <form method="dialog" class="preview-caption">
+        <span id="preview-caption"></span>
+        <button class="preview-close" aria-label="Close photo preview" autofocus>×</button>
+      </form>
     </dialog>
   </div>
 </section>

@@ -198,8 +198,17 @@ if (whatsappWidget) {
     event.preventDefault();
     image.alt = link.querySelector('img').alt;
     image.src = link.href;
+    preview.querySelector('#preview-caption').textContent = image.alt;
     preview.showModal();
   });
+  const expand = preview.querySelector('.preview-expand');
+  function setExpanded(expanded) {
+    preview.classList.toggle('is-expanded', expanded);
+    expand.setAttribute('aria-pressed', String(expanded));
+    expand.setAttribute('aria-label', expanded ? 'Reduce photo' : 'Enlarge photo');
+  }
+  expand.addEventListener('click', () => setExpanded(!preview.classList.contains('is-expanded')));
+  preview.addEventListener('close', () => setExpanded(false));
   preview.addEventListener('click', event => {
     if (event.target === preview) preview.close();
   });
