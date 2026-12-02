@@ -1617,10 +1617,7 @@ button,input,textarea,select {
   background: #29251f;
 }
 .casting-sequence li {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(14px, 2vw, 30px);
-  padding: clamp(20px, 3vw, 40px);
+  min-width: 0;
   background: #eeeae1;
 }
 .casting-number { color: #fa8f2f; background: #191713; padding: 5px 9px; font: 750 18px/1.2 var(--display); }
@@ -1631,8 +1628,25 @@ button,input,textarea,select {
 @media (max-width: 720px) { .casting-sequence { grid-template-columns: 1fr; } }
 
 .casting-intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
-.casting-photo { margin: 0; min-width: 0; }
-.casting-photo img { display: block; width: 100%; height: auto; }
-.casting-photo figcaption { padding: 10px 12px; background: #191713; color: #f5f2ea; border-left: 3px solid #fa8f2f; font-size: 15px; line-height: 1.45; }
-.casting-sequence .casting-photo { margin-top: 16px; }
+.casting-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  background-color: #e4dfd5;
+  background-image: linear-gradient(#25211b0c 1px, transparent 1px), linear-gradient(90deg, #25211b0c 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.casting-frame::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed #82786566;
+}
+.casting-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.casting-intro > .casting-frame {
+  aspect-ratio: 3 / 2;
+  border: 1px solid #29251f;
+  box-shadow: 7px 7px 0 #fa8f2f;
+}
+.casting-step-copy { display: flex; align-items: baseline; gap: 16px; padding: clamp(20px, 3vw, 36px); }
 @media (max-width: 800px) { .casting-intro { grid-template-columns: 1fr; } }
