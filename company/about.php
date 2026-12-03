@@ -28,6 +28,13 @@ $common = __DIR__ . '/../common/';
         </div>
       </div>
     </section>
+    <section class="section purpose-section">
+      <div class="container purpose-grid">
+        <article><h2>Our mission</h2><p>To help buyers turn a component drawing into a part they can inspect and assemble with confidence. We work through material choices, manufacturing steps and acceptance criteria with the buyer before production.</p></article>
+        <article><h2>Our vision</h2><p>To become a long-term manufacturing partner for industrial buyers in India and overseas, earning repeat orders through consistent components, clear technical communication and reliable follow-through.</p>
+          <a href="https://www.linkedin.com/in/unicorntechnoflex/">Follow Unicorn Technoflex on LinkedIn ↗</a></article>
+      </div>
+    </section>
     <section class="section section-paper" aria-labelledby="about-company-heading">
       <div class="container">
         <div class="section-heading"><div><span class="eyebrow">Our company</span><h2 id="about-company-heading">Inside <em>Unicorn Technoflex.</em></h2></div></div>

@@ -14,9 +14,9 @@
         <a href="mailto:kishan@unicorntechnoflex.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>kishan@unicorntechnoflex.com</span></a>
       </address>
       <div class="footer-social">
-        <a href="https://www.facebook.com/unicorntechnoflex" aria-label="Unicorn Technoflex on Facebook"><b aria-hidden="true">f</b> Facebook</a>
-        <a href="https://in.linkedin.com/in/unicorntechnoflex" aria-label="Unicorn Technoflex on LinkedIn"><b aria-hidden="true">in</b> LinkedIn</a>
-        <a href="https://wa.me/919727201111">WhatsApp ↗</a>
+        <a href="https://www.linkedin.com/in/unicorntechnoflex/" aria-label="Unicorn Technoflex on LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4v12H3zM10 9h4v1.7C15 9.3 16 9 17.5 9c3 0 4.5 1.8 4.5 5.2V21h-4v-6.1c0-1.7-.5-2.6-1.8-2.6-1.5 0-2.2 1-2.2 2.6V21h-4z"/><circle cx="5" cy="5" r="2.2"/></svg></a>
+        <a href="https://www.facebook.com/unicorntechnoflex" aria-label="Unicorn Technoflex on Facebook" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-9h3l.6-3.5H14V7.3c0-1 .4-1.8 1.8-1.8H18V2.3a17 17 0 0 0-2.9-.3C12.2 2 10 3.8 10 7v2.5H7V13h3v9z"/></svg></a>
+        <a href="https://wa.me/919727201111" aria-label="Unicorn Technoflex on WhatsApp" title="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M21 11.6a9 9 0 0 1-13.2 8L3 21l1.3-4.6A9 9 0 1 1 21 11.6Z"/><path d="m8.5 6.8 1.4 2.8-.9 1.2c.8 1.6 2 2.8 3.7 3.6l1.2-1 2.8 1.3c-.2 1.6-1 2.5-2.6 2.3-3.9-.7-7.8-4.5-8.2-8.3-.1-1.2 1-2.2 2.6-1.9Z"/></svg></a>
       </div>
     </section>
     <nav class="footer-links" aria-label="Footer manufacturing links">

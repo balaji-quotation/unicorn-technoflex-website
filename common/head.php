@@ -20,7 +20,7 @@ $pageUrl = $siteUrl . '/' . $canonicalPath;
     <meta name="theme-color" content="#ff5a1f">
     <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="icon" href="<?= $base ?>assets/img/favicon-01.png" type="image/png" sizes="36x36">
-    <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= $base ?>assets/css/style.css?v=industry-1">
     <link rel="stylesheet" href="<?= $base ?>assets/css/visitor-settings.css?v=2">
     <script src="<?= $base ?>assets/js/visitor-settings.js?v=2" defer></script>
     <script src="<?= $base ?>assets/js/main.js" defer></script>
