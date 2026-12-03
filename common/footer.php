@@ -50,11 +50,12 @@
   </div>
   <div class="container footer-bottom">
     <span>© <span data-year>2026</span> Unicorn Technoflex</span>
+    <button type="button" class="cookie-link" data-cookie-settings>Cookie settings</button>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
-<details class="whatsapp-widget">
+<details class="whatsapp-widget notranslate" translate="no">
   <summary class="whatsapp-contact">Enquiry chat</summary>
   <section class="whatsapp-panel" aria-label="Quotation assistant">
     <strong>Unicorn Technoflex · Quotation assistant</strong>
@@ -78,3 +79,5 @@
     <a href="https://wa.me/919727201111" target="_blank" rel="noopener noreferrer">Talk to Kishan on WhatsApp ↗</a>
   </section>
 </details>
+
+<?php include __DIR__ . '/visitor-settings.php'; ?>

@@ -21,5 +21,7 @@ $pageUrl = $siteUrl . '/' . $canonicalPath;
     <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="icon" href="<?= $base ?>assets/img/favicon-01.png" type="image/png" sizes="36x36">
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= $base ?>assets/css/visitor-settings.css">
+    <script src="<?= $base ?>assets/js/visitor-settings.js" defer></script>
     <script src="<?= $base ?>assets/js/main.js" defer></script>
   </head>

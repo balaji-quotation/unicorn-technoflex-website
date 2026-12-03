@@ -30,7 +30,8 @@ $common = __DIR__ . '/../common/';
           <a class="btn btn-outline" href="../request-quote.php">Discuss a component →</a></div>
         </div>
         <div>
-          <iframe title="Unicorn Technoflex public Facebook timeline" width="500" height="620" style="width:100%;max-width:500px;border:0" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Funicorntechnoflex&amp;tabs=timeline&amp;width=500&amp;height=620&amp;adapt_container_width=true"></iframe>
+          <p id="social-placeholder">To view the Facebook timeline here, allow social media in <button type="button" class="social-settings" data-cookie-settings>Cookie settings</button>.</p>
+          <iframe title="Unicorn Technoflex public Facebook timeline" width="500" height="620" style="width:100%;max-width:500px;border:0" loading="lazy" hidden data-social-src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Funicorntechnoflex&amp;tabs=timeline&amp;width=500&amp;height=620&amp;adapt_container_width=true"></iframe>
           <p><a href="https://www.facebook.com/unicorntechnoflex">Read the timeline on Facebook ↗</a></p>
         </div>
       </div>
