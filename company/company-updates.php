@@ -1,6 +1,6 @@
 <?php
 $title = 'Company Updates | Unicorn Technoflex';
-$description = 'Explore the company’s manufacturing guides and buyer resources.';
+$description = 'Read posts from the official Unicorn Technoflex Facebook page and contact the team about a featured component.';
 $canonicalPath = 'company/company-updates.php';
 $base = '../';
 $common = __DIR__ . '/../common/';
@@ -12,24 +12,27 @@ $common = __DIR__ . '/../common/';
   <?php require $common . 'header.php'; ?>
   <main>
     <section class="page-hero grid-paper">
-      <div class="container ">
+      <div class="container">
         <div class="page-hero-copy">
           <div class="breadcrumb"><a href="../index.php">Home</a> / <a href="about.php">Company</a> / Company Updates</div>
           <h1>Company Updates</h1>
-          <p>Explore the company’s manufacturing guides and buyer resources.</p>
+          <p>Read Unicorn Technoflex’s public posts below, or open the original Facebook page for captions, dates and photographs.</p>
+          <a class="btn btn-outline" href="https://www.facebook.com/unicorntechnoflex">View original Facebook posts ↗</a>
         </div>
+        
       </div>
     </section>
+
     <section class="section section-paper">
       <div class="container split-section">
-        <div class="section-heading"><h2>Explore the manufacturing guides</h2></div>
-        <div class="reading-copy"><p>Follow a component from its drawing through casting, forging or machining. The illustrated layouts explain the sequence of operations and the details needed for a quotation.</p><p><a class="btn btn-outline" href="../index.php#processes">View process guides →</a></p></div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container split-section">
-        <div class="section-heading"><h2>Prepare for sample review</h2></div>
-        <div class="reading-copy"><p>Use the part development guide to identify the drawing revision, critical dimensions and inspection records to agree before your first sample.</p><a class="btn btn-outline" href="part-development.php">Part development guide →</a></div>
+        <div class="section-heading"><div><span class="eyebrow">From Unicorn Technoflex</span><h2>Company posts</h2>
+          <p>Interested in a part you saw in a post? Include its link with your drawing so our team can identify the component.</p>
+          <a class="btn btn-outline" href="../request-quote.php">Discuss a component →</a></div>
+        </div>
+        <div>
+          <iframe title="Unicorn Technoflex public Facebook timeline" width="500" height="620" style="width:100%;max-width:500px;border:0" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Funicorntechnoflex&amp;tabs=timeline&amp;width=500&amp;height=620&amp;adapt_container_width=true"></iframe>
+          <p><a href="https://www.facebook.com/unicorntechnoflex">Read the timeline on Facebook ↗</a></p>
+        </div>
       </div>
     </section>
   </main>

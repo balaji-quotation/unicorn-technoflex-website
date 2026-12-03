@@ -1,6 +1,6 @@
 <?php
 $title = 'Corporate Responsibility | Unicorn Technoflex';
-$description = 'How to discuss site responsibilities and supporting records before placing an order.';
+$description = 'How to agree site responsibilities, quality checks and supplier documentation for a custom component.';
 $canonicalPath = 'company/corporate-responsibility.php';
 $base = '../';
 $common = __DIR__ . '/../common/';
@@ -16,23 +16,31 @@ $common = __DIR__ . '/../common/';
         <div class="page-hero-copy">
           <div class="breadcrumb"><a href="../index.php">Home</a> / <a href="about.php">Company</a> / Corporate Responsibility</div>
           <h1>Corporate Responsibility</h1>
-          <p>How to discuss site responsibilities and supporting records before placing an order.</p>
+          <p>Responsible manufacturing starts with a clear agreement about the part. A buyer should know where work will take place, which drawing governs the order and who will review the finished component.</p>
+          
         </div>
-        <div class="casting-frame"><img src="../assets/img/processes/wax-presses.webp" alt="Workshop equipment from the Unicorn Technoflex company profile"></div>
+        <div class="casting-frame"><img src="../assets/img/processes/wax-presses.webp" alt="Wax pattern presses from the company profile"></div>
       </div>
     </section>
     <section class="section section-paper">
       <div class="container split-section">
-        <div class="section-heading"><h2>Who is responsible for each operation?</h2></div>
-        <div class="reading-copy"><p>For a supplier review, identify the component, drawing revision and processes involved. Ask which site carries out each operation, who performs final inspection and which records apply to that site.</p><p><a class="btn btn-outline" href="../quality/certificates-documents.php">Certificates &amp; documents →</a></p></div>
+        <div class="section-heading"><h2>Know the manufacturing route</h2></div>
+        <div class="reading-copy"><p>A single order can involve a casting shop, a machine shop and an inspection site. During quotation, identify each operation and ask our team to confirm the site and the party responsible for final release.</p><a class="btn btn-outline" href="facilities-machinery.php">Review facilities →</a></div>
       </div>
     </section>
     <section class="section">
       <div class="container split-section">
-        <div class="section-heading"><h2>What should your purchasing team request?</h2></div>
-        <div class="reading-copy"><p>If your programme has safety, environmental or supplier-code requirements, include the relevant clauses with the enquiry. Request the issuing body, validity period and covered site for any certificate your approval depends on.</p><a class="btn btn-outline" href="../contact.php">Contact our team →</a></div>
+        <div class="section-heading"><h2>Define acceptance before production</h2></div>
+        <div class="reading-copy"><p>For a pump housing, the sealing face and bore may matter more to assembly than the outer casting surface. Mark those features on the drawing and specify the checks you want on the sample and production lot.</p><a class="btn btn-outline" href="../quality/quality-inspection.php">Plan inspection →</a></div>
       </div>
     </section>
+    <section class="section section-paper">
+      <div class="container split-section">
+        <div class="section-heading"><h2>Review site-specific requirements</h2></div>
+        <div class="reading-copy"><p>Share your supplier code, visitor safety requirements or environmental reporting criteria with the enquiry. Specify which records your approval team needs and whether they must cover a particular operation or location.</p><a class="btn btn-outline" href="../quality/certificates-documents.php">Request supporting records →</a></div>
+      </div>
+    </section>
+
   </main>
   <?php require $common . 'footer.php'; ?>
 </body>
