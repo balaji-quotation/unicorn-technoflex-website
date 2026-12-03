@@ -20,7 +20,7 @@ $common = __DIR__ . '/common/';
               <span class="outline">Components</span>
               <br>to Your <span class="accent">Drawing.</span>
             </h1>
-            <p>Unicorn Technoflex works across investment casting, sand casting, forging and machining. Share your component drawing, material specification and expected quantity for a manufacturing review.</p>
+            <p>From Gondal, Gujarat, we develop and supply custom metal components to your drawing. Our in-house facilities cover investment casting, forging, shell moulding, no-bake casting, CNC/VMC/HMC machining and laboratory inspection.</p>
             <div class="hero-actions">
               <a class="btn btn-orange" href="request-quote.php">Request a Quote <b>↗</b>
               </a>
@@ -35,19 +35,19 @@ $common = __DIR__ . '/common/';
         <div class="ticker-track" aria-hidden="true">
           <span>Investment Casting</span>
           <b>◆</b>
-          <span>Sand Casting</span>
+          <span>Shell Moulding</span><b>◆</b><span>No-Bake Casting</span>
           <b>◆</b>
           <span>Forging</span>
           <b>◆</b>
-          <span>Machining</span>
+          <span>CNC / VMC / HMC Machining</span>
           <b>◆</b>
           <span>Investment Casting</span>
           <b>◆</b>
-          <span>Sand Casting</span>
+          <span>Shell Moulding</span><b>◆</b><span>No-Bake Casting</span>
           <b>◆</b>
           <span>Forging</span>
           <b>◆</b>
-          <span>Machining</span>
+          <span>CNC / VMC / HMC Machining</span>
           <b>◆</b>
         </div>
       </div>
@@ -55,49 +55,12 @@ $common = __DIR__ . '/common/';
         <div class="container">
           <div class="section-heading">
             <div>
-              <span class="eyebrow">Manufacturing processes</span>
+              <span class="eyebrow">In-house manufacturing capacity</span>
               <h2>Casting, forging <em>and machining.</em></h2>
             </div>
-            <p>Explore the four processes below to see what to specify when requesting a quote for your component.</p>
+            <p>Monthly capacities are shown in metric tonnes (MT). Share your part weight, material and batch size for a production review.</p>
           </div>
-          <div class="feature-grid process-cards">
-            <a class="feature-card" href="processes/investment-casting.php">
-              
-              <div class="feature-copy">
-                <span class="card-number">01</span>
-                <h3>Investment Casting</h3>
-                <p>For parts with fine details and complex contours. Mark the surfaces that need machining and the dimensions that matter for assembly.</p>
-                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-            <a class="feature-card" href="processes/sand-casting.php">
-              
-              <div class="feature-copy">
-                <span class="card-number">02</span>
-                <h3>Sand Casting</h3>
-                <p>For cast housings and bodies. Show internal passages, wall sections and the faces that will be machined after casting.</p>
-                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-            <a class="feature-card" href="processes/forging.php">
-              
-              <div class="feature-copy">
-                <span class="card-number">03</span>
-                <h3>Forging</h3>
-                <p>For forged blanks and finished parts. Specify the material grade, heat treatment and machining allowance for the finished profile.</p>
-                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-            <a class="feature-card" href="processes/machining.php">
-              
-              <div class="feature-copy">
-                <span class="card-number">04</span>
-                <h3>Machining</h3>
-                <p>For components with precise fits and mating surfaces. Identify the datums, tolerances and surface finishes on your drawing.</p>
-                <span class="process-link">Learn more <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </div>
+          <?php require $common . 'capability-cards.php'; ?>
         </div>
       </section>
       <section class="section section-dark" id="products">

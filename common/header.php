@@ -28,7 +28,7 @@
               <summary>Company</summary>
               <div class="nav-drop">
                 <a href="<?= $base ?>company/about.php">About</a>
-                <a href="<?= $base ?>company/facilities-machinery.php">Facilities &amp; Machinery</a>
+                <a href="<?= $base ?>company/facilities-machinery.php">Facilities &amp; Capacity</a>
                 <a href="<?= $base ?>company/part-development.php">How We Develop a Part</a>
                 <a href="<?= $base ?>company/join-us.php">Careers</a>
               </div>
@@ -38,6 +38,8 @@
               <div class="nav-drop">
                 <a href="<?= $base ?>processes/investment-casting.php">Investment Casting</a>
                 <a href="<?= $base ?>processes/sand-casting.php">Sand Casting</a>
+                <a href="<?= $base ?>processes/sand-casting.php#shell-moulding">Shell Moulding</a>
+                <a href="<?= $base ?>processes/sand-casting.php#no-bake">No-Bake Casting</a>
                 <a href="<?= $base ?>processes/forging.php">Forging</a>
                 <a href="<?= $base ?>processes/machining.php">Machining</a>
               </div>

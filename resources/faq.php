@@ -19,7 +19,7 @@ $common = __DIR__ . '/../common/';
       <div class="section-heading"><h2>Drawings and feasibility</h2></div>
       <div class="faq-list">
         <details class="faq-item"><summary>Can I enquire with a sketch or an existing sample?</summary><p>Yes. Describe its function, approximate size and mating parts. Mark any dimensions you already know. We can identify what needs clarification before a firm quotation or sample plan.</p></details>
-        <details class="faq-item"><summary>Which manufacturing processes can I ask about?</summary><p>Enquiries can cover investment casting, sand casting, forging and machining. If the route is open, send your material, geometry, finish and batch size so the alternatives can be reviewed.</p></details>
+        <details class="faq-item"><summary>Which manufacturing processes can I ask about?</summary><p>Our in-house facilities cover investment casting, forging, shell moulding, no-bake casting, CNC/VMC/HMC machining and laboratory inspection. See our <a href="../company/facilities-machinery.php">monthly manufacturing capacities</a>. If the route is open, send your material, geometry, finish and batch size so the alternatives can be reviewed.</p></details>
         <details class="faq-item"><summary>How do I protect a confidential design?</summary><p>Select the NDA request on the form and describe the project in general terms. Agree the document handling and transfer arrangements before sharing the drawing.</p></details>
         <details class="faq-item"><summary>What if the drawing and CAD model disagree?</summary><p>Identify the controlling document and its revision. Mark the discrepancy and send the intended requirement in writing so it is included in the quotation.</p></details>
       </div>

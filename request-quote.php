@@ -16,7 +16,7 @@ $common = __DIR__ . '/common/';
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main>
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Prepare a quotation enquiry for your custom metal component. Include the drawing revision, material grade, sample and production quantities, and delivery destination.</p></div></section><section class="section grid-paper"><div class="container quote-layout rfq-layout">
+<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Share your drawing or specifications for a current or upcoming requirement. Include the revision, material grade, part weight, quantity and delivery destination.</p></div></section><section class="section grid-paper"><div class="container quote-layout rfq-layout">
           <figure class="rfq-photo"><img src="assets/img/processes/cnc-machining.webp" alt="CNC milling machines at the workshop"><figcaption>Precision machining</figcaption></figure>
           <form method="post" action="send-enquiry.php" enctype="multipart/form-data" id="quoteForm" class="quote-form">
             <h2>Your enquiry</h2>
@@ -43,12 +43,14 @@ $common = __DIR__ . '/common/';
               <div class="process-options">
                 <label>
                   <input type="checkbox" name="process[]" value="Investment casting">Investment casting</label>
-                <label>
-                  <input type="checkbox" name="process[]" value="Sand casting">Sand casting</label>
+                <label><input type="checkbox" name="process[]" value="Shell moulding casting">Shell moulding casting</label>
+                <label><input type="checkbox" name="process[]" value="No-bake casting">No-bake casting</label>
+                <label><input type="checkbox" name="process[]" value="Sand casting">Sand casting (route to be reviewed)</label>
                 <label>
                   <input type="checkbox" name="process[]" value="Forging">Forging</label>
                 <label>
-                  <input type="checkbox" name="process[]" value="Machining">Machining</label>
+                  <input type="checkbox" name="process[]" value="Machining">CNC / VMC / HMC machining</label>
+                <label><input type="checkbox" name="process[]" value="Laboratory and quality inspection">Laboratory &amp; quality inspection</label>
               </div>
             </fieldset>
             <div class="form-row">

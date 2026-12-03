@@ -15,6 +15,7 @@ $common = __DIR__ . '/../common/';
       <div class="container casting-intro">
         <div class="page-hero-copy">
           <div class="breadcrumb"><a href="../index.php">Home</a> / Quality &amp; Inspection</div>
+          <span class="eyebrow">In-house laboratory · Gondal, Gujarat</span>
           <h1>Quality &amp; Inspection</h1>
           <p>Which features decide whether your component fits and works? Mark them on the drawing. For cast, forged and machined parts, we review those features with you and agree what to check on the first sample, during production and before dispatch.</p>
           <div class="hero-actions">

@@ -3,7 +3,7 @@
       <a class="brand footer-brand" href="<?= $base ?>index.php" aria-label="Unicorn Technoflex home">
         <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" alt="Unicorn Technoflex">
       </a>
-      <p>Custom cast, forged and machined components to your drawing.</p>
+      <p>Custom component development and supply from Gondal, Gujarat. In-house casting, forging, CNC/VMC/HMC machining and laboratory inspection.</p>
   </div>
   <div class="container footer-grid">
     <section aria-labelledby="footer-contact-title">
@@ -21,10 +21,10 @@
     </section>
     <nav class="footer-links" aria-label="Footer manufacturing links">
       <h2 class="footer-title">Our Capabilities</h2>
-      <a href="<?= $base ?>processes/investment-casting.php">Investment casting</a>
-      <a href="<?= $base ?>processes/sand-casting.php">Sand casting</a>
-      <a href="<?= $base ?>processes/forging.php">Forging</a>
-      <a href="<?= $base ?>processes/machining.php">Machining</a>
+      <?php foreach (require __DIR__ . '/manufacturing-capabilities.php' as [$label, $monthly, $path]): ?>
+        <a href="<?= $base . $path ?>"><?= htmlspecialchars($label) ?><?= $monthly !== null ? ' · ' . $monthly . ' MT/month' : '' ?></a>
+      <?php endforeach; ?>
+      <a href="<?= $base ?>company/facilities-machinery.php">View facilities &amp; capacity →</a>
       <a href="<?= $base ?>index.php#products">Product catalogue</a>
     </nav>
     <nav class="footer-links" aria-label="Footer buyer resources">

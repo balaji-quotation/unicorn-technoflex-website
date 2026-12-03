@@ -17,7 +17,7 @@ $common = __DIR__ . '/../common/';
           <div class="breadcrumb"><a href="../index.php">Home</a> / Company</div>
           <span class="eyebrow">Bhojpara, Gujarat, India</span>
           <h1>About Unicorn Technoflex</h1>
-          <p>We supply custom metal components to buyers’ drawings. Our work covers investment casting, sand casting, forging and machining. A buyer can specify a blank for their own machine shop or a finished component ready for inspection against the drawing.</p>
+          <p>We supply custom metal components to buyers’ drawings. Our Gondal, Gujarat facilities bring investment casting, forging, shell moulding, no-bake casting, CNC/VMC/HMC machining and laboratory inspection together. A buyer can specify a blank for their own machine shop or a finished component ready for inspection against the drawing.</p>
           <div class="hero-actions">
             <a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a>
             <a class="btn btn-outline" href="facilities-machinery.php">Facilities &amp; Machinery →</a>
@@ -74,40 +74,7 @@ $common = __DIR__ . '/../common/';
           <div><span class="eyebrow">Our capabilities</span><h2 id="about-processes">How we make <em>your component.</em></h2></div>
           <p>A single part can involve more than one process. For example, a pump housing can be cast to form its internal passage, then machined where the cover seals against the body.</p>
         </div>
-        <div class="feature-grid process-cards">
-          <a class="feature-card" href="../processes/investment-casting.php">
-            <div class="feature-copy">
-              <span class="card-number" aria-hidden="true">01</span>
-              <h3>Investment casting</h3>
-              <p>For detailed metal shapes made using wax patterns and ceramic moulds.</p>
-              <span class="process-link">View process →</span>
-            </div>
-          </a>
-          <a class="feature-card" href="../processes/sand-casting.php">
-            <div class="feature-copy">
-              <span class="card-number" aria-hidden="true">02</span>
-              <h3>Sand casting</h3>
-              <p>For cast shapes such as housings, with sand cores where internal passages are needed.</p>
-              <span class="process-link">View process →</span>
-            </div>
-          </a>
-          <a class="feature-card" href="../processes/forging.php">
-            <div class="feature-copy">
-              <span class="card-number" aria-hidden="true">03</span>
-              <h3>Forging</h3>
-              <p>For blanks and components shaped under pressure, with stock left for machining where specified.</p>
-              <span class="process-link">View process →</span>
-            </div>
-          </a>
-          <a class="feature-card" href="../processes/machining.php">
-            <div class="feature-copy">
-              <span class="card-number" aria-hidden="true">04</span>
-              <h3>Machining</h3>
-              <p>For the bores, faces, threads and fits that locate a part in its assembly.</p>
-              <span class="process-link">View process →</span>
-            </div>
-          </a>
-        </div>
+        <?php require $common . 'capability-cards.php'; ?>
       </div>
     </section>
     <section class="section">
