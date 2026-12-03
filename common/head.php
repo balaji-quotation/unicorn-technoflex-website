@@ -1,7 +1,11 @@
 <?php
 $siteUrl = 'https://unicorntechnoflex.com';
-$pixelId = getenv('UNICORN_META_PIXEL_ID') ?: '';
-$pixelEnabled = preg_match('/^[0-9]{10,20}$/D', $pixelId) && in_array(strtolower($_SERVER['SERVER_NAME'] ?? ''), ['unicorntechnoflex.com', 'www.unicorntechnoflex.com'], true);
+$host = strtolower(trim($_SERVER['SERVER_NAME'] ?? '', '[]'));
+$isLocal = in_array($host, ['localhost', '127.0.0.1', '::1'], true);
+$pixelId = getenv($isLocal ? 'UNICORN_META_TEST_PIXEL_ID' : 'UNICORN_META_PIXEL_ID') ?: '';
+$pixelEnabled = preg_match('/^[0-9]{10,20}$/D', $pixelId)
+    && ($isLocal || in_array($host, ['unicorntechnoflex.com', 'www.unicorntechnoflex.com'], true));
+$localPixelPreview = $isLocal && !$pixelEnabled;
 $pageUrl = $siteUrl . '/' . $canonicalPath;
 ?>
 <head>
@@ -28,6 +32,6 @@ $pageUrl = $siteUrl . '/' . $canonicalPath;
     <link rel="icon" href="<?= $base ?>assets/img/favicon-01.png" type="image/png" sizes="36x36">
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css?v=industry-1">
     <link rel="stylesheet" href="<?= $base ?>assets/css/visitor-settings.css?v=2">
-    <script src="<?= $base ?>assets/js/visitor-settings.js?v=3" <?= $pixelEnabled ? 'data-pixel="' . $pixelId . '"' : '' ?> defer></script>
+    <script src="<?= $base ?>assets/js/visitor-settings.js?v=4" <?= $pixelEnabled ? 'data-pixel="' . $pixelId . '"' : '' ?> defer></script>
     <script src="<?= $base ?>assets/js/main.js" defer></script>
   </head>

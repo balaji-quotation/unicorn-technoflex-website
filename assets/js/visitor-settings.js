@@ -8,9 +8,14 @@
   const path = new URL('../../', document.currentScript.src).pathname;
   const pixel = document.currentScript.dataset.pixel;
   const ads = cookies.querySelector('#ads-permission');
-  const key = pixel ? 'ut_cookie_choice_ads_v1' : 'ut_cookie_choice';
+  const preview = document.querySelector('#local-pixel-preview');
+  const key = preview ? 'ut_cookie_preview_v1' : pixel ? 'ut_cookie_choice_ads_v1' : 'ut_cookie_choice';
   let pixelStarted = false;
   function applyAds(enabled) {
+    if (preview) {
+      preview.textContent = enabled ? 'Local test: PageView enabled (simulated).' : 'Local test: advertising disabled.';
+      return;
+    }
     if (!pixel) return;
     if (!enabled) {
       if (pixelStarted) window.fbq('consent', 'revoke');
