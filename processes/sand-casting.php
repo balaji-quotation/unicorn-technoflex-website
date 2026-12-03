@@ -1,6 +1,6 @@
 <?php
-$title = 'Sand Casting | Unicorn Technoflex';
-$description = 'Sand casting forms a component in a sand mould.';
+$title = 'Shell Moulding & No-Bake Casting in Gujarat | Unicorn Technoflex';
+$description = 'Compare in-house shell moulding and no-bake sand casting in Gondal. Share your alloy, component weight and batch size for a manufacturing review.';
 $canonicalPath = 'processes/sand-casting.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

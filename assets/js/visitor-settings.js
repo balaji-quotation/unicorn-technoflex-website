@@ -6,7 +6,39 @@
   const details = cookies.querySelector('#cookie-details');
   const social = cookies.querySelector('#social-permission');
   const path = new URL('../../', document.currentScript.src).pathname;
-  const key = 'ut_cookie_choice';
+  const pixel = document.currentScript.dataset.pixel;
+  const ads = cookies.querySelector('#ads-permission');
+  const key = pixel ? 'ut_cookie_choice_ads_v1' : 'ut_cookie_choice';
+  let pixelStarted = false;
+  function applyAds(enabled) {
+    if (!pixel) return;
+    if (!enabled) {
+      if (pixelStarted) window.fbq('consent', 'revoke');
+      return;
+    }
+    if (pixelStarted) {
+      window.fbq('consent', 'grant');
+      return;
+    }
+    function fbq() {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    }
+    fbq.queue = [];
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    window.fbq = window._fbq = fbq;
+    pixelStarted = true;
+    fbq('consent', 'grant');
+    fbq('set', 'autoConfig', false, pixel);
+    fbq('init', pixel);
+    fbq('track', 'PageView');
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(script);
+  }
   function cookieChoice() {
     const value = document.cookie.split('; ').find(item => item.startsWith(key + '='));
     return value ? value.slice(key.length + 1) : '';
@@ -23,12 +55,14 @@
   function showPreferences(manage) {
     controls.hidden = manage;
     details.hidden = !manage;
-    social.checked = cookieChoice() === 'all';
+    social.checked = ['all', 'social'].includes(cookieChoice());
+    if (ads) ads.checked = ['all', 'ads'].includes(cookieChoice());
     if (!cookies.open) cookies.showModal();
   }
   function save(choice) {
     document.cookie = key + '=' + choice + '; Path=' + path + '; Max-Age=15552000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
-    applySocial(choice === 'all');
+    applySocial(['all', 'social'].includes(choice));
+    applyAds(['all', 'ads'].includes(choice));
     cookies.close();
   }
   document.querySelectorAll('[data-cookie-settings]').forEach(button => {
@@ -41,9 +75,14 @@
     showPreferences(true);
     social.focus();
   };
-  details.querySelector('[data-save]').onclick = () => save(social.checked ? 'all' : 'necessary');
-  applySocial(cookieChoice() === 'all');
-  if (!['all', 'necessary'].includes(cookieChoice())) showPreferences(false);
+  details.querySelector('[data-save]').onclick = () => {
+    if (!ads) return save(social.checked ? 'all' : 'necessary');
+    if (social.checked && ads.checked) return save('all');
+    save(social.checked ? 'social' : ads.checked ? 'ads' : 'necessary');
+  };
+  applySocial(['all', 'social'].includes(cookieChoice()));
+  applyAds(['all', 'ads'].includes(cookieChoice()));
+  if (!['all', 'necessary', 'social', 'ads'].includes(cookieChoice())) showPreferences(false);
 
   const options = {
     en: 'English', hi: 'हिन्दी', gu: 'ગુજરાતી', ar: 'العربية', bn: 'বাংলা',

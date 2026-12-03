@@ -1,6 +1,6 @@
 <?php
-$title = 'Machining | Unicorn Technoflex';
-$description = 'A machining enquiry starts with the relationship between the finished surfaces.';
+$title = 'Precision CNC, VMC & HMC Machining in Gujarat | Unicorn Technoflex';
+$description = 'Enquire about precision machining of custom metal components. Share your blank, drawing tolerances, surface finish and quantity for a CNC machining quote.';
 $canonicalPath = 'processes/machining.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

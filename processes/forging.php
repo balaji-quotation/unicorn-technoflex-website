@@ -1,6 +1,6 @@
 <?php
-$title = 'Forging | Unicorn Technoflex';
-$description = 'A forging starts with metal shaped under compressive force.';
+$title = 'Custom Forged Components in Gujarat | Unicorn Technoflex';
+$description = 'Request forged blanks or finished components to drawing. Review the forging process, material specification, machining allowance and sample requirements.';
 $canonicalPath = 'processes/forging.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/common/catalogue-photo.php';
-$title = 'Unicorn Technoflex | Custom Metal Components';
-$description = 'Unicorn Technoflex reviews custom metal component enquiries across investment casting, sand casting, forging and machining.';
+$title = 'Custom Metal Component Manufacturer in Gujarat | Unicorn Technoflex';
+$description = 'Custom cast, forged and CNC-machined components from Gondal, Gujarat. Explore our in-house facilities and request a quotation against your drawing.';
 $canonicalPath = '';
 $base = '';
 $common = __DIR__ . '/common/';

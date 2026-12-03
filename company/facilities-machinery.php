@@ -1,6 +1,6 @@
 <?php
-$title = 'Facilities & Machinery | Unicorn Technoflex';
-$description = 'Explore monthly casting and forging capacities, CNC/VMC/HMC machining, and in-house laboratory and quality inspection in Gondal, Gujarat.';
+$title = 'Casting, Forging & CNC Machining Facilities in Gondal | Unicorn Technoflex';
+$description = 'Explore in-house manufacturing capacity in Gondal, Gujarat, including investment casting, forging, shell moulding, no-bake casting and CNC/VMC/HMC machining.';
 $canonicalPath = 'company/facilities-machinery.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

@@ -1,5 +1,7 @@
 <?php
 $siteUrl = 'https://unicorntechnoflex.com';
+$pixelId = getenv('UNICORN_META_PIXEL_ID') ?: '';
+$pixelEnabled = preg_match('/^[0-9]{10,20}$/D', $pixelId) && in_array(strtolower($_SERVER['SERVER_NAME'] ?? ''), ['unicorntechnoflex.com', 'www.unicorntechnoflex.com'], true);
 $pageUrl = $siteUrl . '/' . $canonicalPath;
 ?>
 <head>
@@ -10,9 +12,13 @@ $pageUrl = $siteUrl . '/' . $canonicalPath;
     <meta property="og:description" content="<?= htmlspecialchars($description, ENT_QUOTES) ?>">
     <meta property="og:url" content="<?= htmlspecialchars($pageUrl, ENT_QUOTES) ?>">
     <meta property="og:image" content="<?= $siteUrl ?>/assets/img/unicornlogo.png">
+    <meta property="og:image:alt" content="Unicorn Technoflex company logo">
+    <meta name="twitter:title" content="<?= htmlspecialchars($title, ENT_QUOTES) ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($description, ENT_QUOTES) ?>">
+    <meta name="twitter:image" content="<?= $siteUrl ?>/assets/img/unicornlogo.png">
     <meta name="twitter:card" content="summary">
     <?php if ($canonicalPath === ''): ?>
-    <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'Organization','name'=>'Unicorn Technoflex','url'=>$siteUrl,'logo'=>$siteUrl.'/assets/img/unicornlogo.png'], JSON_UNESCAPED_SLASHES) ?></script>
+    <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'Organization','name'=>'Unicorn Technoflex','url'=>$siteUrl,'logo'=>$siteUrl.'/assets/img/unicornlogo.png','sameAs'=>['https://www.facebook.com/unicorntechnoflex','https://www.linkedin.com/in/unicorntechnoflex/']], JSON_UNESCAPED_SLASHES) ?></script>
     <?php endif; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,6 +28,6 @@ $pageUrl = $siteUrl . '/' . $canonicalPath;
     <link rel="icon" href="<?= $base ?>assets/img/favicon-01.png" type="image/png" sizes="36x36">
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css?v=industry-1">
     <link rel="stylesheet" href="<?= $base ?>assets/css/visitor-settings.css?v=2">
-    <script src="<?= $base ?>assets/js/visitor-settings.js?v=2" defer></script>
+    <script src="<?= $base ?>assets/js/visitor-settings.js?v=3" <?= $pixelEnabled ? 'data-pixel="' . $pixelId . '"' : '' ?> defer></script>
     <script src="<?= $base ?>assets/js/main.js" defer></script>
   </head>

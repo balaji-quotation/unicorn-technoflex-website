@@ -1,6 +1,6 @@
 <?php
-$title = 'Investment Casting | Unicorn Technoflex';
-$description = 'Investment casting uses a wax pattern and a ceramic shell to form metal parts with detailed profiles.';
+$title = 'Investment Casting Manufacturer in Gujarat | Unicorn Technoflex';
+$description = 'Explore investment casting for custom metal parts in Gondal, Gujarat. Review the wax pattern process, machining requirements and drawing details for a quote.';
 $canonicalPath = 'processes/investment-casting.php';
 $base = '../';
 $common = __DIR__ . '/../common/';
