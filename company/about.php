@@ -28,33 +28,37 @@ $common = __DIR__ . '/../common/';
         </div>
       </div>
     </section>
-    <section class="section section-paper" aria-labelledby="about-buyer-heading">
+    <section class="section section-paper" aria-labelledby="about-company-heading">
       <div class="container">
-        <div class="section-heading">
-          <div><span class="eyebrow">For sourcing teams</span><h2 id="about-buyer-heading">Before you <em>place an order.</em></h2></div>
-          <p>Start with the questions that matter for your component: where it will be made, how the sample will be approved and which records you need at delivery.</p>
-        </div>
+        <div class="section-heading"><div><span class="eyebrow">Our company</span><h2 id="about-company-heading">Inside <em>Unicorn Technoflex.</em></h2></div></div>
         <div class="about-mosaic">
-          <a class="about-tile has-photo" href="facilities-machinery.php">
-            <img src="../assets/img/processes/cnc-machining.webp" loading="lazy" alt="">
-            <div><h3>Facilities &amp; machinery <span aria-hidden="true">↗</span></h3><p>Ask where each operation will take place and who will inspect the finished part.</p></div>
-          </a>
-          <a class="about-tile has-photo" href="part-development.php">
+          <a class="about-tile has-photo" href="corporate-responsibility.php">
             <img src="../assets/img/processes/wax-presses.webp" loading="lazy" alt="">
-            <div><h3>Your first sample <span aria-hidden="true">↗</span></h3><p>Agree on the drawing revision and the features you want to approve before a production run.</p></div>
+            <div><h3>Corporate Responsibility <span aria-hidden="true">↗</span></h3><p>How to discuss site responsibilities and supporting records before placing an order.</p></div>
           </a>
-          <a class="about-tile" href="../quality/quality-inspection.php">
-            <div><h3>Quality &amp; inspection <span aria-hidden="true">↗</span></h3><p>Define which dimensions need measuring, how often to check them and what the report should show.</p></div>
+          <a class="about-tile has-photo" href="company-history.php">
+            <img src="../assets/img/processes/cnc-machining.webp" loading="lazy" alt="">
+            <div><h3>Our History <span aria-hidden="true">↗</span></h3><p>Get to know Unicorn Technoflex through its Gujarat base and the manufacturing work it undertakes today.</p></div>
           </a>
-          <a class="about-tile" href="../quality/certificates-documents.php">
-            <div><h3>Certificates &amp; reports <span aria-hidden="true">↗</span></h3><p>Specify the material records and site-specific certificates your purchasing team needs.</p></div>
+          <a class="about-tile" href="local-community.php">
+            <div><h3>Our Local Community <span aria-hidden="true">↗</span></h3><p>Find our Bhojpara location and get in touch about a visit, training enquiry or local collaboration.</p></div>
+          </a>
+          <a class="about-tile" href="company-updates.php">
+            <div><h3>Company Updates <span aria-hidden="true">↗</span></h3><p>Explore the company’s manufacturing guides and buyer resources.</p></div>
           </a>
           <div class="about-brand-tile"><img src="../assets/img/unicornlogo.png" alt="Unicorn Technoflex" loading="lazy"></div>
-          <a class="about-tile has-photo" href="../contact.php">
-            <img src="https://www.unicorntechnoflex.com/images/unicoentechnoflexindia.jpg" loading="lazy" alt="">
-            <div><h3>Contact our Gujarat team <span aria-hidden="true">↗</span></h3><p>Discuss your drawing with Unicorn Technoflex in Bhojpara, Gujarat.</p></div>
+          <a class="about-tile has-photo" href="join-us.php">
+            <img src="../assets/img/processes/cnc-machining.webp" loading="lazy" alt="">
+            <div><h3>Careers <span aria-hidden="true">↗</span></h3><p>Explore manufacturing work and send the team a career enquiry.</p></div>
           </a>
         </div>
+        <nav class="casting-related" aria-label="Supplier review resources">
+          <strong>Supplier review</strong>
+          <a href="facilities-machinery.php">Facilities &amp; machinery</a>
+          <a href="part-development.php">Sample development</a>
+          <a href="../quality/quality-inspection.php">Inspection</a>
+          <a href="../quality/certificates-documents.php">Certificates &amp; documents</a>
+        </nav>
       </div>
     </section>
     <section class="section" aria-labelledby="about-processes">
