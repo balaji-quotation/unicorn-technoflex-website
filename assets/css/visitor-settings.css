@@ -1,5 +1,12 @@
 .language-trigger,.cookie-link,.social-settings{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0}
-.language-trigger{display:inline-flex;align-items:center;gap:.45rem;min-height:32px;border-right:1px solid #69665f;padding-right:12px}.language-trigger span{color:#fa8f2f;font-size:20px}
+.utility .utility-inner{padding-right:0}
+.language-trigger{align-self:stretch;display:inline-flex;align-items:center;gap:.5rem;margin-left:auto;border-left:1px solid #66625c;padding:0 12px;color:#fff;white-space:nowrap}
+.language-trigger span{color:#fa8f2f;font-size:18px}
+.language-trigger:hover,.language-trigger:focus-visible{background:#35332e}
+.ut-translation-active iframe.goog-te-banner-frame,
+.ut-translation-active iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.ut-translation-active body > .skiptranslate:has(iframe){display:none!important}
+html.ut-translation-active,html.ut-translation-active body{top:0!important;margin-top:0!important}
 .cookie-link:hover,.social-settings{text-decoration:underline}
 .visit-dialog{box-sizing:border-box;color:#191814;background:#f8f5ee;padding:24px;border:1px solid #bfb9af;max-height:90vh;overflow:auto;box-shadow:0 12px 48px #0004}
 .visit-dialog:not([open]),.visit-dialog [hidden],iframe[data-social-src][hidden]{display:none}

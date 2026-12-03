@@ -1,13 +1,12 @@
 <div class="utility">
       <div class="container utility-inner">
         <div class="utility-left">
-          <button type="button" class="language-trigger notranslate" data-open-language aria-haspopup="dialog"><span aria-hidden="true">🌐︎</span> Language</button>
           <a href="<?= $base ?>contact.php">✉ <span>GET IN TOUCH</span>
           </a>
           <span class="utility-location">⌖ <span>Gujarat, India · Custom metal components</span>
           </span>
         </div>
-        <b class="utility-accent" aria-hidden="true"></b>
+        <button type="button" class="language-trigger notranslate" data-open-language title="Choose website language" aria-haspopup="dialog"><span aria-hidden="true">🌐︎</span> Language</button>
       </div>
     </div>
     <header class="site-header">

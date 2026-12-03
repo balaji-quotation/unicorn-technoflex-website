@@ -45,7 +45,13 @@
   applySocial(cookieChoice() === 'all');
   if (!['all', 'necessary'].includes(cookieChoice())) showPreferences(false);
 
-  const options = { en: 'English', hi: 'हिन्दी', gu: 'ગુજરાતી', de: 'Deutsch', fr: 'Français', es: 'Español' };
+  const options = {
+    en: 'English', hi: 'हिन्दी', gu: 'ગુજરાતી', ar: 'العربية', bn: 'বাংলা',
+    'zh-CN': '简体中文', 'zh-TW': '繁體中文', da: 'Dansk', nl: 'Nederlands',
+    fr: 'Français', de: 'Deutsch', id: 'Bahasa Indonesia', it: 'Italiano',
+    ja: '日本語', ko: '한국어', mr: 'मराठी', pl: 'Polski', pt: 'Português',
+    ru: 'Русский', es: 'Español', sv: 'Svenska', ta: 'தமிழ்', tr: 'Türkçe'
+  };
   const status = language.querySelector('#translation-status');
   const sessionKey = 'ut_language:' + path;
   function remember(code) {
@@ -93,6 +99,7 @@
       location.reload();
       return;
     }
+    document.documentElement.classList.add('ut-translation-active');
     status.textContent = 'Loading translation…';
     try {
       const select = await loadTranslator();
