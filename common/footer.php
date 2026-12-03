@@ -30,6 +30,7 @@
     <nav class="footer-links" aria-label="Footer buyer resources">
       <h2 class="footer-title">Buyer Resources</h2>
       <a href="<?= $base ?>company/about.php">About the company</a>
+      <a href="<?= $base ?>company/join-us.php">Careers</a>
       <a href="<?= $base ?>quality/quality-inspection.php">Quality &amp; inspection</a>
       <a href="<?= $base ?>resources/drawing-submission-guide.php">Drawing submission guide</a>
       <a href="<?= $base ?>resources/faq.php">Buyer FAQs</a>

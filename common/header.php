@@ -30,6 +30,7 @@
                 <a href="<?= $base ?>company/about.php">About</a>
                 <a href="<?= $base ?>company/facilities-machinery.php">Facilities &amp; Machinery</a>
                 <a href="<?= $base ?>company/part-development.php">How We Develop a Part</a>
+                <a href="<?= $base ?>company/join-us.php">Careers</a>
               </div>
             </details>
             <details class="nav-group">

@@ -1717,3 +1717,22 @@ html:has(.product-preview[open]) { overflow: hidden; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-identity { align-items: flex-start; flex-direction: column; }
 }
+
+.careers-hero { position: relative; isolation: isolate; background: #181715; color: #fff; }
+.careers-hero > img { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 67%; height: 100%; object-fit: cover; }
+.careers-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#181715 31%,rgb(24 23 21 / 93%) 42%,transparent 78%); }
+.careers-lead { max-width: 47%; padding-block: clamp(48px, 7vw, 104px); }
+.careers-lead h1 { color: #fff; font: 800 clamp(50px,6vw,88px)/.98 var(--display); text-transform: uppercase; margin: 18px 0; }
+.careers-lead p { line-height: 1.65; margin: 0 0 24px; }
+.careers .btn-orange { color: #181715; background: #fa8f2f; }
+.careers .btn-orange:is(:hover,:focus-visible) { color: #181715; background: #fff; border-color: #fa8f2f; }
+#career-enquiry { scroll-margin-top: 7rem; }
+.careers-questions details { padding: 18px 0; border-top: 1px solid var(--line); }
+.careers-questions summary { font-weight: 700; cursor: pointer; }
+.careers-questions p { margin: 12px 0 0; line-height: 1.6; }
+.careers-questions a { text-decoration: underline; }
+@media (max-width: 760px) {
+  .careers-hero > img { position: static; display: block; width: 100%; height: clamp(170px,46vw,300px); }
+  .careers-hero::before { display: none; }
+  .careers-lead { max-width: none; padding-block: 28px 38px; }
+}
