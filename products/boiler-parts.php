@@ -8,6 +8,8 @@ $productName = 'Boiler Parts';
 $applicationTitle = 'Components for boiler assemblies';
 $applicationText = 'A mounting bracket and a pressure-retaining component have different supply requirements. Identify the part on an assembly drawing and describe the temperature, medium and conditions it will encounter.';
 $supplyDetails = 'For a replacement, include the drawing revision and mating features. For a pressure-boundary part, supply the governing specification, material traceability and inspection requirements for feasibility review before quotation.';
+$orderTitle = 'Ordering a replacement';
+$orderText = 'Use the assembly item number to distinguish similar brackets, covers or supports. For paired or handed parts, identify left and right separately. State whether the order covers the loose component or an item with welded attachments.';
 ?>
 <!doctype html>
 <html lang="en">

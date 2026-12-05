@@ -65,13 +65,21 @@ $common = __DIR__ . '/common/';
       </section>
       <section class="section section-dark" id="products">
         <div class="container">
-          <div class="split-section">
-            <div class="section-heading"><div>
-              <span class="eyebrow">Product catalogue</span>
-              <h2>Browse by <em>category.</em></h2>
-              <p>Choose your application to explore component families.</p>
-            </div></div>
-            <?php require $common . 'category-links.php'; ?>
+          <div class="section-heading"><div>
+            <span class="eyebrow">Product catalogue</span>
+            <h2>Explore product <em>categories.</em></h2>
+          </div></div>
+          <div class="feature-grid product-grid">
+            <?php foreach ($productCategories as $key => [$label]): ?>
+              <a class="feature-card" href="products/category.php?type=<?= $key ?>">
+                <img class="catalogue-photo" src="assets/img/categories/<?= $key ?>.webp" width="720" height="480" alt="" loading="lazy">
+                <div class="feature-copy">
+                  <h3><?= htmlspecialchars($label) ?></h3>
+                  <p><?= htmlspecialchars($categoryDetails[$key]['summary']) ?></p>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+              </a>
+            <?php endforeach; ?>
           </div>
         </div>
       </section>

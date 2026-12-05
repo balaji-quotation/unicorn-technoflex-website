@@ -8,6 +8,8 @@ $productName = 'Pump Casting Parts';
 $applicationTitle = 'Cast housings and covers for pumps';
 $applicationText = 'A pump casing directs fluid through the pump. Its cover, joint faces and locating bores must fit the adjoining components. Section views help explain the shape of passages hidden inside the casting.';
 $supplyDetails = 'For a raw casting, show machining stock on faces and bores. For a finished housing, specify the reference faces, bore alignment, gasket areas and any leak-test acceptance criteria.';
+$orderTitle = 'Housing and cover alignment';
+$orderText = 'Show the joint between the housing and its cover, including locating steps or dowels. Identify surfaces machined together and whether the housing and cover must be supplied as a matched pair.';
 ?>
 <!doctype html>
 <html lang="en">

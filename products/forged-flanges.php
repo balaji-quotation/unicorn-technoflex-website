@@ -8,6 +8,8 @@ $productName = 'Forged Flanges';
 $applicationTitle = 'Bolted connections for pipes and equipment';
 $applicationText = 'A forged flange locates a bolted joint and provides a face for sealing. A replacement flange needs to match the mating bore, bolt pattern and gasket contact surface.';
 $supplyDetails = 'Specify a forged blank if your shop will finish the part. For a machined flange, identify the face profile and finish, hole layout, bore tolerance and any marking or material documentation required.';
+$orderTitle = 'Matching an existing flange';
+$orderText = 'Give the standard and designation where available. For a drawing-specific flange, show the bolt circle, hole count and orientation relative to any offset feature. Identify the gasket contact area and any protective packing needed for its finished face.';
 ?>
 <!doctype html>
 <html lang="en">

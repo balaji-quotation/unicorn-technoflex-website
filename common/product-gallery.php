@@ -4,6 +4,8 @@
     <div class="reading-copy">
       <p><?= htmlspecialchars($applicationText) ?></p>
       <p><?= htmlspecialchars($supplyDetails) ?></p>
+      <h3><?= htmlspecialchars($orderTitle) ?></h3>
+      <p><?= htmlspecialchars($orderText) ?></p>
     </div>
   </div>
 </section>

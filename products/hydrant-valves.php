@@ -8,6 +8,8 @@ $productName = 'Hydrant Valves';
 $applicationTitle = 'Hydrant valve bodies and interfaces';
 $applicationText = 'The valve body connects the water supply to the outlet. The seat and closure control flow, while the inlet and outlet must match the installation. Identify the exact component or assembly covered by your enquiry.';
 $supplyDetails = 'Mark the seat, stem alignment and connection faces that require machining after casting. For an assembly enquiry, include the test procedure, acceptance criteria and any approval required for the intended installation.';
+$orderTitle = 'Body casting or valve assembly?';
+$orderText = 'For a body only, indicate the surfaces your team will machine. For an assembled valve, list the spindle, seat, outlet fitting and operating hardware covered by the order. A marked assembly view helps separate supplied items from mating equipment.';
 ?>
 <!doctype html>
 <html lang="en">

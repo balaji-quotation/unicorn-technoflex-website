@@ -8,6 +8,8 @@ $productName = 'Fabricated Parts';
 $applicationTitle = 'Cut, formed and joined assemblies';
 $applicationText = 'A fabricated part combines sections, plate or sheet into an assembly. For a bracket or frame, the mounting points and the relationship between them often determine whether the finished part will fit.';
 $supplyDetails = 'Identify the material for each item and show the bends, joints and weld details. Mark faces or holes to be machined after joining and any areas that must remain free of coating.';
+$orderTitle = 'Reviewing the assembly before finishing';
+$orderText = 'Provide a parts list with thicknesses and quantities alongside the assembly drawing. Highlight holes that align across multiple plates and surfaces that need checking after welding. A marked view can also identify coating masks.';
 ?>
 <!doctype html>
 <html lang="en">

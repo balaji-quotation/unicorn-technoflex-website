@@ -8,6 +8,8 @@ $productName = 'Machined Parts';
 $applicationTitle = 'Precision features on blanks and bar stock';
 $applicationText = 'Machining produces the surfaces that locate, seal or move against another part. A shaft may need a turned bearing seat, while a housing may need a milled mounting face and a bored opening.';
 $supplyDetails = 'Show how each critical feature is measured from its datum. Specify the starting material, threads, edge treatment and surface finish, along with the dimensions to be reported at inspection.';
+$orderTitle = 'Quoting repeat batches';
+$orderText = 'For a repeat order, share the latest revision and any agreed first-sample inspection record. Identify changes to material, mating parts or finish since the previous batch, and list the quantity needed per release.';
 ?>
 <!doctype html>
 <html lang="en">

@@ -1803,3 +1803,8 @@ html:has(.product-preview[open]) { overflow: hidden; }
 .category-links a span { color: #fa8f2f; }
 .category-links a:is(:hover,:focus-visible,[aria-current]) { color: #171717; background: #fa8f2f; }
 .category-links a:is(:hover,:focus-visible,[aria-current]) span { color: inherit; }
+
+.product-grid .feature-copy { padding-bottom: 3rem; }
+.product-grid .feature-card:focus-visible { outline: 3px solid #fa8f2f; outline-offset: -3px; }
+.family-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.family-grid .feature-card { min-height: 0; }

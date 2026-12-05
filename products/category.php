@@ -10,7 +10,8 @@ if (!is_string($categorySlug) || !isset($productCategories[$categorySlug])) {
 }
 [$categoryName, $families] = $productCategories[$categorySlug];
 $title = $categoryName . ' Components | Unicorn Technoflex';
-$description = 'Explore component families for ' . $categoryName . ' and send your drawing for review.';
+$details = $categoryDetails[$categorySlug];
+$description = $details['summary'];
 $canonicalPath = 'products/category.php?type=' . $categorySlug;
 ?>
 <!doctype html>
@@ -20,22 +21,36 @@ $canonicalPath = 'products/category.php?type=' . $categorySlug;
 <?php require $common . 'header.php'; ?>
 <main>
   <section class="page-hero grid-paper">
-    <div class="container split-section">
+    <div class="container casting-intro">
       <div class="page-hero-copy">
         <div class="breadcrumb"><a href="../index.php#products">Product catalogue</a> / <?= htmlspecialchars($categoryName) ?></div>
         <h1><?= htmlspecialchars($categoryName) ?></h1>
-        <p>Select a component family below to see what to include with your drawing.</p>
+        <p><?= htmlspecialchars($description) ?></p>
       </div>
-      <?php require $common . 'category-links.php'; ?>
+      <div class="casting-frame">
+        <img src="../assets/img/categories/<?= $categorySlug ?>.webp" alt="<?= htmlspecialchars($details['alt']) ?>" width="720" height="480">
+      </div>
+    </div>
+  </section>
+  <section class="section section-paper">
+    <div class="container split-section">
+      <div class="section-heading"><h2>Planning your <?= htmlspecialchars($categoryName) ?> enquiry</h2></div>
+      <div class="reading-copy">
+        <p><?= htmlspecialchars($details['application']) ?></p>
+        <p><?= htmlspecialchars($details['enquiry']) ?></p>
+        <a class="btn btn-orange" href="../request-quote.php">Request a quote ↗</a>
+      </div>
     </div>
   </section>
   <section class="section section-dark">
     <div class="container">
-      <h2>Component families</h2>
-      <div class="feature-grid product-grid">
+      <div class="section-heading"><h2>Related component families</h2></div>
+      <div class="feature-grid product-grid family-grid">
         <?php foreach ($families as $family): ?>
           <a class="feature-card" href="<?= $family ?>.php">
-            <img class="catalogue-photo" src="../<?= cataloguePhoto($family) ?>" alt="" width="640" height="400" loading="lazy">
+            <?php if ($familyPhoto = productTitlePhoto($family)): ?>
+            <img class="catalogue-photo" src="../<?= htmlspecialchars($familyPhoto) ?>" alt="" width="640" height="400" loading="lazy">
+            <?php endif; ?>
             <div class="feature-copy">
               <h3><?= htmlspecialchars($productFamilies[$family][0]) ?></h3>
               <p><?= htmlspecialchars($productFamilies[$family][1]) ?></p>

@@ -8,6 +8,8 @@ $productName = 'Valve Casting Parts';
 $applicationTitle = 'Cast bodies and covers for valves';
 $applicationText = 'A valve body contains the flow passage and locates the internal components. A cover or bonnet closes the body and may guide the stem. Identify the item you need and its mating parts.';
 $supplyDetails = 'Show the seat position relative to the bore, the end connections and the body-to-cover joint. Separate casting dimensions from finished dimensions and identify the surfaces included in your inspection plan.';
+$orderTitle = 'Defining the supply boundary';
+$orderText = 'A body, bonnet and cover may have separate drawings even when purchased together. List each item, its revision and quantity. Identify sealing surfaces that require protection during handling and transport.';
 ?>
 <!doctype html>
 <html lang="en">

@@ -8,6 +8,8 @@ $productName = 'Camlock Couplings';
 $applicationTitle = 'Quick connections for fluid-transfer lines';
 $applicationText = 'A camlock coupling joins a hose or pipe to a matching adapter. The cam arms draw the two halves together against a gasket. Tell us which half you need and what it connects to at each end.';
 $supplyDetails = 'For a coupling body, mark the groove, gasket pocket and hose or threaded end on the drawing. Include the alloy and seal specification so the body and seal can be reviewed for the intended service.';
+$orderTitle = 'Ordering matching halves';
+$orderText = 'Identify the adapter and coupler separately, including their end connections. If the order includes cam arms, pins, retaining rings or gaskets, list them against the body so the quotation covers the complete set.';
 ?>
 <!doctype html>
 <html lang="en">

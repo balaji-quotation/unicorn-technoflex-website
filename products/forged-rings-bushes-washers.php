@@ -8,6 +8,8 @@ $productName = 'Forged Rings, Bushes & Washers';
 $applicationTitle = 'Annular components made to drawing';
 $applicationText = 'A ring can locate or space an assembly, a bush provides a sleeve around a pin or shaft, and a washer distributes load under a fastener. The mating part determines which diameters and faces control fit.';
 $supplyDetails = 'Specify the forged blank dimensions if you will finish the part yourself. For a finished item, mark bore fit, face parallelism and any concentricity, hardness or finish requirements on the drawing.';
+$orderTitle = 'Choosing the delivery condition';
+$orderText = 'For a bush that fits both a shaft and a housing, identify which diameter locates the part. For rings or washers ordered as blanks, distinguish the finished dimensions from the stock your machine shop needs for facing and boring.';
 ?>
 <!doctype html>
 <html lang="en">
