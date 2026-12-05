@@ -1,13 +1,13 @@
 <section class="page-hero grid-paper">
   <div class="container casting-intro">
     <div class="page-hero-copy">
-      <div class="breadcrumb"><a href="../index.php#products">Product catalogue</a> / Agriculture</div>
-      <h1>Agricultural machinery components</h1>
-      <p>Unicorn Technoflex develops cast, forged and machined parts to your drawing in Gondal, Gujarat. For a tractor housing, implement hub or irrigation pump body, we can review supply as a rough blank or as a finished component ready for your assembly checks.</p>
+      <div class="breadcrumb"><a href="../index.php#products">Product catalogue</a> / <?= htmlspecialchars($categoryName) ?></div>
+      <h1><?= htmlspecialchars($catalogue['heading']) ?></h1>
+      <p><?= htmlspecialchars($catalogue['intro']) ?></p>
       <a class="btn btn-orange" href="../request-quote.php#quoteForm">Send your drawing ↗</a>
     </div>
     <div class="casting-frame">
-      <img src="../assets/img/categories/agriculture.webp" width="960" height="640" alt="Illustration of agricultural gearbox housings, a bearing support, a pump casing and a wheel hub">
+      <img src="../assets/img/categories/<?= $categorySlug ?>.webp" width="960" height="640" alt="<?= htmlspecialchars($details['alt']) ?>">
     </div>
   </div>
 </section>
@@ -22,42 +22,29 @@
   </div>
 </section>
 
-<section class="section section-paper" aria-labelledby="agriculture-applications-title">
+<section class="section section-paper" aria-labelledby="<?= $categorySlug ?>-applications-title">
   <div class="container">
-    <div class="section-heading"><h2 id="agriculture-applications-title">Agricultural <em>applications</em></h2></div>
+    <div class="section-heading"><h2 id="<?= $categorySlug ?>-applications-title"><?= $categorySlug === 'agriculture' ? 'Agricultural' : htmlspecialchars($categoryName) ?> <em>applications</em></h2></div>
     <div class="ag-application-cards">
-      <article>
-        <h3>Gearbox housings</h3>
-        <p>In tractors and rotary tillers, the housing holds the shaft bearings in alignment. Mark the bearing bores and cover face on your drawing for machining review.</p>
-        <a href="machined-parts.php">Explore machined parts <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <h3>Hubs and pivot bushes</h3>
-        <p>Wheel hubs carry the implement wheel. Pivot bushes let linkage joints move around a pin. Include the mating shaft or pin size and the housing bore with your enquiry.</p>
-        <a href="forged-rings-bushes-washers.php">Explore rings and bushes <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <h3>Irrigation pump bodies</h3>
-        <p>The casing directs water from the impeller to the outlet. Show the cover joint, sealing faces and pipe connections so we can review how the body fits your pump.</p>
-        <a href="pump-casting-parts.php">Explore pump castings <span aria-hidden="true">↗</span></a>
-      </article>
+      <?php foreach ($catalogue['applications'] as [$heading, $copy, $path, $link]): ?>
+        <article>
+          <h3><?= htmlspecialchars($heading) ?></h3>
+          <p><?= htmlspecialchars($copy) ?></p>
+          <a href="<?= htmlspecialchars($path) ?>"><?= htmlspecialchars($link) ?> <span aria-hidden="true">↗</span></a>
+        </article>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
-<section class="section grid-paper" id="product-gallery" aria-labelledby="agriculture-gallery-title">
+<section class="section grid-paper" id="product-gallery" aria-labelledby="<?= $categorySlug ?>-gallery-title">
   <div class="container">
-    <div class="section-heading"><h2 id="agriculture-gallery-title">Agriculture <em>product gallery.</em></h2></div>
+    <div class="section-heading"><h2 id="<?= $categorySlug ?>-gallery-title"><?= htmlspecialchars($categoryName) ?> <em>product gallery.</em></h2></div>
     <div class="product-photo-gallery agriculture-gallery">
       <?php
-      $galleryParts = [
-          'Tractor transmission housing', 'Implement wheel hub', 'Disc harrow bearing housing', 'Rotary tiller gearbox housing',
-          'Irrigation pump casing', 'Pump cover', 'Pivot bush', 'Spacer ring',
-          'Linkage bracket', 'Bearing cap', 'Drive flange', 'Gearbox end cover',
-      ];
-      foreach ($galleryParts as $index => $part):
+      $folder = 'assets/img/categories/' . $categorySlug . '-gallery/';
+      foreach ($catalogue['parts'] as $index => $part):
           $number = sprintf('%02d', $index + 1);
-          $folder = 'assets/img/categories/agriculture-gallery/';
           $file = $folder . 'sample-' . $number . '.webp';
           foreach (['jpg', 'webp', 'png', 'jpeg'] as $extension) {
               $candidate = $folder . $number . '.' . $extension;
@@ -70,7 +57,7 @@
         <a class="product-photo-slot" href="<?= $base . $file ?>" aria-label="View <?= htmlspecialchars($part) ?>">
           <img src="<?= $base . $file ?>" alt="<?= htmlspecialchars($part) ?>" loading="lazy" width="384" height="341">
           <span class="agriculture-gallery-caption" aria-hidden="true">
-            <small>Agriculture</small>
+            <small><?= htmlspecialchars($categoryName) ?></small>
             <strong><?= htmlspecialchars($part) ?></strong>
           </span>
         </a>
@@ -91,7 +78,7 @@
   <div class="container split-section">
     <div class="split-copy">
       <h2>What you review before production</h2>
-      <p>For an implement hub, the wheel mounting face and bearing seat are useful starting points for a first-sample check. Your drawing defines the dimensions, tolerances and reference faces used for acceptance.</p>
+      <p><?= htmlspecialchars($catalogue['inspection']) ?></p>
       <a href="../quality/quality-inspection.php">Explore quality and inspection ↗</a>
     </div>
     <div class="check-panel">
@@ -109,8 +96,8 @@
   <div class="container split-section">
     <div class="section-heading"><h2>Have a drawing or <em>a replacement part?</em></h2></div>
     <div class="reading-copy">
-      <p>Send the latest drawing, material grade, trial quantity and expected batch size. For a replacement, include a photo of the installed part, the equipment model and any dimensions you can verify. Tell us when the parts are needed for assembly or the next field season.</p>
-      <a class="btn btn-orange" href="../request-quote.php#quoteForm">Request an agriculture quote ↗</a>
+      <p><?= htmlspecialchars($details['enquiry']) ?></p>
+      <a class="btn btn-orange" href="../request-quote.php#quoteForm">Request a quote ↗</a>
     </div>
   </div>
 </section>

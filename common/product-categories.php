@@ -24,7 +24,7 @@ $categoryDetails = [
     'agriculture' => [
         'summary' => 'Cast housings, hubs and bearing supports for farm equipment.',
         'application' => 'A tractor transmission housing carries shafts and bearings. On a disc harrow, a smaller bearing support locates the rotating shaft against the implement frame. For either enquiry, show the mating part and the faces used to position it.',
-        'enquiry' => 'For a new build, include the assembly drawing. For a replacement, identify the equipment model and distinguish worn measurements from the intended fit.',
+        'enquiry' => 'Send the latest drawing, material grade, trial quantity and expected batch size. For a replacement, include a photo of the installed part, the equipment model and any dimensions you can verify. Tell us when the parts are needed for assembly or the next field season.',
         'alt' => 'Five example agricultural castings on a workshop table',
     ],
     'automobile' => [
