@@ -12,6 +12,10 @@ if (!is_string($categorySlug) || !isset($productCategories[$categorySlug])) {
 $title = $categoryName . ' Components | Unicorn Technoflex';
 $details = $categoryDetails[$categorySlug];
 $description = $details['summary'];
+if ($categorySlug === 'agriculture') {
+    $title = 'Agricultural Machinery Castings & Machined Parts | Unicorn Technoflex';
+    $description = 'Explore agricultural housings, hubs and bushes made to drawing. Review in-house casting and forging capacities, CNC machining and first-sample inspection in Gondal, Gujarat.';
+}
 $canonicalPath = 'products/category.php?type=' . $categorySlug;
 ?>
 <!doctype html>
@@ -20,6 +24,9 @@ $canonicalPath = 'products/category.php?type=' . $categorySlug;
 <body id="top" data-root="<?= $base ?>">
 <?php require $common . 'header.php'; ?>
 <main>
+<?php if ($categorySlug === 'agriculture'): ?>
+  <?php require $common . 'agriculture-catalogue.php'; ?>
+<?php else: ?>
   <section class="page-hero grid-paper">
     <div class="container casting-intro">
       <div class="page-hero-copy">
@@ -61,6 +68,7 @@ $canonicalPath = 'products/category.php?type=' . $categorySlug;
       </div>
     </div>
   </section>
+<?php endif; ?>
 </main>
 <?php require $common . 'footer.php'; ?>
 </body>
