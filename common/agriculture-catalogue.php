@@ -46,7 +46,7 @@
 <section class="section grid-paper" id="product-gallery" aria-labelledby="agriculture-gallery-title">
   <div class="container">
     <div class="section-heading"><h2 id="agriculture-gallery-title">Agriculture <em>product gallery.</em></h2></div>
-    <div class="product-photo-gallery">
+    <div class="product-photo-gallery agriculture-gallery">
       <?php
       $galleryParts = [
           'Tractor transmission housing', 'Implement wheel hub', 'Disc harrow bearing housing', 'Rotary tiller gearbox housing',
@@ -67,12 +67,13 @@
               }
           }
       ?>
-        <figure style="margin:0">
-          <a class="product-photo-slot" href="<?= $base . $file ?>">
-            <img src="<?= $base . $file ?>" alt="<?= htmlspecialchars($caption) ?>" loading="lazy" width="384" height="341">
-          </a>
-          <figcaption><?= htmlspecialchars($caption) ?></figcaption>
-        </figure>
+        <a class="product-photo-slot" href="<?= $base . $file ?>" aria-label="View <?= htmlspecialchars($caption) ?>">
+          <img src="<?= $base . $file ?>" alt="<?= htmlspecialchars($caption) ?>" loading="lazy" width="384" height="341">
+          <span class="agriculture-gallery-caption" aria-hidden="true">
+            <small><?= $caption === $part ? 'Agriculture' : 'Sample image' ?></small>
+            <strong><?= htmlspecialchars($part) ?></strong>
+          </span>
+        </a>
       <?php endforeach; ?>
     </div>
     <dialog class="product-preview" aria-labelledby="preview-caption">
