@@ -1830,3 +1830,32 @@ html:has(.product-preview[open]) { overflow: hidden; }
 }
 .agriculture-gallery-caption small { color: #fa8f2f; font-size: 13px; letter-spacing: .08em; }
 .agriculture-gallery-caption strong { font-size: clamp(18px, 1.7vw, 28px); line-height: 1.07; }
+
+.ag-application-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+}
+.ag-application-cards article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2vw, 32px);
+  border: 1px solid var(--line);
+  border-top: 3px solid #fa8f2f;
+  background: #faf8f3;
+}
+.ag-application-cards h3 { margin: 0; font: 750 clamp(24px, 2vw, 32px)/1.1 var(--display); }
+.ag-application-cards p { margin: 14px 0 20px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.ag-application-cards a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.ag-application-cards a span { color: #fa8f2f; }
+.ag-application-cards a:is(:hover, :focus-visible) { text-decoration: underline; }
+@media (max-width: 800px) { .ag-application-cards { grid-template-columns: 1fr; } }

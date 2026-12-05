@@ -23,21 +23,24 @@
   </div>
 </section>
 
-<section class="section grid-paper">
+<section class="section section-paper" aria-labelledby="agriculture-applications-title">
   <div class="container">
-    <div class="section-heading"><h2>Where the parts <em>fit.</em></h2></div>
-    <div class="industry-topics">
-      <article><h3>Tractor and tiller housings</h3>
-        <p>A gearbox housing locates the shaft bearings and mates with a cover. Mark the bearing bores, cover face and dowel locations so we can review which features need machining together.</p>
-        <a href="machined-parts.php">Machined parts ↗</a>
+    <div class="section-heading"><h2 id="agriculture-applications-title">Agricultural <em>applications</em></h2></div>
+    <div class="ag-application-cards">
+      <article>
+        <h3>Gearbox housings</h3>
+        <p>In tractors and rotary tillers, the housing holds the shaft bearings in alignment. Mark the bearing bores and cover face on your drawing for machining review.</p>
+        <a href="machined-parts.php">Explore machined parts <span aria-hidden="true">↗</span></a>
       </article>
-      <article><h3>Implement hubs and pivot bushes</h3>
-        <p>On a wheel hub or linkage bush, the shaft and housing determine the fit. Share both mating sizes and the installed length. For a replacement, identify worn surfaces before they are used as dimensional references.</p>
-        <a href="forged-rings-bushes-washers.php">Rings, bushes and washers ↗</a>
+      <article>
+        <h3>Hubs and pivot bushes</h3>
+        <p>Wheel hubs carry the implement wheel. Pivot bushes let linkage joints move around a pin. Include the mating shaft or pin size and the housing bore with your enquiry.</p>
+        <a href="forged-rings-bushes-washers.php">Explore rings and bushes <span aria-hidden="true">↗</span></a>
       </article>
-      <article><h3>Irrigation pump bodies</h3>
-        <p>A pump casing must match its cover and pipe connections. Mark the locating step, sealing faces and connection orientation. Specify any machining your own workshop will complete.</p>
-        <a href="pump-casting-parts.php">Pump casting parts ↗</a>
+      <article>
+        <h3>Irrigation pump bodies</h3>
+        <p>The casing directs water from the impeller to the outlet. Show the cover joint, sealing faces and pipe connections so we can review how the body fits your pump.</p>
+        <a href="pump-casting-parts.php">Explore pump castings <span aria-hidden="true">↗</span></a>
       </article>
     </div>
   </div>
