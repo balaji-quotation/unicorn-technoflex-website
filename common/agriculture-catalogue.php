@@ -6,10 +6,9 @@
       <p>Unicorn Technoflex develops cast, forged and machined parts to your drawing in Gondal, Gujarat. For a tractor housing, implement hub or irrigation pump body, we can review supply as a rough blank or as a finished component ready for your assembly checks.</p>
       <a class="btn btn-orange" href="../request-quote.php#quoteForm">Send your drawing ↗</a>
     </div>
-    <figure style="margin:0">
-      <div class="casting-frame" style="aspect-ratio:3/2"><img src="../assets/img/categories/agriculture.webp" width="960" height="640" alt="Illustration of gearbox housings, a bearing support, a pump body and a wheel hub"></div>
-      <figcaption>Illustrative agricultural components · Sample image</figcaption>
-    </figure>
+    <div class="casting-frame">
+      <img src="../assets/img/categories/agriculture.webp" width="960" height="640" alt="Illustration of agricultural gearbox housings, a bearing support, a pump casing and a wheel hub">
+    </div>
   </div>
 </section>
 
@@ -60,20 +59,18 @@
           $number = sprintf('%02d', $index + 1);
           $folder = 'assets/img/categories/agriculture-gallery/';
           $file = $folder . 'sample-' . $number . '.webp';
-          $caption = $part . ' · Sample image';
           foreach (['jpg', 'webp', 'png', 'jpeg'] as $extension) {
               $candidate = $folder . $number . '.' . $extension;
               if (is_file(dirname(__DIR__) . '/' . $candidate)) {
                   $file = $candidate;
-                  $caption = $part;
                   break;
               }
           }
       ?>
-        <a class="product-photo-slot" href="<?= $base . $file ?>" aria-label="View <?= htmlspecialchars($caption) ?>">
-          <img src="<?= $base . $file ?>" alt="<?= htmlspecialchars($caption) ?>" loading="lazy" width="384" height="341">
+        <a class="product-photo-slot" href="<?= $base . $file ?>" aria-label="View <?= htmlspecialchars($part) ?>">
+          <img src="<?= $base . $file ?>" alt="<?= htmlspecialchars($part) ?>" loading="lazy" width="384" height="341">
           <span class="agriculture-gallery-caption" aria-hidden="true">
-            <small><?= $caption === $part ? 'Agriculture' : 'Sample image' ?></small>
+            <small>Agriculture</small>
             <strong><?= htmlspecialchars($part) ?></strong>
           </span>
         </a>

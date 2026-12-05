@@ -1809,10 +1809,11 @@ html:has(.product-preview[open]) { overflow: hidden; }
 .family-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .family-grid .feature-card { min-height: 0; }
 
+.agriculture-gallery { gap: 0; }
 .agriculture-gallery .product-photo-slot {
   aspect-ratio: 8 / 7;
   overflow: hidden;
-  border: 2px solid #211f1b;
+  border: 1px solid #211f1b;
 }
 .agriculture-gallery .product-photo-slot img { object-fit: cover; }
 .agriculture-gallery-caption {
