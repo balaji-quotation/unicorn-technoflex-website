@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/product-categories.php'; ?>
 <div class="utility">
       <div class="container utility-inner">
         <div class="utility-left">
@@ -47,15 +48,9 @@
             <details class="nav-group">
               <summary>Products</summary>
               <div class="nav-drop">
-                <a href="<?= $base ?>products/camlock-couplings.php">Camlock Couplings</a>
-                <a href="<?= $base ?>products/hydrant-valves.php">Hydrant Valves</a>
-                <a href="<?= $base ?>products/forged-flanges.php">Forged Flanges</a>
-                <a href="<?= $base ?>products/boiler-parts.php">Boiler Parts</a>
-                <a href="<?= $base ?>products/pump-casting-parts.php">Pump Casting Parts</a>
-                <a href="<?= $base ?>products/valve-casting-parts.php">Valve Casting Parts</a>
-                <a href="<?= $base ?>products/forged-rings-bushes-washers.php">Forged Rings, Bushes &amp; Washers</a>
-                <a href="<?= $base ?>products/fabricated-parts.php">Fabricated Parts</a>
-                <a href="<?= $base ?>products/machined-parts.php">Machined Parts</a>
+                <?php foreach ($productCategories as $slug => [$name]): ?>
+                  <a href="<?= $base ?>products/category.php?type=<?= $slug ?>"><?= htmlspecialchars($name) ?></a>
+                <?php endforeach; ?>
               </div>
             </details>
             <details class="nav-group">

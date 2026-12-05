@@ -65,96 +65,13 @@ $common = __DIR__ . '/common/';
       </section>
       <section class="section section-dark" id="products">
         <div class="container">
-          <div class="section-heading">
-            <div>
+          <div class="split-section">
+            <div class="section-heading"><div>
               <span class="eyebrow">Product catalogue</span>
-              <h2>Components for <em>industrial work.</em>
-              </h2>
-            </div>
-            <p>Select a component family to prepare a quotation request.</p>
-          </div>
-          <div class="feature-grid product-grid">
-            <a class="feature-card" href="products/camlock-couplings.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('camlock-couplings') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">01</span>
-                <h3>Camlock Couplings</h3>
-                <p>Specify the mating connection, coupling size and service medium.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/hydrant-valves.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('hydrant-valves') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">02</span>
-                <h3>Hydrant Valves</h3>
-                <p>Include the inlet and outlet interfaces and required testing.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/forged-flanges.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('forged-flanges') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">03</span>
-                <h3>Forged Flanges</h3>
-                <p>Share the flange drawing, bolt pattern and material requirement.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/boiler-parts.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('boiler-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">04</span>
-                <h3>Boiler Parts</h3>
-                <p>Identify the assembly, service conditions and inspection requirements.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/pump-casting-parts.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('pump-casting-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">05</span>
-                <h3>Pump Casting Parts</h3>
-                <p>Mark mating faces, passages and machined features on the drawing.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/valve-casting-parts.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('valve-casting-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">06</span>
-                <h3>Valve Casting Parts</h3>
-                <p>Specify the body geometry, seating interfaces and required checks.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/forged-rings-bushes-washers.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('forged-rings-bushes-washers') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">07</span>
-                <h3>Forged Rings, Bushes &amp; Washers</h3>
-                <p>Provide inner and outer diameters, thickness and machining allowances.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/fabricated-parts.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('fabricated-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">08</span>
-                <h3>Fabricated Parts</h3>
-                <p>Share the assembly drawing, joint details and finishing requirements.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
-            <a class="feature-card" href="products/machined-parts.php">
-              <img class="catalogue-photo" src="<?= cataloguePhoto('machined-parts') ?>" alt="" width="640" height="400" loading="lazy" decoding="async">
-              <div class="feature-copy">
-                <span class="card-number">09</span>
-                <h3>Machined Parts</h3>
-                <p>Mark the datum surfaces, critical fits and surface finish.</p>
-                <span class="card-arrow">↗</span>
-              </div>
-            </a>
+              <h2>Browse by <em>category.</em></h2>
+              <p>Choose your application to explore component families.</p>
+            </div></div>
+            <?php require $common . 'category-links.php'; ?>
           </div>
         </div>
       </section>
