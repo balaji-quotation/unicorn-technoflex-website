@@ -43,6 +43,49 @@
   </div>
 </section>
 
+<section class="section grid-paper" id="product-gallery" aria-labelledby="agriculture-gallery-title">
+  <div class="container">
+    <div class="section-heading"><h2 id="agriculture-gallery-title">Agriculture <em>product gallery.</em></h2></div>
+    <div class="product-photo-gallery">
+      <?php
+      $galleryParts = [
+          'Tractor transmission housing', 'Implement wheel hub', 'Disc harrow bearing housing', 'Rotary tiller gearbox housing',
+          'Irrigation pump casing', 'Pump cover', 'Pivot bush', 'Spacer ring',
+          'Linkage bracket', 'Bearing cap', 'Drive flange', 'Gearbox end cover',
+      ];
+      foreach ($galleryParts as $index => $part):
+          $number = sprintf('%02d', $index + 1);
+          $folder = 'assets/img/categories/agriculture-gallery/';
+          $file = $folder . 'sample-' . $number . '.webp';
+          $caption = $part . ' · Sample image';
+          foreach (['jpg', 'webp', 'png', 'jpeg'] as $extension) {
+              $candidate = $folder . $number . '.' . $extension;
+              if (is_file(dirname(__DIR__) . '/' . $candidate)) {
+                  $file = $candidate;
+                  $caption = $part;
+                  break;
+              }
+          }
+      ?>
+        <figure style="margin:0">
+          <a class="product-photo-slot" href="<?= $base . $file ?>">
+            <img src="<?= $base . $file ?>" alt="<?= htmlspecialchars($caption) ?>" loading="lazy" width="384" height="341">
+          </a>
+          <figcaption><?= htmlspecialchars($caption) ?></figcaption>
+        </figure>
+      <?php endforeach; ?>
+    </div>
+    <dialog class="product-preview" aria-labelledby="preview-caption">
+      <img alt="">
+      <button type="button" class="preview-expand" aria-label="Enlarge photo" aria-pressed="false">⤢</button>
+      <form method="dialog" class="preview-caption">
+        <span id="preview-caption"></span>
+        <button class="preview-close" aria-label="Close photo preview" autofocus>×</button>
+      </form>
+    </dialog>
+  </div>
+</section>
+
 <section class="section section-paper">
   <div class="container split-section">
     <div class="split-copy">
