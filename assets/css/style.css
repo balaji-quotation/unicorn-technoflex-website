@@ -2,6 +2,9 @@
 /* Theme settings */
 :root {
   --paper: #f2efe8;
+  --paper-grid:
+    linear-gradient(rgba(30,25,20,.04) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(30,25,20,.04) 1px, transparent 1px) 0 0 / 64px 64px var(--paper);
   --paper2: #e7e3da;
   --ink: #171613;
   --ink2: #0b0b0b;
@@ -26,7 +29,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--paper-grid);
   font-family: var(--body);
   font-size: 15px;
 }
@@ -51,9 +54,7 @@ button,input,textarea,select {
 }
 
 .grid-paper {
-  background-color: var(--paper);
-  background-image: linear-gradient(rgba(30,25,20,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(30,25,20,.04) 1px,transparent 1px);
-  background-size: 64px 64px;
+  background: var(--paper-grid);
 }
 
 /* Header and navigation */
@@ -230,7 +231,7 @@ button,input,textarea,select {
 
 .nav-drop a:hover {
   color: var(--orange2);
-  background: var(--paper);
+  background: var(--paper-grid);
 }
 
 .nav-actions {
@@ -330,7 +331,7 @@ button,input,textarea,select {
 
 .search-results a {
   padding: 9px 12px;
-  background: var(--paper);
+  background: var(--paper-grid);
   font-size: 12px;
 }
 
@@ -690,7 +691,7 @@ button,input,textarea,select {
 
 .check-panel {
   padding: 30px;
-  background: var(--paper);
+  background: var(--paper-grid);
   border: 1px solid var(--line);
 }
 
@@ -1788,7 +1789,7 @@ html:has(.product-preview[open]) { overflow: hidden; }
     position: static;
     box-shadow: none;
     border: 0;
-    background: var(--paper);
+    background: var(--paper-grid);
     padding: 5px 10px;
   }
   .nav-actions {
