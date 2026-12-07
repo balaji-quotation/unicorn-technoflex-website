@@ -19,22 +19,6 @@
     }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-  const searchButton = document.getElementById('searchToggle');
-  const searchPanel = document.getElementById('searchPanel');
-  const searchInput = document.getElementById('siteSearch');
-  const searchResults = document.getElementById('searchResults');
-  const pages = Array.from(document.querySelectorAll('#mainNav a'), link => [
-    link.textContent.replace('↗', '').trim(), link.href
-  ]);
-  if (searchButton && searchPanel) searchButton.addEventListener('click', () => {
-    searchPanel.hidden = !searchPanel.hidden;
-    searchButton.setAttribute('aria-expanded', String(!searchPanel.hidden));
-    if (!searchPanel.hidden && searchInput) searchInput.focus();
-  });
-  if (searchInput && searchResults) searchInput.addEventListener('input', () => {
-    const q = searchInput.value.trim().toLowerCase();
-    searchResults.innerHTML = q ? pages.filter(p => p[0].toLowerCase().includes(q)).slice(0,8).map(p => `<a href="${p[1]}">${p[0]}</a>`).join('') || '<span>No matching pages</span>' : '';
-  });
   const form = document.getElementById('quoteForm');
   if (form) form.addEventListener('submit', event => {
     if (event.submitter?.value === 'email') return;
@@ -83,11 +67,8 @@ document.addEventListener('keydown', event => {
     openGroup.querySelector('summary').focus();
     return;
   }
-  const panel = document.getElementById('searchPanel');
-  if (!panel.hidden) {
-    document.getElementById('searchToggle').click();
-    document.getElementById('searchToggle').focus();
-  } else if (document.getElementById('mainNav').classList.contains('open')) {
+  if (document.getElementById('searchPanel')?.open) return;
+  if (document.getElementById('mainNav').classList.contains('open')) {
     document.getElementById('menuToggle').click();
     document.getElementById('menuToggle').focus();
   }
@@ -231,4 +212,147 @@ if (whatsappWidget) {
   preview.addEventListener('keydown', event => {
     if (event.key === 'Escape') event.stopPropagation();
   });
+})();
+
+(() => {
+  const panel = document.getElementById('searchPanel');
+  if (!panel) return;
+  const input = document.getElementById('siteSearch');
+  const status = document.getElementById('searchStatus');
+  const results = document.getElementById('searchResults');
+  const root = panel.dataset.root;
+  const suggestions = [
+    ['Product catalogue', 'index.php#products', 'Products'],
+    ['Manufacturing facilities', 'company/facilities-machinery.php', 'Capacity and machinery'],
+    ['Drawing submission guide', 'resources/drawing-submission-guide.php', 'Resources'],
+    ['Request a quote', 'request-quote.php', 'Buyer enquiries'],
+    ['Contact our team', 'contact.php', 'Email, WhatsApp and directions']
+  ];
+  const aliases = {
+    'request-quote.php': 'rfq quotation pricing price cost enquiry inquiry upload drawing',
+    'contact.php': 'phone telephone mobile address location map email whatsapp 9727201111',
+    'company/join-us.php': 'jobs recruitment hiring vacancies careers',
+    'company/facilities-machinery.php': 'factory capacity mt cnc vmc hmc',
+    'quality/certificates-documents.php': 'iso certificates documents reports',
+    'processes/machining.php': 'cnc vmc hmc',
+    'processes/investment-casting.php': 'lost wax',
+    'resources/faq.php': 'faq questions answers moq nda'
+  };
+  const normalize = text => text.toLowerCase().replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\bmolding\b/g, 'moulding')
+    .replace(/\bcam lock\b/g, 'camlock').replace(/\bno bake\b/g, 'nobake');
+  let index;
+  let loading = false;
+  let firstResult;
+  function render() {
+    firstResult = null;
+    const query = normalize(input.value);
+    const words = query.split(' ').filter(word => word !== 'and');
+    let matches = suggestions;
+    status.textContent = 'Popular destinations';
+    if (query && !index) {
+      status.textContent = loading ? 'Searching the website…' : 'Search is unavailable. Try these links or reopen search.';
+    } else if (input.value.trim()) {
+      matches = [];
+      if (query) {
+        for (const item of index) {
+          const {title, keywords, text, entry} = item;
+          if (!words.every(word => text.includes(word))) continue;
+          let score = title === query ? 200 : title.startsWith(query) ? 100 : title.includes(query) ? 75 : 0;
+          for (const word of words) {
+            if (title.includes(word)) score += 20;
+            if (keywords.includes(word)) score += 12;
+          }
+          if (text.includes(query)) score += 5;
+          if (entry[1].startsWith('products/')) score += 3;
+          if (entry[1] === 'processes/machining.php' && ['cnc','vmc','hmc'].includes(query)) score += 20;
+          matches.push({score, entry});
+        }
+      }
+      matches = matches.sort((a, b) => b.score - a.score).map(match => match.entry);
+      status.textContent = matches.length ? matches.length + (matches.length === 1 ? ' result' : ' results')
+        : 'No matches. Try a shorter part name or contact our team.';
+      if (matches.length) firstResult = matches[0][1];
+      else matches = suggestions.slice(-2);
+    }
+    results.replaceChildren();
+    for (const [name, path, section, summary] of matches) {
+      const link = document.createElement('a');
+      link.href = root + path;
+      const title = document.createElement('strong');
+      title.textContent = name;
+      const detail = document.createElement('small');
+      detail.textContent = summary ? section + ' · ' + summary : section;
+      link.append(title, detail);
+      results.append(link);
+    }
+    results.scrollTop = 0;
+  }
+  document.getElementById('searchToggle').addEventListener('click', async () => {
+    input.value = '';
+    panel.showModal();
+    input.focus();
+    if (index || loading) return render();
+    loading = true;
+    render();
+    try {
+      const response = await fetch(root + 'search-index.php');
+      if (!response.ok) throw new Error('Search index unavailable');
+      const entries = await response.json();
+      index = entries.map(entry => {
+        const [name, path, section, summary, body] = entry;
+        const keywords = aliases[path] || '';
+        return {entry, title: normalize(name), keywords, text: normalize([name, section, summary, keywords, body].join(' '))};
+      });
+    } catch {
+      index = null;
+    } finally {
+      loading = false;
+      render();
+    }
+  });
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      results.querySelector('a')?.focus();
+    } else if (event.key === 'Enter' && firstResult) {
+      event.preventDefault();
+      results.querySelector('a')?.click();
+    }
+  });
+  results.addEventListener('click', event => {
+    if (!event.target.closest('a')) return;
+    panel.close();
+    if (document.getElementById('mainNav').classList.contains('open')) {
+      document.getElementById('menuToggle').click();
+    }
+  });
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      panel.close();
+    }
+    if (!event.target.closest('#searchResults a')) return;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      const link = event.target.closest('a');
+      if (event.key === 'ArrowUp') (link.previousElementSibling || input).focus();
+      else link.nextElementSibling?.focus();
+    }
+  });
+  panel.addEventListener('click', event => {
+    if (event.target === panel && !panel.matches(':hover')) panel.close();
+  });
+  const questions = document.querySelectorAll('.faq-item');
+  questions.forEach((question, i) => question.id = 'question-' + (i + 1));
+  function showQuestion() {
+    const question = document.getElementById(location.hash.slice(1));
+    if (question?.matches('.faq-item')) {
+      question.open = true;
+      question.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', showQuestion);
+  showQuestion();
 })();

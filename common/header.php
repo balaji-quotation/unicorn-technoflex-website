@@ -72,17 +72,22 @@
             <a href="<?= $base ?>contact.php">Contact</a>
           </div>
           <div class="nav-actions">
-            <button class="icon-btn" id="searchToggle" aria-label="Search pages" aria-expanded="false" aria-controls="searchPanel">⌕</button>
+            <button class="icon-btn" id="searchToggle" aria-label="Search website" aria-haspopup="dialog" aria-controls="searchPanel"><span class="search-icon" aria-hidden="true"></span></button>
             <a class="btn btn-orange quote-nav" href="<?= $base ?>request-quote.php">Request a Quote <b>↗</b>
             </a>
           </div>
         </div>
       </nav>
-      <div class="search-panel" id="searchPanel" hidden>
-        <div class="container search-inner">
-          <label for="siteSearch">Search pages</label>
-          <input id="siteSearch" type="search" placeholder="Search processes, products, resources…">
-          <div id="searchResults" class="search-results"></div>
+      <dialog class="search-panel" id="searchPanel" aria-labelledby="searchTitle" data-root="<?= $base ?>">
+        <form method="dialog" class="search-heading">
+          <h2 id="searchTitle">Search Unicorn Technoflex</h2>
+          <button type="submit" aria-label="Close search">×</button>
+        </form>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="siteSearch" type="search" aria-label="Search the website" placeholder="Search parts, processes, FAQs…" autocomplete="off" autofocus>
         </div>
-      </div>
+        <p id="searchStatus" role="status"></p>
+        <div class="search-results" id="searchResults"></div>
+      </dialog>
     </header>

@@ -1,5 +1,5 @@
 <?php
-function processPhoto(string $prefix, string $slot, string $label): void
+$processPhoto = static function (string $prefix, string $slot, string $label): void
 {
     $stem = 'assets/img/processes/' . $prefix . '-' . $slot;
     $source = '';
@@ -16,7 +16,7 @@ function processPhoto(string $prefix, string $slot, string $label): void
       <?php endif; ?>
     </div>
     <?php
-}
+};
 ?>
 <section class="page-hero grid-paper">
   <div class="container casting-intro">
@@ -30,7 +30,7 @@ function processPhoto(string $prefix, string $slot, string $label): void
         <a class="btn btn-outline" href="#casting-steps">See the process ↓</a>
       </div>
     </div>
-    <?php processPhoto($photoPrefix, 'hero', $processName . ' facility'); ?>
+    <?php $processPhoto($photoPrefix, 'hero', $processName . ' facility'); ?>
   </div>
 </section>
 <section class="section" id="casting-steps">
@@ -43,7 +43,7 @@ function processPhoto(string $prefix, string $slot, string $label): void
       <?php foreach ($steps as $index => [$heading, $detail]): ?>
         <?php $number = sprintf('%02d', $index + 1); ?>
         <li>
-          <?php processPhoto($photoPrefix, 'step-' . $number, $heading); ?>
+          <?php $processPhoto($photoPrefix, 'step-' . $number, $heading); ?>
           <div class="casting-step-copy">
             <span class="casting-number" aria-hidden="true"><?= $number ?></span>
             <div><h3><?= $heading ?></h3><p><?= $detail ?></p></div>

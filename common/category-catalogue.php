@@ -54,7 +54,7 @@
               }
           }
       ?>
-        <a class="product-photo-slot" href="<?= $base . $file ?>" aria-label="View <?= htmlspecialchars($part) ?>">
+        <a id="part-<?= $index + 1 ?>" class="product-photo-slot" href="<?= $base . $file ?>" aria-label="View <?= htmlspecialchars($part) ?>">
           <img src="<?= $base . $file ?>" alt="<?= htmlspecialchars($part) ?>" loading="lazy" width="384" height="341">
           <span class="agriculture-gallery-caption" aria-hidden="true">
             <small><?= htmlspecialchars($categoryName) ?></small>

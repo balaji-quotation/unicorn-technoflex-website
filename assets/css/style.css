@@ -305,51 +305,60 @@ button,input,textarea,select {
   display: none;
 }
 
-.search-panel {
+.search-icon {
+  display: inline-block;
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.search-icon::after {
+  content: "";
   position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  padding: 20px 0;
-  background: #fff;
-  border-top: 1px solid var(--line);
-  box-shadow: 0 16px 30px rgba(0,0,0,.13);
+  width: 8px;
+  height: 2px;
+  background: currentColor;
+  right: -6px;
+  bottom: -3px;
+  transform: rotate(45deg);
 }
-
-.search-inner {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 14px;
-  align-items: center;
+.search-panel {
+  width: min(720px, 94vw);
+  max-height: 85dvh;
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-top: 4px solid var(--orange);
+  box-shadow: 7px 7px var(--ink);
 }
-
-.search-inner label {
-  font: 800 12px var(--display);
-  text-transform: uppercase;
+.search-panel[open] { display: flex; flex-direction: column; }
+.search-panel::backdrop { background: rgb(10 9 7 / 65%); }
+html:has(.search-panel[open]) { overflow: hidden; }
+.search-heading, .search-field { display: flex; align-items: center; gap: 16px; }
+.search-heading { justify-content: space-between; margin-bottom: 18px; }
+.search-heading h2 { margin: 0; font: 700 clamp(25px, 4vw, 38px)/1 var(--display); text-transform: uppercase; }
+.search-heading button {
+  background: transparent;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  flex: 0 0 40px;
+  height: 40px;
+  font-size: 26px;
 }
-
-.search-inner input {
-  padding: 14px;
-  border: 1px solid var(--line);
-}
-
-.search-results {
-  grid-column: 1/-1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.search-results a {
-  padding: 9px 12px;
-  background: var(--paper-grid);
-  font-size: 12px;
-}
-
-.search-results a:hover {
-  background: var(--orange);
-  color: #fff;
-}
+.search-heading button:hover { background: var(--orange); }
+.search-field { padding: 0 14px; border: 1px solid var(--ink); background: white; }
+.search-field:focus-within { outline: 2px solid var(--orange); }
+.search-field input { min-width: 0; flex: 1; padding: 16px 0; border: none; outline: none; font-size: 16px; }
+#searchStatus { margin: 18px 0 10px; font-size: 14px; color: var(--muted); }
+.search-results { overflow-y: auto; overscroll-behavior: contain; }
+.search-results a { display: block; padding: 13px 12px; border-top: 1px solid var(--line); }
+.search-results a:is(:hover,:focus-visible) { background: white; box-shadow: inset 3px 0 var(--orange); outline: none; }
+.search-results strong { font-size: 17px; }
+.search-results small { display: block; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.search-results strong::after { content: " ↗"; color: var(--orange); }
+.product-photo-slot:target { outline: 3px solid var(--orange); outline-offset: 2px; }
 
 /* Hero and image placeholders */
 .hero {
@@ -1319,12 +1328,6 @@ button,input,textarea,select {
   }
   .quote-form {
     padding: 18px;
-  }
-  .search-inner {
-    grid-template-columns: 1fr;
-  }
-  .search-results {
-    grid-column: auto;
   }
 }
 
