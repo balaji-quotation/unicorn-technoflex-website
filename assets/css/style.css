@@ -1819,6 +1819,32 @@ html:has(.product-preview[open]) { overflow: hidden; }
 .category-links a:is(:hover,:focus-visible,[aria-current]) { color: #171717; background: #fa8f2f; }
 .category-links a:is(:hover,:focus-visible,[aria-current]) span { color: inherit; }
 
+.product-grid .catalogue-quote {
+  justify-content: center;
+  padding: clamp(22px, 2vw, 32px);
+  background: var(--orange);
+  color: var(--ink);
+}
+.catalogue-quote h3 {
+  margin: 0;
+  font: 800 clamp(34px, 3vw, 46px)/1 var(--display);
+  text-transform: uppercase;
+}
+.catalogue-quote p { margin: 16px 0 24px; line-height: 1.55; }
+.catalogue-quote span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+  font: 700 20px/1.2 var(--display);
+  text-transform: uppercase;
+}
+.product-grid .catalogue-quote:is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
 .product-grid .feature-copy { padding-bottom: 3rem; }
 .product-grid .feature-card:focus-visible { outline: 3px solid #fa8f2f; outline-offset: -3px; }
 .family-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }

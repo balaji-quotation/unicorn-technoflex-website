@@ -80,6 +80,11 @@ $common = __DIR__ . '/common/';
                 </div>
               </a>
             <?php endforeach; ?>
+            <a class="feature-card catalogue-quote" href="request-quote.php#quoteForm">
+              <h3>Need a custom part?</h3>
+              <p>Share your drawing, material grade and quantity for a manufacturing review.</p>
+              <span>Request a quote <b aria-hidden="true">↗</b></span>
+            </a>
           </div>
         </div>
       </section>
