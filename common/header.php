@@ -54,14 +54,6 @@
               </div>
             </details>
             <details class="nav-group">
-              <summary>Industries</summary>
-              <div class="nav-drop">
-                <a href="<?= $base ?>industries/agricultural-equipment.php">Agricultural Equipment</a>
-                <a href="<?= $base ?>industries/automotive.php">Automotive</a>
-                <a href="<?= $base ?>industries/pumps-valves-industrial-equipment.php">Pumps, Valves &amp; Industrial Equipment</a>
-              </div>
-            </details>
-            <details class="nav-group">
               <summary>Quality</summary>
               <div class="nav-drop">
                 <a href="<?= $base ?>quality/quality-inspection.php">Quality &amp; Inspection</a>

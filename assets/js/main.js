@@ -51,7 +51,23 @@
 })();
 
 const groups = Array.from(document.querySelectorAll('.nav-group'));
+const desktopNav = window.matchMedia('(min-width: 1201px)');
 for (const group of groups) {
+  let closeTimer;
+  group.addEventListener('pointerenter', event => {
+    if (!desktopNav.matches || event.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer);
+    group.open = true;
+  });
+  group.addEventListener('pointerleave', event => {
+    if (!desktopNav.matches || event.pointerType !== 'mouse') return;
+    closeTimer = setTimeout(() => {
+      if (!group.matches(':focus-within')) group.open = false;
+    }, 150);
+  });
+  group.addEventListener('focusout', event => {
+    if (desktopNav.matches && !group.contains(event.relatedTarget)) group.open = false;
+  });
   group.addEventListener('toggle', () => {
     if (group.open) groups.filter(other => other !== group).forEach(other => other.open = false);
   });

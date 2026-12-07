@@ -205,33 +205,44 @@ button,input,textarea,select {
 }
 
 .nav-group>summary::after {
-  content: '⌄';
-  padding-left: 5px;
-  color: var(--orange);
-  font-size: 13px;
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 3px 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
 }
-
+.nav-group[open]>summary::after { transform: rotate(225deg); margin-bottom: 0; }
+.nav-group[open]>summary { color: var(--ink); }
+.nav-group[open]>summary::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 2px;
+  background: var(--orange);
+}
+.nav-group>summary { position: relative; }
 .nav-drop {
-  min-width: 225px;
   position: absolute;
   top: 100%;
-  left: -18px;
+  left: -20px;
   display: grid;
-  padding: 8px;
-  background: #fff;
-  border-top: 3px solid var(--orange);
-  box-shadow: 0 16px 38px rgba(0,0,0,.14);
+  width: max-content;
+  min-width: 220px;
+  padding: 12px 0;
+  background: #eeeae1;
+  border: 1px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
 }
-
 .nav-drop a {
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
+  padding: 10px 21px;
+  font-weight: 500;
 }
-
-.nav-drop a:hover {
-  color: var(--orange2);
-  background: var(--paper-grid);
+.nav-drop a:is(:hover, :focus-visible) {
+  background: var(--orange);
+  color: var(--ink);
 }
 
 .nav-actions {
@@ -1737,7 +1748,6 @@ html:has(.product-preview[open]) { overflow: hidden; }
 .navbar .nav-links,.navbar .nav-drop a{font-size:14px}
 .navbar .nav-drop a{line-height:1.4}
 .navbar .nav-links a:focus-visible,.navbar summary:focus-visible{outline:2px solid #af5400;outline-offset:2px}
-.navbar .nav-group[open]>summary{text-decoration:underline;text-decoration-color:#fa8f2f;text-decoration-thickness:2px;text-underline-offset:6px}
 @media(min-width:1201px){.navbar .nav-links{gap:clamp(12px,1.15vw,22px)}.navbar .nav-area{gap:18px}.nav-drop{z-index:3}}
 @media(max-width:1200px){
   .navbar {
@@ -1787,9 +1797,10 @@ html:has(.product-preview[open]) { overflow: hidden; }
   }
   .nav-drop {
     position: static;
+    width: 100%;
+    min-width: 0;
     box-shadow: none;
     border: 0;
-    background: var(--paper-grid);
     padding: 5px 10px;
   }
   .nav-actions {
