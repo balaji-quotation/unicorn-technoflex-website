@@ -1,6 +1,6 @@
 <?php
 $title = 'Forged Rings, Bushes & Washers | Unicorn Technoflex';
-$description = 'For rings, bushes and washers, the relationship between the bore, outside diameter and thickness determines the blank and finishing requirements.';
+$description = 'Quote forged ring blanks, bushes and washers to drawing. Specify finished bore, outside diameter, face thickness and machining allowances.';
 $canonicalPath = 'products/forged-rings-bushes-washers.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/common/catalogue-photo.php';
-$title = 'Custom Metal Component Manufacturer in Gujarat | Unicorn Technoflex';
-$description = 'Custom cast, forged and CNC-machined components from Gondal, Gujarat. Explore our in-house facilities and request a quotation against your drawing.';
+$title = 'Casting, Forging & CNC Machining in Gujarat | Unicorn Technoflex';
+$description = 'Unicorn Technoflex manufactures custom metal components in Gondal, Gujarat, India. Request a quote for investment casting, sand casting, forging or CNC machining.';
 $canonicalPath = '';
 $base = '';
 $common = __DIR__ . '/common/';
@@ -20,7 +20,7 @@ $common = __DIR__ . '/common/';
               <span class="outline">Components</span>
               <br>to Your <span class="accent">Drawing.</span>
             </h1>
-            <p>From Gondal, Gujarat, we develop and supply custom metal components to your drawing. Our in-house facilities cover investment casting, forging, shell moulding, no-bake casting, CNC/VMC/HMC machining and laboratory inspection.</p>
+            <p>We manufacture custom metal components to your drawing in Gondal, Gujarat, India. Our in-house facilities cover investment casting, sand casting, forging, precision CNC, VMC and HMC machining, and laboratory inspection.</p>
             <div class="hero-actions">
               <a class="btn btn-orange" href="request-quote.php">Request a Quote <b>↗</b>
               </a>
@@ -28,7 +28,7 @@ $common = __DIR__ . '/common/';
               </a>
             </div>
           </div>
-          <figure class="hero-photo"><img src="https://www.unicorntechnoflex.com/images/unicoentechnoflexindia.jpg" alt="Unicorn Technoflex"></figure>
+          <figure class="hero-photo"><img src="https://www.unicorntechnoflex.com/images/unicoentechnoflexindia.jpg" alt="Molten metal being poured at a foundry" fetchpriority="high"></figure>
         </div>
       </section>
       <div class="ticker">
@@ -58,7 +58,7 @@ $common = __DIR__ . '/common/';
               <span class="eyebrow">In-house manufacturing capacity</span>
               <h2>Casting, forging <em>and machining.</em></h2>
             </div>
-            <p>Monthly capacities are shown in metric tonnes (MT). Share your part weight, material and batch size for a production review.</p>
+            <p>Our sand casting processes include shell moulding and no-bake casting. Compare monthly capacity in metric tonnes (MT) and share your part weight, material and batch size.</p>
           </div>
           <?php require $common . 'capability-cards.php'; ?>
         </div>

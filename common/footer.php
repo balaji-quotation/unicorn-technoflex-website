@@ -35,6 +35,7 @@
       <a href="<?= $base ?>resources/drawing-submission-guide.php">Drawing submission guide</a>
       <a href="<?= $base ?>resources/faq.php">Buyer FAQs</a>
       <a href="<?= $base ?>contact.php">Contact our team</a>
+      <a href="<?= $base ?>sitemap.php">Sitemap</a>
     </nav>
     <div class="footer-cta">
       <h2 class="footer-title">Quality Documents</h2>

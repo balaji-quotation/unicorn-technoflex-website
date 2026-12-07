@@ -1,6 +1,6 @@
 <?php
-$title = 'Fabricated Parts | Unicorn Technoflex';
-$description = 'For a fabricated component, include an assembly drawing and individual detail drawings.';
+$title = 'Custom Metal Fabrication & Welded Parts | Unicorn Technoflex';
+$description = 'Request a quote for fabricated metal parts and welded assemblies. Specify cut profiles, bends, joints, finishing and machining after welding.';
 $canonicalPath = 'products/fabricated-parts.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

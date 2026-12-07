@@ -1,6 +1,6 @@
 <?php
-$title = 'Frequently Asked Questions | Unicorn Technoflex';
-$description = 'Buyer questions about drawing confidentiality, minimum quantities, tooling costs, samples, inspection documents and shipping.';
+$title = 'Casting, Forging & Machining FAQs | Unicorn Technoflex';
+$description = 'Find answers about drawings, tooling costs, minimum order quantities, sample approval, inspection reports and shipping for custom metal components.';
 $canonicalPath = 'resources/faq.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

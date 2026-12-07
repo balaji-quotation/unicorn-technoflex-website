@@ -1924,3 +1924,14 @@ html:has(.product-preview[open]) { overflow: hidden; }
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
   .contact-layout iframe { height: 280px; min-height: 0; }
 }
+
+.site-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 36px 28px;
+  margin-top: 36px;
+}
+.site-directory nav { border-top: 3px solid var(--orange); }
+.site-directory h2 { font: 700 28px/1.1 var(--display); margin: 18px 0 12px; }
+.site-directory a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.site-directory a:is(:hover, :focus-visible) { text-decoration: underline 2px var(--orange); text-underline-offset: 4px; }

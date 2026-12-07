@@ -1,6 +1,6 @@
 <?php
-$title = 'Pump Casting Parts | Unicorn Technoflex';
-$description = 'For a pump housing or related casting, send views of the internal passages as well as the outside profile.';
+$title = 'Pump Castings, Housings & Covers | Unicorn Technoflex';
+$description = 'Review custom pump casing and cover requirements, from rough castings to finished bores and sealing faces. Send a drawing for a manufacturing quote.';
 $canonicalPath = 'products/pump-casting-parts.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

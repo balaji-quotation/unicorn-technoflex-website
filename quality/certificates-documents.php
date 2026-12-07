@@ -1,6 +1,6 @@
 <?php
-$title = 'Certificates & Documents | Unicorn Technoflex';
-$description = 'Tell us which certificates or reports your purchasing team needs before order release.';
+$title = 'Quality Certificates & Inspection Reports | Unicorn Technoflex';
+$description = 'Request material certificates, inspection reports and manufacturing records for your component. Confirm the documents needed before order release.';
 $canonicalPath = 'quality/certificates-documents.php';
 $base = '../';
 $documents = [

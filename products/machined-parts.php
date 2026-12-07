@@ -1,6 +1,6 @@
 <?php
-$title = 'Machined Parts | Unicorn Technoflex';
-$description = 'For a machined component, mark the surfaces that control fit and function.';
+$title = 'Precision CNC Machined Parts to Drawing | Unicorn Technoflex';
+$description = 'Request CNC, VMC or HMC machining for custom components. Specify the blank, bore tolerances, datum faces, surface finish and production quantities.';
 $canonicalPath = 'products/machined-parts.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

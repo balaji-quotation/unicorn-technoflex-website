@@ -1,6 +1,6 @@
 <?php
-$title = 'Request a Quote | Unicorn Technoflex';
-$description = 'Prepare a quotation enquiry for your custom metal component.';
+$title = 'Request a Casting, Forging or Machining Quote | Unicorn Technoflex';
+$description = 'Request a quotation for custom metal components. Send a drawing, material grade, sample quantity and production volume to Unicorn Technoflex in Gujarat.';
 $canonicalPath = 'request-quote.php';
 $base = '';
 function enquiryValue(string $field): string

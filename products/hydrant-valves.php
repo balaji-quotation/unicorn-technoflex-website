@@ -1,6 +1,6 @@
 <?php
-$title = 'Hydrant Valves | Unicorn Technoflex';
-$description = 'For hydrant valve components, specify whether you need a body, a machined part or an assembly.';
+$title = 'Hydrant Valve Bodies & Machined Components | Unicorn Technoflex';
+$description = 'Discuss cast hydrant valve bodies, machined seats and outlet connections. Share your drawing, material specification and acceptance requirements.';
 $canonicalPath = 'products/hydrant-valves.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

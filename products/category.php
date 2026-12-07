@@ -8,11 +8,11 @@ if (!is_string($categorySlug) || !isset($productCategories[$categorySlug])) {
     exit;
 }
 $categoryName = $productCategories[$categorySlug][0];
-$title = $categoryName . ' Components | Unicorn Technoflex';
 $catalogues = require $common . 'category-catalogues.php';
 $catalogue = $catalogues[$categorySlug];
 $details = $categoryDetails[$categorySlug];
-$description = $details['summary'];
+$title = $catalogue['heading'] . ' | Unicorn Technoflex';
+$description = $details['summary'] . ' Explore in-house processes and request a quote from Unicorn Technoflex in Gujarat.';
 if ($categorySlug === 'agriculture') {
     $title = 'Agricultural Machinery Castings & Machined Parts | Unicorn Technoflex';
     $description = 'Explore agricultural housings, hubs and bushes made to drawing. Review in-house casting and forging capacities, CNC machining and first-sample inspection in Gondal, Gujarat.';

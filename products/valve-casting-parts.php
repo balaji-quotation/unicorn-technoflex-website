@@ -1,6 +1,6 @@
 <?php
-$title = 'Valve Casting Parts | Unicorn Technoflex';
-$description = 'For valve bodies and covers, show the flow path, seat interfaces and mating faces.';
+$title = 'Valve Castings, Bodies & Bonnets | Unicorn Technoflex';
+$description = 'Explore custom cast valve bodies, covers and bonnets. Define seat locations, machined interfaces and inspection requirements for a quotation.';
 $canonicalPath = 'products/valve-casting-parts.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

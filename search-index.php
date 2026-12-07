@@ -1,5 +1,6 @@
 <?php
 // Index public catalogue routes only. No request value selects a file to include.
+header('X-Robots-Tag: noindex');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: public, max-age=300');
 require_once __DIR__ . '/common/product-categories.php';
@@ -25,11 +26,10 @@ function publicPage(string $file, string $type): array
 
 $entries = [];
 $catalogues = require __DIR__ . '/common/category-catalogues.php';
-preg_match_all('~<loc>https://unicorntechnoflex\.com/([^<]*)</loc>~', file_get_contents(__DIR__ . '/sitemap.xml'), $routes);
-foreach (array_unique($routes[1]) as $route) {
+foreach (require __DIR__ . '/common/public-routes.php' as $route) {
     $route = $route ?: 'index.php';
     [$file, $type] = array_pad(explode('?type=', $route, 2), 2, '');
-    if (!preg_match('~^(?:(?:company|products|industries|processes|quality|resources)/[a-z0-9-]+|index|contact|request-quote)\.php$~D', $file)
+    if (!preg_match('~^(?:(?:company|products|industries|processes|quality|resources)/[a-z0-9-]+|index|contact|request-quote|sitemap)\.php$~D', $file)
         || !is_file(__DIR__ . '/' . $file)) {
         continue;
     }

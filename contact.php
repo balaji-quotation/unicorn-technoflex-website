@@ -1,6 +1,6 @@
 <?php
-$title = 'Contact Unicorn Technoflex | Unicorn Technoflex';
-$description = 'Contact Unicorn Technoflex in Gujarat, India, to discuss a casting, forging or machining enquiry.';
+$title = 'Contact & Factory Location in Gondal | Unicorn Technoflex';
+$description = 'Contact Unicorn Technoflex in Gondal, Gujarat, India by email or WhatsApp. Get factory directions or discuss your casting, forging and machining requirements.';
 $canonicalPath = 'contact.php';
 $base = '';
 $common = __DIR__ . '/common/';

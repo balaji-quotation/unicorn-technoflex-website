@@ -1,6 +1,6 @@
 <?php
-$title = 'Forged Flanges | Unicorn Technoflex';
-$description = 'A flange drawing should show how the part mates, seals and fastens.';
+$title = 'Custom Forged Flanges & Machined Blanks | Unicorn Technoflex';
+$description = 'Enquire about forged flange blanks or finished pipe flanges made to drawing. Specify bore, facing, bolt pattern, material and inspection records.';
 $canonicalPath = 'products/forged-flanges.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

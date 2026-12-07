@@ -1,6 +1,6 @@
 <?php
-$title = 'Boiler Parts | Unicorn Technoflex';
-$description = 'Identify where the part fits in the boiler assembly and whether it forms part of the pressure boundary.';
+$title = 'Custom Boiler Parts & Supports | Unicorn Technoflex';
+$description = 'Request a drawing review for boiler brackets, covers and supports. Share service conditions, material grade and inspection requirements for your component.';
 $canonicalPath = 'products/boiler-parts.php';
 $base = '../';
 $common = __DIR__ . '/../common/';

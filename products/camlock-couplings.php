@@ -1,6 +1,6 @@
 <?php
-$title = 'Camlock Couplings | Unicorn Technoflex';
-$description = 'For a camlock coupling enquiry, identify both mating ends.';
+$title = 'Camlock Couplings & Adapters | Unicorn Technoflex';
+$description = 'Explore cam and groove coupling bodies, adapters and mating connections. Send the size, material, seal and end connection details for a quote.';
 $canonicalPath = 'products/camlock-couplings.php';
 $base = '../';
 $common = __DIR__ . '/../common/';
