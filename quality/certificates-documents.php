@@ -16,14 +16,17 @@ $common = __DIR__ . '/../common/';
 <?php require $common . 'head.php'; ?>
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
-  <main>
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Certificates &amp; Documents</div><span class="eyebrow">Quality documents</span><h1>Certificates &amp; Documents</h1><p>Tell us which certificates or reports your purchasing team needs before order release. We review document availability for the specific part, manufacturing site and order.</p></div></section>
+  <main class="utf-docs">
+<style>
+.utf-docs .document-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.utf-docs .document-card{margin:0;min-width:0;display:flex;flex-direction:column;border:1px solid #b8b6aa}.utf-docs .document-cover{aspect-ratio:3/4;height:auto;min-height:0;overflow:hidden}.utf-docs .document-cover img{width:100%;height:100%;object-fit:contain}.utf-docs .document-card figcaption{padding:16px;font-weight:700}.utf-docs .doc-detail{padding:0 16px 20px;font-size:15px;line-height:1.6}.utf-docs .hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px}.utf-docs #document-previews{scroll-margin-top:120px}.utf-docs .doc-note{margin:0 0 28px;max-width:850px}.utf-docs .doc-label{display:block;font-size:12px;font-weight:700;margin-top:8px;color:#555}@media(max-width:1000px){.utf-docs .document-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.utf-docs .document-cards{grid-template-columns:1fr}}
+</style>
+<section class="page-hero grid-paper"><div class="container casting-intro"><div class="page-hero-copy"><div class="breadcrumb"><a href="../index.php">Home</a> / Quality / Certificates &amp; Documents</div><span class="eyebrow">Quality documentation</span><h1>Certificates &amp; Documents</h1><p>Understand the quality records, material certificates and inspection reports to specify for your custom metal components. Confirm document availability and acceptance requirements before order release.</p><div class="hero-actions"><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a><a class="btn btn-outline" href="#document-previews">Explore Documents ↓</a></div></div><div class="casting-frame"><img src="../assets/img/processes/cnc-machining.webp" alt="CNC machining equipment for custom metal component manufacturing" loading="eager"></div></div></section>
     <section class="section" aria-labelledby="document-previews">
       <div class="container">
         <div class="section-heading">
-          <h2 id="document-previews">Document previews</h2>
+          <div><span class="eyebrow">Buyer documentation</span><h2 id="document-previews">Quality records &amp; <em>reports.</em></h2></div>
         </div>
-        <div class="document-cards">
+        <p class="doc-note">The following document categories help you specify your requirements. Sample previews are illustrative only and do not establish certification status or document availability for a particular order.</p><div class="document-cards">
           <?php foreach ($documents as $slug => $name):
               $preview = '';
               foreach (['jpg', 'webp', 'png', 'jpeg'] as $extension) {
@@ -46,7 +49,7 @@ $common = __DIR__ . '/../common/';
                   </div>
                 <?php endif; ?>
               </div>
-              <figcaption><?= htmlspecialchars($name) ?></figcaption>
+              <figcaption><?= htmlspecialchars($name) ?><span class="doc-label"><?= $preview !== '' ? 'Document preview — confirm validity and scope' : 'Illustrative sample' ?></span></figcaption><p class="doc-detail"><?= htmlspecialchars(['quality-management'=>'Confirm the required standard, issuing body, validity and manufacturing site scope.','material-test'=>'Specify material grade, heat or batch identification and required chemical or mechanical test results.','dimensional-inspection'=>'Identify drawing revision, critical dimensions, tolerances and required inspection format.','lot-traceability'=>'Agree the lot identification and records linking components to material and production batches.'][$slug]) ?></p>
             </figure>
           <?php endforeach; ?>
         </div>
