@@ -11,19 +11,14 @@ $common = __DIR__ . '/../common/';
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main>
-    <style>
-.faq-hero .faq-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,70px)}
-.faq-hero .faq-hero-text{min-width:0}
-.faq-hero .faq-hero-text h1{font-size:clamp(42px,5vw,90px);line-height:1.04}
-.faq-hero .faq-hero-photo{margin:0;min-width:0}
-.faq-hero .faq-hero-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-@media(max-width:767px){.faq-hero .faq-hero-grid{grid-template-columns:1fr;gap:24px}.faq-hero .faq-hero-text h1{font-size:clamp(38px,8vw,60px)}}
-</style>
-<section class="page-hero grid-paper faq-hero"><div class="container page-hero-copy faq-hero-grid"><div class="faq-hero-text">
-      <div class="breadcrumb"><a href="../index.php">Home</a> / Resources / Frequently Asked Questions</div>
-      <h1>Frequently Asked Questions</h1><p>Use these answers when preparing an enquiry or comparing quotations. Part-specific prices, lead times and acceptance requirements are agreed against your drawing and order quantity.</p>
-    </div><figure class="faq-hero-photo"><img src="../assets/img/processes/cnc-machining.webp" alt="CNC machining of custom industrial metal components" fetchpriority="high"></figure></div></section>
-    <section class="section section-paper"><div class="container utf-faq">
+    <section class="page-hero grid-paper"><div class="container casting-intro"><div class="page-hero-copy">
+      <div class="breadcrumb"><a href="../index.php">Home</a> / Resources / FAQ</div>
+      <span class="eyebrow">Buyer resources</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Find answers about custom metal components, casting, forging, machining, tooling, quality inspection and international delivery. Prepare your enquiry with confidence.</p>
+      <div class="hero-actions"><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a><a class="btn btn-outline" href="#faq-questions">Explore FAQs ↓</a></div>
+    </div><div class="casting-frame"><img src="../assets/img/processes/cnc-machining.webp" alt="CNC machining of custom industrial metal components" loading="eager"></div></div></section>
+    <section class="section section-paper" id="faq-questions"><div class="container utf-faq">
 <style>.utf-faq .faq-tools{display:grid;gap:16px;margin-bottom:36px}.utf-faq input{width:100%;padding:15px;border:1px solid #aaa;border-radius:4px;font:inherit;background:transparent;color:inherit}.utf-faq .faq-filters{display:flex;flex-wrap:wrap;gap:8px}.utf-faq .faq-filters button{font:inherit;padding:9px 14px;border:1px solid #aaa;border-radius:4px;background:transparent;color:inherit;cursor:pointer}.utf-faq .faq-filters button[aria-pressed=true]{background:#fa8f2f;color:#202020;border-color:#fa8f2f}.utf-faq .faq-group{margin-bottom:40px}.utf-faq [hidden]{display:none!important}.utf-faq :focus-visible{outline:2px solid #fa8f2f;outline-offset:3px}</style>
 <div class="faq-tools"><label for="faq-search">Search frequently asked questions</label><input id="faq-search" type="search" placeholder="Search materials, tooling, MOQ, delivery..."><div class="faq-filters" role="group" aria-label="FAQ categories"><button type="button" data-filter="all" aria-pressed="true">All questions</button><button type="button" data-filter="0" aria-pressed="false">General &amp; Company</button><button type="button" data-filter="1" aria-pressed="false">Manufacturing Processes</button><button type="button" data-filter="2" aria-pressed="false">Materials &amp; Technical Requirements</button><button type="button" data-filter="3" aria-pressed="false">Tooling &amp; Product Development</button><button type="button" data-filter="4" aria-pressed="false">Quality &amp; Inspection</button><button type="button" data-filter="5" aria-pressed="false">Pricing, MOQ &amp; Lead Time</button><button type="button" data-filter="6" aria-pressed="false">Export, Packing &amp; Delivery</button></div><p id="faq-count" role="status">36 questions</p></div>
 <section class="faq-group" data-category="0"><div class="section-heading"><h2>General &amp; Company</h2></div><div class="faq-list"><details class="faq-item"><summary>Do you manufacture custom metal components?</summary><p>Yes. We review customer drawings, CAD models and samples to develop components for the specified application.</p></details>
