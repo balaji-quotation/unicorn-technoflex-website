@@ -17,7 +17,7 @@ $common = __DIR__ . '/../common/';
       <h1>Frequently Asked Questions</h1>
       <p>Find answers about custom metal components, casting, forging, machining, tooling, quality inspection and international delivery. Prepare your enquiry with confidence.</p>
       <div class="hero-actions"><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a><a class="btn btn-outline" href="#faq-questions">Explore FAQs ↓</a></div>
-    </div><div class="casting-frame"><img src="../assets/img/processes/cnc-machining.webp" alt="CNC machining of custom industrial metal components" loading="eager"></div></div></section>
+    </div><div class="casting-frame"><img src="../assets/img/unicorn-technoflex-cnc-vmc-machining-engineering-team.webp" alt="Unicorn Technoflex CNC and VMC machining engineering team" loading="eager"></div></div></section>
     <section class="section section-paper" id="faq-questions"><div class="container utf-faq">
 <style>
 .utf-faq .faq-tools{display:grid;gap:18px;margin-bottom:42px;padding:clamp(18px,3vw,32px);border:1px solid #b8b6aa;background:#f5f3ed}
