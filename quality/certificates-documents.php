@@ -40,7 +40,7 @@ $common = __DIR__ . '/../common/';
             <figure class="document-card">
               <div class="document-cover">
                 <?php if ($preview !== ''): ?>
-                  <img src="<?= htmlspecialchars($preview, ENT_QUOTES) ?>" alt="<?= htmlspecialchars($name) ?> preview" loading="lazy">
+                  <a class="doc-open" href="<?= htmlspecialchars($preview, ENT_QUOTES) ?>" aria-label="View <?= htmlspecialchars($name, ENT_QUOTES) ?>"><img src="<?= htmlspecialchars($preview, ENT_QUOTES) ?>" alt="<?= htmlspecialchars($name) ?> preview" loading="lazy"></a>
                 <?php else: ?>
                   <div class="document-sheet">
                     <span class="document-sample">Sample</span>
@@ -50,13 +50,20 @@ $common = __DIR__ . '/../common/';
                 <?php endif; ?>
               </div>
               <figcaption><?= htmlspecialchars($name) ?><span class="doc-label"><?= $preview !== '' ? 'Document preview — confirm validity and scope' : 'Illustrative sample' ?></span></figcaption><p class="doc-detail"><?= htmlspecialchars(['quality-management'=>'Confirm the required standard, issuing body, validity and manufacturing site scope.','material-test'=>'Specify material grade, heat or batch identification and required chemical or mechanical test results.','dimensional-inspection'=>'Identify drawing revision, critical dimensions, tolerances and required inspection format.','lot-traceability'=>'Agree the lot identification and records linking components to material and production batches.'][$slug]) ?></p>
-            </figure>
+            <?php if ($preview !== ''): ?><a class="btn btn-outline doc-open" href="<?= htmlspecialchars($preview, ENT_QUOTES) ?>">View Certificate ↗</a><?php endif; ?>
+</figure>
           <?php endforeach; ?>
         </div>
       </div>
     </section>
     <section class="section section-paper"><div class="container split-section"><div class="section-heading"><h2>Documents to request</h2></div><div class="check-panel"><ul class="check-list"><li>Certificate type, issuing body and site scope required</li><li>Material certification and lot traceability</li><li>Dimensional or test report requirements</li><li>Document language and delivery stage</li></ul><a class="btn btn-orange" href="../request-quote.php">Request a Quote ↗</a></div></div></section>
-</main>
+<dialog id="doc-viewer" aria-label="Document preview"><div class="doc-toolbar"><button type="button" id="doc-zoom">Zoom +</button><a id="doc-download" download>Download</a><button type="button" id="doc-close" autofocus>Close ×</button></div><div class="doc-scroll"><img id="doc-image" alt="Document preview"></div></dialog>
+<style>
+.utf-docs .document-cover .doc-open{display:block;width:100%;height:100%;cursor:zoom-in}.utf-docs .document-card>.doc-open{margin:auto 16px 16px;display:flex;justify-content:center;align-items:center;min-height:48px}#doc-viewer{position:fixed;inset:0;margin:auto;width:min(1000px,94vw);max-height:90vh;padding:0;border:1px solid #171714;background:#f3f0e9;color:#171714;z-index:9999}#doc-viewer::backdrop{background:rgba(0,0,0,.8)}.doc-toolbar{display:flex;justify-content:flex-end;gap:10px;padding:12px;background:#171714;flex-wrap:wrap}.doc-toolbar button,.doc-toolbar a{background:#fa8f2f;color:#171714;border:0;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none}.doc-scroll{overflow:auto;max-height:75vh;padding:12px;text-align:center}#doc-image{display:block;width:auto;max-width:100%;height:auto;margin:auto}#doc-image.zoomed{width:180%;max-width:none}
+</style>
+<script>
+(()=>{const d=document.getElementById('doc-viewer'),img=document.getElementById('doc-image'),zoom=document.getElementById('doc-zoom'),download=document.getElementById('doc-download');if(!d||typeof d.showModal!=='function')return;document.querySelectorAll('.utf-docs .doc-open').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();img.src=a.href;img.classList.remove('zoomed');zoom.textContent='Zoom +';download.href=a.href;d.showModal();}));zoom.addEventListener('click',()=>{zoom.textContent=img.classList.toggle('zoomed')?'Zoom −':'Zoom +';});document.getElementById('doc-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
+</script></main>
   <?php require $common . 'footer.php'; ?>
 </body>
 </html>
