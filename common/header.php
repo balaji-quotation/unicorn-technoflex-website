@@ -1,13 +1,14 @@
 <?php require_once __DIR__ . '/product-categories.php'; ?>
+<style>.utility .utility-right{display:flex;align-items:center;gap:0;margin-left:auto}.utility .utility-right>a{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;color:inherit;text-decoration:none;white-space:nowrap}.utility .utility-right>a+a{border-left:1px solid #444}.utility .utility-location{display:inline-flex;align-items:center;gap:7px}.utility svg{width:17px;height:17px;fill:#fa8f2f;flex-shrink:0}.utility .utility-right>a:hover{color:#fa8f2f}@media(max-width:760px){.utility .utility-inner{flex-wrap:wrap;gap:4px}.utility .utility-right{margin-left:0;flex-wrap:wrap}.utility .utility-right>a{padding:8px}.utility .utility-location{display:none}}</style>
 <div class="utility">
       <div class="container utility-inner">
         <div class="utility-left">
           <a href="<?= $base ?>contact.php">✉ <span>GET IN TOUCH</span>
           </a>
-          <span class="utility-location">⌖ <span>Gujarat, India · Custom metal components</span>
+          <span class="utility-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Z"/><circle cx="12" cy="9" r="2.5" fill="#101010"/></svg> <span>Gujarat, India · Custom metal components</span>
           </span>
         </div>
-        <button type="button" class="language-trigger notranslate" data-open-language title="Choose website language" aria-haspopup="dialog"><span aria-hidden="true">🌐︎</span> Language</button>
+        <div class="utility-right"><a href="tel:+919727201111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 4c-2 7 10 19 17 17l2-3-5-4-3 3c-3-1-6-4-7-7l3-3Z"/></svg><span>+91 97272 01111</span></a><a href="<?= $base ?>login.php"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M3 22v-3a9 9 0 0 1 18 0v3Z"/></svg><span>Login</span></a><button type="button" class="language-trigger notranslate" data-open-language title="Choose website language" aria-haspopup="dialog"><span aria-hidden="true">🌐︎</span> Language</button></div>
       </div>
     </div>
     <header class="site-header">
