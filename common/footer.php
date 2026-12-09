@@ -51,6 +51,8 @@
   </div>
   <div class="container footer-bottom">
     <span>© <span data-year>2026</span> Unicorn Technoflex</span>
+    <a href="<?= $base ?>privacy-policy.php">Privacy Policy</a>
+    <a href="<?= $base ?>terms-conditions.php">Terms &amp; Conditions</a>
     <button type="button" class="cookie-link" data-cookie-settings>Cookie settings</button>
     <a href="#top">Back to top ↑</a>
   </div>
