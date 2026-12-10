@@ -90,7 +90,7 @@
                 <a href="<?= $base ?>resources/case-studies.php">Case Studies</a>
               </div>
             </details>
-            <a href="<?= $base ?>blog/">Blog</a>
+            <a href="<?= $base ?>blog/">News and Events</a>
             <a href="<?= $base ?>contact.php">Contact</a>
           </div>
           <div class="nav-actions">
