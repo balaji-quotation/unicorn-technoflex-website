@@ -6,7 +6,7 @@ $base = '';
 $common = __DIR__ . '/common/';
 require_once $common . 'product-categories.php';
 $groups = [
-    'Start here' => ['' => 'Home', 'contact.php' => 'Contact & directions', 'request-quote.php' => 'Request a quote'],
+    'Start here' => ['' => 'Home', 'contact.php' => 'Contact & directions', 'request-quote.php' => 'Request a quote', 'blog/' => 'News and Events'],
     'Manufacturing processes' => [],
     'Product categories' => [],
     'Component specifications' => [],
@@ -27,7 +27,47 @@ $labels = [
     'certificates-documents' => 'Certificates & documents',
     'pumps-valves-industrial-equipment' => 'Pumps, valves & industrial equipment',
 ];
-foreach (require $common . 'public-routes.php' as $url) {
+// Published visitor routes; independent of the SEO sitemap file.
+$routes = [
+    'company/about.php',
+    'company/facilities-machinery.php',
+    'company/part-development.php',
+    'industries/agricultural-equipment.php',
+    'industries/automotive.php',
+    'industries/pumps-valves-industrial-equipment.php',
+    'processes/forging.php',
+    'processes/investment-casting.php',
+    'processes/machining.php',
+    'processes/sand-casting.php',
+    'products/boiler-parts.php',
+    'products/camlock-couplings.php',
+    'products/fabricated-parts.php',
+    'products/forged-flanges.php',
+    'products/forged-rings-bushes-washers.php',
+    'products/hydrant-valves.php',
+    'products/machined-parts.php',
+    'products/pump-casting-parts.php',
+    'products/valve-casting-parts.php',
+    'quality/certificates-documents.php',
+    'quality/quality-inspection.php',
+    'resources/case-studies.php',
+    'resources/drawing-submission-guide.php',
+    'resources/faq.php',
+    'resources/part-development-guide.php',
+    'company/join-us.php',
+    'company/corporate-responsibility.php',
+    'company/company-history.php',
+    'company/local-community.php',
+    'company/company-updates.php',
+    'products/category.php?type=agriculture',
+    'products/category.php?type=automobile',
+    'products/category.php?type=defence',
+    'products/category.php?type=equipment-spares',
+    'products/category.php?type=industrial-valves',
+    'products/category.php?type=hydraulics',
+    'products/category.php?type=oil-gas',
+];
+foreach ($routes as $url) {
     if (!str_contains($url, '/')) continue;
     [$path, $category] = array_pad(explode('?type=', $url, 2), 2, '');
     if (isset($productCategories[$category])) {
@@ -35,7 +75,8 @@ foreach (require $common . 'public-routes.php' as $url) {
         continue;
     }
     $slug = basename($path, '.php');
-    $groupName = $sections[dirname($path)];
+    $groupName = $sections[dirname($path)] ?? null;
+    if ($groupName === null) continue;
     $groups[$groupName][$url] = $productFamilies[$slug][0] ?? $labels[$slug] ?? ucfirst(str_replace('-', ' ', $slug));
 }
 $groups['Manufacturing processes']['processes/sand-casting.php#shell-moulding'] = 'Shell moulding';
