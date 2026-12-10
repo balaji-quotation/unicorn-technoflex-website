@@ -1,5 +1,25 @@
 <?php require_once __DIR__ . '/product-categories.php'; ?>
 <style>.utility .utility-right{display:flex;align-items:center;gap:0;margin-left:auto}.utility .utility-right>a{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;color:inherit;text-decoration:none;white-space:nowrap}.utility .utility-right>a+a{border-left:1px solid #444}.utility .utility-location{display:inline-flex;align-items:center;gap:7px}.utility svg{width:17px;height:17px;fill:#fa8f2f;flex-shrink:0}.utility .utility-right>a:hover{color:#fa8f2f}@media(max-width:760px){.utility .utility-inner{flex-wrap:wrap;gap:4px}.utility .utility-right{margin-left:0;flex-wrap:wrap}.utility .utility-right>a{padding:8px}.utility .utility-location{display:none}}.utility .utility-icon{display:inline-flex!important;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;flex:0 0 20px;line-height:1;vertical-align:middle}.utility .utility-icon svg{display:block;width:20px;height:20px}.utility .utility-left>a,.utility .language-trigger{display:inline-flex;align-items:center;gap:8px}.utility .utility-right>a,.utility .utility-location{gap:8px}</style>
+<style>
+@media(max-width:1200px){
+.site-header .navbar{padding-inline:16px;box-sizing:border-box}
+.site-header .navbar .nav-area{background:#ebe8df;border-top:2px solid #fa8f2f;padding:12px 20px 20px;box-sizing:border-box}
+.site-header .navbar .nav-links>a,.site-header .navbar .nav-group>summary{padding:14px 4px;min-height:44px;box-sizing:border-box;font-size:15px}
+.site-header .navbar .nav-group>summary{display:flex;align-items:center;justify-content:space-between}
+.site-header .navbar .nav-group[open]>summary{color:#a54d00}
+.site-header .navbar .nav-drop{background:#f4f1ea;border-left:2px solid #fa8f2f;padding:4px 12px;box-sizing:border-box}
+.site-header .navbar .nav-actions{gap:12px;align-items:center;padding-top:8px}
+.site-header .navbar .quote-nav{flex:1;justify-content:center;min-height:48px}
+.site-header .navbar .menu-toggle[aria-expanded="true"]{background:#fa8f2f}
+}
+@media(max-width:560px){
+.utility .utility-inner{padding-inline:10px;justify-content:space-between;gap:4px}
+.utility .utility-left{display:none}
+.utility .utility-right{width:100%;justify-content:space-between;flex-wrap:wrap}
+.utility .utility-right>a,.utility .language-trigger{padding:8px 5px;font-size:11px;gap:5px}
+.utility .utility-icon,.utility .utility-icon svg{width:16px;height:16px;min-width:16px;flex-basis:16px}
+}
+</style>
 <div class="utility">
       <div class="container utility-inner">
         <div class="utility-left">
