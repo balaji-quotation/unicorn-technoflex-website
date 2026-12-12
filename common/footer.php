@@ -3,9 +3,10 @@
       <a class="brand footer-brand" href="<?= $base ?>index.php" aria-label="Unicorn Technoflex home">
         <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" alt="Unicorn Technoflex">
       </a>
-      <p>Custom component development and supply from Gondal, Gujarat. In-house casting, forging, CNC/VMC/HMC machining and laboratory inspection.</p>
+      <p>Established in 2012, Unicorn Technoflex develops and supplies custom metal components to customer drawings. Our manufacturing capabilities in Gondal, Gujarat, India include investment casting, sand casting, forging, CNC/VMC/HMC machining and laboratory inspection.</p>
   </div>
-  <div class="container footer-grid">
+  <style>.footer .utf-expanded-footer{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:24px}.footer .utf-expanded-footer>*{min-width:0}.footer .utf-expanded-footer .footer-contact a{overflow-wrap:anywhere}.footer .footer-enquiry-note{margin-top:16px;line-height:1.6}@media(max-width:1100px){.footer .utf-expanded-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.footer .utf-expanded-footer{grid-template-columns:1fr}}</style>
+  <div class="container footer-grid utf-expanded-footer">
     <section aria-labelledby="footer-contact-title">
       <h2 class="footer-title" id="footer-contact-title">Contact Us</h2>
       <address class="footer-contact">
@@ -19,6 +20,16 @@
         <a href="https://wa.me/919727201111" aria-label="Unicorn Technoflex on WhatsApp" title="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M21 11.6a9 9 0 0 1-13.2 8L3 21l1.3-4.6A9 9 0 1 1 21 11.6Z"/><path d="m8.5 6.8 1.4 2.8-.9 1.2c.8 1.6 2 2.8 3.7 3.6l1.2-1 2.8 1.3c-.2 1.6-1 2.5-2.6 2.3-3.9-.7-7.8-4.5-8.2-8.3-.1-1.2 1-2.2 2.6-1.9Z"/></svg></a>
       </div>
     </section>
+    <nav class="footer-links" aria-label="Footer company links">
+      <h2 class="footer-title">Our Company</h2>
+      <a href="<?= $base ?>company/about.php">About us</a>
+      <a href="<?= $base ?>company/company-history.php">Our history</a>
+      <a href="<?= $base ?>company/corporate-responsibility.php">Corporate responsibility</a>
+      <a href="<?= $base ?>company/local-community.php">Our local community</a>
+      <a href="<?= $base ?>company/facilities-machinery.php">Facilities &amp; machinery</a>
+      <a href="<?= $base ?>company/join-us.php">Careers</a>
+      <a href="<?= $base ?>blog/">News and Events</a>
+    </nav>
     <nav class="footer-links" aria-label="Footer manufacturing links">
       <h2 class="footer-title">Our Capabilities</h2>
       <?php foreach (require __DIR__ . '/manufacturing-capabilities.php' as [$label, $monthly, $path]): ?>
@@ -29,12 +40,12 @@
     </nav>
     <nav class="footer-links" aria-label="Footer buyer resources">
       <h2 class="footer-title">Buyer Resources</h2>
-      <a href="<?= $base ?>company/about.php">About the company</a>
-      <a href="<?= $base ?>company/join-us.php">Careers</a>
+      <a href="<?= $base ?>company/part-development.php">Component development</a>
+      <a href="<?= $base ?>resources/part-development-guide.php">Part development guide</a>
+      <a href="<?= $base ?>resources/case-studies.php">Case studies</a>
       <a href="<?= $base ?>quality/quality-inspection.php">Quality &amp; inspection</a>
       <a href="<?= $base ?>resources/drawing-submission-guide.php">Drawing submission guide</a>
       <a href="<?= $base ?>resources/faq.php">Buyer FAQs</a>
-      <a href="<?= $base ?>blog/">News and Events</a>
       <a href="<?= $base ?>contact.php">Contact our team</a>
       <a href="<?= $base ?>sitemap.php">Sitemap</a>
     </nav>
@@ -48,6 +59,7 @@
         <span><strong>Certificates &amp; Reports</strong><small>Request records for your part and manufacturing site.</small></span>
       </a>
       <a class="btn btn-orange" href="<?= $base ?>request-quote.php">Request a Quote <b aria-hidden="true">↗</b></a>
+      <p class="footer-enquiry-note">Have a custom component requirement? Share your drawing, material grade and expected quantity for a manufacturing review.</p>
     </div>
   </div>
   <div class="container footer-bottom">
