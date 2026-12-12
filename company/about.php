@@ -50,8 +50,8 @@ $common = __DIR__ . '/../common/';
           <a class="about-tile" href="local-community.php">
             <div><h3>Our Local Community <span aria-hidden="true">↗</span></h3><p>Find our Bhojpara location and get in touch about a visit, training enquiry or local collaboration.</p></div>
           </a>
-          <a class="about-tile" href="company-updates.php">
-            <div><h3>Company Updates <span aria-hidden="true">↗</span></h3><p>Explore the company’s manufacturing guides and buyer resources.</p></div>
+          <a class="about-tile" href="../blog/">
+            <div><h3>Company Updates <span aria-hidden="true">↗</span></h3><p>Discover company news, manufacturing insights and technical articles.</p></div>
           </a>
           <div class="about-brand-tile"><img src="../assets/img/unicornlogo.png" alt="Unicorn Technoflex" loading="lazy"></div>
           <a class="about-tile has-photo" href="join-us.php">
