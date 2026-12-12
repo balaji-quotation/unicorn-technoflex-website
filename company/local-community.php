@@ -22,8 +22,8 @@ $common = __DIR__ . '/../common/';
         <div class="casting-frame"><?php if (is_file(__DIR__ . '/../assets/img/unicorn-technoflex-local-community-employee-engagement.webp')): ?><img src="../assets/img/unicorn-technoflex-local-community-employee-engagement.webp" alt="Unicorn Technoflex local community and employee engagement"><?php else: ?><div style="aspect-ratio:3/2;display:grid;place-items:center;background:#e6e2da;padding:24px;text-align:center">People. Skills. Community.</div><?php endif; ?></div>
       </div>
     </section>
-    <style>.community-section{padding:56px 0}.community-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.community-section .community-static{cursor:default}.community-section .feature-copy h3{font-family:var(--display);text-transform:uppercase}@media(max-width:600px){.community-section{padding:36px 0}}</style>
-    <section class="hero grid-paper community-section">
+    <style>.community-section{padding:56px 0}.community-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.community-section .community-static{cursor:default}.community-section .feature-copy h3{font-family:var(--display);text-transform:uppercase}@media(max-width:600px){.community-section{padding:36px 0}}.community-commitment .section-heading{display:block}.community-commitment .section-heading>div{max-width:100%}.community-commitment .section-heading>p{max-width:760px;width:100%;margin:18px 0 0}.community-commitment .feature-grid.process-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:900px){.community-commitment .feature-grid.process-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:600px){.community-commitment .feature-grid.process-cards{grid-template-columns:1fr!important}}</style>
+    <section class="hero grid-paper community-section community-commitment">
       <div class="container">
         <div class="section-heading">
           <div><span class="eyebrow">Our commitment</span><h2>Building stronger <em>communities.</em></h2></div>
