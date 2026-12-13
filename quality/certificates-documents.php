@@ -4,6 +4,7 @@ $description = 'Request material certificates, inspection reports and manufactur
 $canonicalPath = 'quality/certificates-documents.php';
 $base = '../';
 $documents = [
+    'gst-certificate' => 'GST Registration Certificate',
     'quality-management' => 'Quality Management Certificate',
     'material-test' => 'Material Test Certificate',
     'dimensional-inspection' => 'Dimensional Inspection Report',
@@ -30,7 +31,7 @@ $common = __DIR__ . '/../common/';
           <?php foreach ($documents as $slug => $name):
               $preview = '';
               foreach (['jpg', 'webp', 'png', 'jpeg'] as $extension) {
-                  $path = 'assets/img/documents/' . $slug . '.' . $extension;
+                  $path = 'assets/img/documents/' . ($slug === 'gst-certificate' ? 'GST_Certificate' : $slug) . '.' . $extension;
                   if (is_file(dirname(__DIR__) . '/' . $path)) {
                       $preview = $base . $path;
                       break;
@@ -43,13 +44,13 @@ $common = __DIR__ . '/../common/';
                   <a class="doc-open" href="<?= htmlspecialchars($preview, ENT_QUOTES) ?>" aria-label="View <?= htmlspecialchars($name, ENT_QUOTES) ?>"><img src="<?= htmlspecialchars($preview, ENT_QUOTES) ?>" alt="<?= htmlspecialchars($name) ?> preview" loading="lazy"></a>
                 <?php else: ?>
                   <div class="document-sheet">
-                    <span class="document-sample">Sample</span>
+                    <span class="document-sample"><?= $slug === 'gst-certificate' ? 'Not uploaded' : 'Sample' ?></span>
                     <strong aria-hidden="true"><?= htmlspecialchars($name) ?></strong>
                     <span class="document-lines" aria-hidden="true"></span>
                   </div>
                 <?php endif; ?>
               </div>
-              <figcaption><?= htmlspecialchars($name) ?><span class="doc-label"><?= $preview !== '' ? 'Document preview — confirm validity and scope' : 'Illustrative sample' ?></span></figcaption><p class="doc-detail"><?= htmlspecialchars(['quality-management'=>'Confirm the required standard, issuing body, validity and manufacturing site scope.','material-test'=>'Specify material grade, heat or batch identification and required chemical or mechanical test results.','dimensional-inspection'=>'Identify drawing revision, critical dimensions, tolerances and required inspection format.','lot-traceability'=>'Agree the lot identification and records linking components to material and production batches.'][$slug]) ?></p>
+              <figcaption><?= htmlspecialchars($name) ?><span class="doc-label"><?= $preview !== '' ? ($slug === 'gst-certificate' ? 'GST registration document' : 'Document preview — confirm validity and scope') : ($slug === 'gst-certificate' ? 'Document not uploaded' : 'Illustrative sample') ?></span></figcaption><p class="doc-detail"><?= htmlspecialchars(['gst-certificate'=>'GST registration document for business identification and supplier verification.','quality-management'=>'Confirm the required standard, issuing body, validity and manufacturing site scope.','material-test'=>'Specify material grade, heat or batch identification and required chemical or mechanical test results.','dimensional-inspection'=>'Identify drawing revision, critical dimensions, tolerances and required inspection format.','lot-traceability'=>'Agree the lot identification and records linking components to material and production batches.'][$slug]) ?></p>
             <?php if ($preview !== ''): ?><a class="btn btn-outline doc-open" href="<?= htmlspecialchars($preview, ENT_QUOTES) ?>">View Certificate ↗</a><?php endif; ?>
 </figure>
           <?php endforeach; ?>
