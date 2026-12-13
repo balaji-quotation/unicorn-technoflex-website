@@ -1,19 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://unicorntechnoflex.com/</loc></url>
+  <url><loc>https://unicorntechnoflex.com/blog/</loc></url>
   <url><loc>https://unicorntechnoflex.com/company/about.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/company/company-history.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/company/corporate-responsibility.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/company/facilities-machinery.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/company/join-us.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/company/local-community.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/company/part-development.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/contact.php</loc></url>
-  <url><loc>https://unicorntechnoflex.com/</loc></url>
   <url><loc>https://unicorntechnoflex.com/industries/agricultural-equipment.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/industries/automotive.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/industries/pumps-valves-industrial-equipment.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/privacy-policy.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/processes/forging.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/processes/investment-casting.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/processes/machining.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/processes/sand-casting.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/products/boiler-parts.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/products/camlock-couplings.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/products/category.php?type=agriculture</loc></url>
+  <url><loc>https://unicorntechnoflex.com/products/category.php?type=automobile</loc></url>
+  <url><loc>https://unicorntechnoflex.com/products/category.php?type=defence</loc></url>
+  <url><loc>https://unicorntechnoflex.com/products/category.php?type=equipment-spares</loc></url>
+  <url><loc>https://unicorntechnoflex.com/products/category.php?type=hydraulics</loc></url>
+  <url><loc>https://unicorntechnoflex.com/products/category.php?type=industrial-valves</loc></url>
+  <url><loc>https://unicorntechnoflex.com/products/category.php?type=oil-gas</loc></url>
   <url><loc>https://unicorntechnoflex.com/products/fabricated-parts.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/products/forged-flanges.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/products/forged-rings-bushes-washers.php</loc></url>
@@ -22,23 +35,13 @@
   <url><loc>https://unicorntechnoflex.com/products/pump-casting-parts.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/products/valve-casting-parts.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/quality/certificates-documents.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/quality/factory-audits.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/quality/quality-inspection.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/request-quote.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/resources/case-studies.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/resources/drawing-submission-guide.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/resources/faq.php</loc></url>
   <url><loc>https://unicorntechnoflex.com/resources/part-development-guide.php</loc></url>
-  <url><loc>https://unicorntechnoflex.com/company/join-us.php</loc></url>
-  <url><loc>https://unicorntechnoflex.com/company/corporate-responsibility.php</loc></url>
-  <url><loc>https://unicorntechnoflex.com/company/company-history.php</loc></url>
-  <url><loc>https://unicorntechnoflex.com/company/local-community.php</loc></url>
-  <url><loc>https://unicorntechnoflex.com/company/company-updates.php</loc></url>
-  <url><loc>https://unicorntechnoflex.com/products/category.php?type=agriculture</loc></url>
-  <url><loc>https://unicorntechnoflex.com/products/category.php?type=automobile</loc></url>
-  <url><loc>https://unicorntechnoflex.com/products/category.php?type=defence</loc></url>
-  <url><loc>https://unicorntechnoflex.com/products/category.php?type=equipment-spares</loc></url>
-  <url><loc>https://unicorntechnoflex.com/products/category.php?type=industrial-valves</loc></url>
-  <url><loc>https://unicorntechnoflex.com/products/category.php?type=hydraulics</loc></url>
-  <url><loc>https://unicorntechnoflex.com/products/category.php?type=oil-gas</loc></url>
   <url><loc>https://unicorntechnoflex.com/sitemap.php</loc></url>
+  <url><loc>https://unicorntechnoflex.com/terms-conditions.php</loc></url>
 </urlset>
