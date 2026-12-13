@@ -7,10 +7,7 @@ $documents = [
     'gst-certificate' => 'GST Registration Certificate',
     'gpcb' => 'Gujarat Pollution Control Board Certificate',
     'tan-certificate' => 'TAN Registration Certificate',
-    'quality-management' => 'Quality Management Certificate',
-    'material-test' => 'Material Test Certificate',
-    'dimensional-inspection' => 'Dimensional Inspection Report',
-    'lot-traceability' => 'Lot Traceability Record',
+    'quality-management' => 'ISO Certificate',
 ];
 $common = __DIR__ . '/../common/';
 ?>
@@ -36,7 +33,7 @@ $common = __DIR__ . '/../common/';
               $pdf = $slug === 'gpcb' && is_file(dirname(__DIR__) . '/' . $pdfPath) ? $base . $pdfPath : '';
               if ($slug === 'gpcb' && is_file(dirname(__DIR__) . '/assets/img/documents/gpcb.webp')) $preview = $base . 'assets/img/documents/gpcb.webp';
               foreach (['jpg', 'webp', 'png', 'jpeg'] as $extension) {
-                  $path = 'assets/img/documents/' . ($slug === 'gst-certificate' ? 'GST_Certificate' : ($slug === 'tan-certificate' ? 'unicorn_tan_certificate' : $slug)) . '.' . $extension;
+                  $path = 'assets/img/documents/' . ($slug === 'gst-certificate' ? 'GST_Certificate' : ($slug === 'tan-certificate' ? 'unicorn_tan_certificate' : ($slug === 'quality-management' ? 'unicorn_iso_certificate' : $slug))) . '.' . $extension;
                   if (is_file(dirname(__DIR__) . '/' . $path)) {
                       $preview = $base . $path;
                       break;
@@ -51,13 +48,13 @@ $common = __DIR__ . '/../common/';
                   <a class="doc-open" href="<?= htmlspecialchars($preview, ENT_QUOTES) ?>" aria-label="View <?= htmlspecialchars($name, ENT_QUOTES) ?>"><img src="<?= htmlspecialchars($preview, ENT_QUOTES) ?>" alt="<?= htmlspecialchars($name) ?> preview" loading="lazy"></a>
                 <?php else: ?>
                   <div class="document-sheet">
-                    <span class="document-sample"><?= in_array($slug, ['gst-certificate','gpcb','tan-certificate'], true) ? 'Not uploaded' : 'Sample' ?></span>
+                    <span class="document-sample"><?= in_array($slug, ['gst-certificate','gpcb','tan-certificate','quality-management'], true) ? 'Not uploaded' : 'Sample' ?></span>
                     <strong aria-hidden="true"><?= htmlspecialchars($name) ?></strong>
                     <span class="document-lines" aria-hidden="true"></span>
                   </div>
                 <?php endif; ?>
               </div>
-              <figcaption><?= htmlspecialchars($name) ?><span class="doc-label"><?= $pdf !== '' ? 'PDF document — 2 pages' : ($preview !== '' ? ($slug === 'gst-certificate' ? 'GST registration document' : 'Document preview — confirm validity and scope') : (in_array($slug, ['gst-certificate','gpcb','tan-certificate'], true) ? 'Document not uploaded' : 'Illustrative sample')) ?></span></figcaption><p class="doc-detail"><?= htmlspecialchars(['tan-certificate'=>'Tax Deduction and Collection Account Number (TAN) registration document for business verification.','gpcb'=>'Environmental documentation issued by the Gujarat Pollution Control Board. Confirm current validity and scope.','gst-certificate'=>'GST registration document for business identification and supplier verification.','quality-management'=>'Confirm the required standard, issuing body, validity and manufacturing site scope.','material-test'=>'Specify material grade, heat or batch identification and required chemical or mechanical test results.','dimensional-inspection'=>'Identify drawing revision, critical dimensions, tolerances and required inspection format.','lot-traceability'=>'Agree the lot identification and records linking components to material and production batches.'][$slug]) ?></p>
+              <figcaption><?= htmlspecialchars($name) ?><span class="doc-label"><?= $pdf !== '' ? 'PDF document — 2 pages' : ($preview !== '' ? ($slug === 'gst-certificate' ? 'GST registration document' : 'Document preview — confirm validity and scope') : (in_array($slug, ['gst-certificate','gpcb','tan-certificate','quality-management'], true) ? 'Document not uploaded' : 'Illustrative sample')) ?></span></figcaption><p class="doc-detail"><?= htmlspecialchars(['tan-certificate'=>'Tax Deduction and Collection Account Number (TAN) registration document for business verification.','gpcb'=>'Environmental documentation issued by the Gujarat Pollution Control Board. Confirm current validity and scope.','gst-certificate'=>'GST registration document for business identification and supplier verification.','quality-management'=>'Confirm the required standard, issuing body, validity and manufacturing site scope.','material-test'=>'Specify material grade, heat or batch identification and required chemical or mechanical test results.','dimensional-inspection'=>'Identify drawing revision, critical dimensions, tolerances and required inspection format.','lot-traceability'=>'Agree the lot identification and records linking components to material and production batches.'][$slug]) ?></p>
             <?php if ($pdf !== '' || ($slug !== 'gpcb' && $preview !== '')): ?><a class="btn btn-outline doc-open" <?= $pdf !== '' ? 'data-pdf="1"' : '' ?> href="<?= htmlspecialchars($pdf ?: $preview, ENT_QUOTES) ?>">View Certificate ↗</a><?php endif; ?>
 </figure>
           <?php endforeach; ?>
