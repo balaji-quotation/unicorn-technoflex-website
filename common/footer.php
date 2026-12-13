@@ -4,8 +4,22 @@
         <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" alt="Unicorn Technoflex">
       </a>
       <p>Established in 2012, Unicorn Technoflex develops and supplies custom metal components to customer drawings. Our manufacturing capabilities in Gondal, Gujarat, India include investment casting, sand casting, forging, CNC/VMC/HMC machining and laboratory inspection.</p>
+      <div class="utf-footer-certificates" aria-label="Company certificates">
+        <?php foreach ([
+          ['Gujarat Pollution Control Board Certificate','unicorn_technoflex_certificate_gujarat_pollution_control_board.pdf','GPCB'],
+          ['ISO Certificate','unicorn_iso_certificate.webp','ISO']
+        ] as [$certTitle,$certFile,$certLabel]): 
+          $certPath = 'assets/img/documents/' . $certFile;
+          $certExists = is_file(dirname(__DIR__) . '/' . $certPath);
+        ?>
+        <a class="utf-footer-cert" href="<?= htmlspecialchars($base . ($certExists ? $certPath : 'quality/certificates-documents.php#document-previews'), ENT_QUOTES) ?>" <?= $certExists ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4h20l8 8v15M30 4v9h8M10 4v36h14M16 17h16M16 23h12"/><circle cx="33" cy="31" r="7"/><path d="m28 36-2 9 7-4 7 4-2-9"/></svg>
+          <span><strong><?= htmlspecialchars($certLabel) ?></strong><small><?= htmlspecialchars($certTitle) ?> ↗</small></span>
+        </a>
+        <?php endforeach; ?>
+      </div>
   </div>
-  <style>.footer .utf-expanded-footer{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:24px}.footer .utf-expanded-footer>*{min-width:0}.footer .utf-expanded-footer .footer-contact a{overflow-wrap:anywhere}.footer .footer-enquiry-note{margin-top:16px;line-height:1.6}@media(max-width:1100px){.footer .utf-expanded-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.footer .utf-expanded-footer{grid-template-columns:1fr}}</style>
+  <style>.footer .footer-identity{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.15fr) minmax(0,1.65fr);align-items:center;gap:32px}.footer .footer-identity>p{max-width:none}.utf-footer-certificates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.utf-footer-cert{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #55554f;color:#fff;text-decoration:none;min-width:0}.utf-footer-cert svg{color:#fa8f2f;flex-shrink:0}.utf-footer-cert strong,.utf-footer-cert small{display:block}.utf-footer-cert small{font-size:12px;line-height:1.5;color:#ddd}.utf-footer-cert:hover,.utf-footer-cert:focus-visible{border-color:#fa8f2f}.utf-footer-cert:hover strong{color:#fa8f2f}@media(max-width:1000px){.footer .footer-identity{grid-template-columns:1fr 2fr}.utf-footer-certificates{grid-column:1/-1}}@media(max-width:600px){.footer .footer-identity,.utf-footer-certificates{grid-template-columns:1fr}}.footer .utf-expanded-footer{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:24px}.footer .utf-expanded-footer>*{min-width:0}.footer .utf-expanded-footer .footer-contact a{overflow-wrap:anywhere}.footer .footer-enquiry-note{margin-top:16px;line-height:1.6}@media(max-width:1100px){.footer .utf-expanded-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.footer .utf-expanded-footer{grid-template-columns:1fr}}</style>
   <div class="container footer-grid utf-expanded-footer">
     <section aria-labelledby="footer-contact-title">
       <h2 class="footer-title" id="footer-contact-title">Contact Us</h2>
