@@ -9,10 +9,8 @@
           ['Gujarat Pollution Control Board Certificate','unicorn_technoflex_certificate_gujarat_pollution_control_board.pdf','GPCB'],
           ['ISO Certificate','unicorn_iso_certificate.webp','ISO']
         ] as [$certTitle,$certFile,$certLabel]): 
-          $certPath = 'assets/img/documents/' . $certFile;
-          $certExists = is_file(dirname(__DIR__) . '/' . $certPath);
-        ?>
-        <a class="utf-footer-cert" href="<?= htmlspecialchars($base . ($certExists ? $certPath : 'quality/certificates-documents.php#document-previews'), ENT_QUOTES) ?>" <?= $certExists ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
+          ?>
+        <a class="utf-footer-cert" href="<?= $base ?>quality/certificates-documents.php">
           <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4h20l8 8v15M30 4v9h8M10 4v36h14M16 17h16M16 23h12"/><circle cx="33" cy="31" r="7"/><path d="m28 36-2 9 7-4 7 4-2-9"/></svg>
           <span><strong><?= htmlspecialchars($certLabel) ?></strong><small><?= htmlspecialchars($certTitle) ?> ↗</small></span>
         </a>
