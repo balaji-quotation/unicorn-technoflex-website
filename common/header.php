@@ -83,6 +83,7 @@
               <div class="nav-drop">
                 <a href="<?= $base ?>quality/quality-inspection.php">Quality &amp; Inspection</a>
                 <a href="<?= $base ?>quality/certificates-documents.php">Certificates &amp; Documents</a>
+                <a href="<?= $base ?>quality/factory-audits.php">Factory Audits</a>
               </div>
             </details>
             <details class="nav-group">
