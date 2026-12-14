@@ -81,7 +81,7 @@ foreach ($routes as $url) {
     $groups[$groupName][$url] = $productFamilies[$slug][0] ?? $labels[$slug] ?? ucfirst(str_replace('-', ' ', $slug));
 }
 $groups['Manufacturing processes']['processes/sand-casting.php#shell-moulding'] = 'Shell moulding';
-$groups['Manufacturing processes']['processes/sand-casting.php#no-bake'] = 'No-bake casting';
+$groups['Manufacturing processes']['processes/no-bake-casting.php'] = 'No-bake casting';
 ?>
 <!doctype html>
 <html lang="en">
