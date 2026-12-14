@@ -65,7 +65,7 @@
                 <a href="<?= $base ?>processes/investment-casting.php">Investment Casting</a>
                 <a href="<?= $base ?>processes/sand-casting.php">Sand Casting</a>
                 <a href="<?= $base ?>processes/sand-casting.php#shell-moulding">Shell Moulding</a>
-                <a href="<?= $base ?>processes/sand-casting.php#no-bake">No-Bake Casting</a>
+                <a href="<?= $base ?>processes/no-bake-casting.php">No-Bake Casting</a>
                 <a href="<?= $base ?>processes/forging.php">Forging</a>
                 <a href="<?= $base ?>processes/machining.php">Machining</a>
               </div>
