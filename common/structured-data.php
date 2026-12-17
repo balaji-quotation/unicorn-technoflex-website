@@ -20,7 +20,7 @@ if ($canonicalPath === '') {
     $graph[] = [
         '@type' => 'Organization', '@id' => $publisherId, 'name' => 'Unicorn Technoflex',
         'url' => $siteUrl . '/', 'logo' => $siteUrl . '/assets/img/unicornlogo.png',
-        'email' => 'kishan@unicorntechnoflex.com', 'telephone' => '+919727201111',
+        'foundingDate' => '2012', 'email' => 'kishan@unicorntechnoflex.com', 'telephone' => '+919727201111',
         'address' => [
             '@type' => 'PostalAddress', 'streetAddress' => 'Plot No. 74, 75, Rolex Industrial Park, NH 27, Bhojpara',
             'addressLocality' => 'Gondal', 'addressRegion' => 'Gujarat', 'postalCode' => '360311', 'addressCountry' => 'IN',
