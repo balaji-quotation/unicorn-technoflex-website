@@ -23,6 +23,9 @@ if (str_starts_with($canonicalPath, 'products/category.php?type=')) {
 ?>
 <head>
     <meta charset="utf-8">
+    <?php if ($canonicalPath === 'login.php'): ?>
+    <meta name="robots" content="noindex, follow">
+    <?php endif; ?>
     <meta property="og:locale" content="en_IN">
     <link rel="canonical" href="<?= htmlspecialchars($pageUrl, ENT_QUOTES) ?>">
     <meta property="og:type" content="website">
