@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/common/catalogue-photo.php';
-$title = 'Casting, Forging & CNC Machining in Gujarat | Unicorn Technoflex';
-$description = 'Unicorn Technoflex manufactures custom metal components in Gondal, Gujarat, India. Request a quote for investment casting, sand casting, forging or CNC machining.';
+$title = 'Unicorn Technoflex | Casting, Forging & CNC Machining';
+$description = 'Custom metal component manufacturer in India offering investment casting, sand casting, hot forging and precision CNC machining for industrial buyers.';
 $canonicalPath = '';
 $base = '';
 $common = __DIR__ . '/common/';
