@@ -17,7 +17,7 @@
         <?php endforeach; ?>
       </div>
   </div>
-  <style>.footer .footer-identity{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.15fr) minmax(0,1.65fr);align-items:center;gap:32px}.footer .footer-identity>p{max-width:none}.utf-footer-certificates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.utf-footer-cert{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #55554f;color:#fff;text-decoration:none;min-width:0}.utf-footer-cert svg{color:#fa8f2f;flex-shrink:0}.utf-footer-cert strong,.utf-footer-cert small{display:block}.utf-footer-cert small{font-size:12px;line-height:1.5;color:#ddd}.utf-footer-cert:hover,.utf-footer-cert:focus-visible{border-color:#fa8f2f}.utf-footer-cert:hover strong{color:#fa8f2f}@media(max-width:1000px){.footer .footer-identity{grid-template-columns:1fr 2fr}.utf-footer-certificates{grid-column:1/-1}}@media(max-width:600px){.footer .footer-identity,.utf-footer-certificates{grid-template-columns:1fr}}.footer .utf-expanded-footer{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:24px}.footer .utf-expanded-footer>*{min-width:0}.footer .utf-expanded-footer .footer-contact a{overflow-wrap:anywhere}.footer .footer-enquiry-note{margin-top:16px;line-height:1.6}@media(max-width:1100px){.footer .utf-expanded-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.footer .utf-expanded-footer{grid-template-columns:1fr}}</style>
+  <style>.footer .footer-identity{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.15fr) minmax(0,1.65fr);align-items:center;gap:32px}.footer .footer-identity>p{max-width:none}.utf-footer-certificates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.utf-footer-cert{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #55554f;color:#fff;text-decoration:none;min-width:0}.utf-footer-cert svg{color:#fa8f2f;flex-shrink:0}.utf-footer-cert strong,.utf-footer-cert small{display:block}.utf-footer-cert small{font-size:12px;line-height:1.5;color:#ddd}.utf-footer-cert:hover,.utf-footer-cert:focus-visible{border-color:#fa8f2f}.utf-footer-cert:hover strong{color:#fa8f2f}@media(max-width:1000px){.footer .footer-identity{grid-template-columns:1fr 2fr}.utf-footer-certificates{grid-column:1/-1}}@media(max-width:600px){.footer .footer-identity,.utf-footer-certificates{grid-template-columns:1fr}}.footer .utf-expanded-footer{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr)) minmax(0,1.15fr);gap:20px}.footer .utf-expanded-footer>*{min-width:0}.footer .utf-expanded-footer .footer-contact a{overflow-wrap:anywhere}.footer .footer-enquiry-note{margin-top:16px;line-height:1.6}@media(max-width:1100px){.footer .utf-expanded-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.footer .utf-expanded-footer{grid-template-columns:1fr}}</style>
   <div class="container footer-grid utf-expanded-footer">
     <section aria-labelledby="footer-contact-title">
       <h2 class="footer-title" id="footer-contact-title">Contact Us</h2>
@@ -49,6 +49,13 @@
       <?php endforeach; ?>
       <a href="<?= $base ?>company/facilities-machinery.php">View facilities &amp; capacity →</a>
       <a href="<?= $base ?>index.php#products">Product catalogue</a>
+    </nav>
+    <nav class="footer-links" aria-label="Footer product links">
+      <h2 class="footer-title">Our Products</h2>
+      <?php require_once __DIR__ . '/product-categories.php'; ?>
+      <?php foreach ($productFamilies as $slug => [$name]): ?>
+        <a href="<?= $base ?>products/<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php"><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></a>
+      <?php endforeach; ?>
     </nav>
     <nav class="footer-links" aria-label="Footer buyer resources">
       <h2 class="footer-title">Buyer Resources</h2>
