@@ -19,6 +19,7 @@
 .utility .utility-right>a,.utility .language-trigger{padding:8px 5px;font-size:11px;gap:5px}
 .utility .utility-icon,.utility .utility-icon svg{width:16px;height:16px;min-width:16px;flex-basis:16px}
 }
+@media(min-width:1201px){.site-header .navbar .nav-products .nav-drop{min-width:290px;max-height:65vh;overflow-y:auto}.site-header .navbar .nav-links{gap:clamp(4px,0.6vw,12px)}}
 </style>
 <div class="utility">
       <div class="container utility-inner">
@@ -70,11 +71,19 @@
                 <a href="<?= $base ?>processes/machining.php">Machining</a>
               </div>
             </details>
-            <details class="nav-group">
+            <details class="nav-group nav-products">
               <summary>Products</summary>
               <div class="nav-drop">
+                <?php foreach ($productFamilies as $slug => [$name]): ?>
+                  <a href="<?= $base ?>products/<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php"><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></a>
+                <?php endforeach; ?>
+              </div>
+            </details>
+            <details class="nav-group">
+              <summary>Industries</summary>
+              <div class="nav-drop">
                 <?php foreach ($productCategories as $slug => [$name]): ?>
-                  <a href="<?= $base ?>products/category.php?type=<?= $slug ?>"><?= htmlspecialchars($name) ?></a>
+                  <a href="<?= $base ?>products/category.php?type=<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></a>
                 <?php endforeach; ?>
               </div>
             </details>
