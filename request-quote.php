@@ -16,7 +16,13 @@ $common = __DIR__ . '/common/';
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
   <main class="utf-rfq">
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Share your drawing or specifications for a current or upcoming requirement. Include the revision, material grade, part weight, quantity and delivery destination.</p></div></section><style>
+<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Share your drawing or specifications for a current or upcoming requirement. Include the revision, material grade, part weight, quantity and delivery destination.</p></div><div class="rfq-hero-photo"><img src="assets/img/processes/cnc-machining.webp" alt="Precision CNC machining facilities"></div></section><style>
+.utf-rfq .page-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;min-height:0;padding:40px max(24px,calc((100% - 1320px)/2));}
+.utf-rfq .page-hero .page-hero-copy{width:100%;max-width:none;margin:0;padding:0;min-height:0}
+.utf-rfq .rfq-hero-photo img{display:block;width:100%;aspect-ratio: 16/10;object-fit:cover;border:1px solid #191713;box-shadow:6px 6px #fa8f2f}
+.utf-rfq .page-hero + style + .section{padding-top:32px}
+.utf-rfq .rfq-aside .rfq-photo{display:none}
+@media(max-width:900px){.utf-rfq .page-hero{grid-template-columns:1fr;gap:24px;padding:28px 24px}.utf-rfq .rfq-hero-photo img{aspect-ratio:16/9}}
 .utf-rfq .rfq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
 .utf-rfq .rfq-aside{display:grid;gap:20px;min-width:0}
 .utf-rfq .rfq-info{border:1px solid #191713;padding:24px;background:#efede5}
