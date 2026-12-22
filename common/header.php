@@ -35,7 +35,7 @@
       <nav class="container navbar" aria-label="Main navigation">
         <a class="brand" href="<?= $base ?>index.php" aria-label="Unicorn Technoflex home">
   <img class="brand-logo"
-       src="<?= $base ?>assets/img/unicornlogo.png"
+       src="<?= $base ?>assets/img/unicornlogo.png" <?php $utfLogoSize = @getimagesize(dirname(__DIR__) . '/assets/img/unicornlogo.png'); if ($utfLogoSize !== false): ?>width="<?= (int) $utfLogoSize[0] ?>" height="<?= (int) $utfLogoSize[1] ?>"<?php endif; ?>
        alt="Unicorn Technoflex">
 </a>
         <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
