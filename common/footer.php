@@ -1,7 +1,7 @@
 <footer class="footer">
   <div class="container footer-about footer-identity">
       <a class="brand footer-brand" href="<?= $base ?>index.php" aria-label="Unicorn Technoflex home">
-        <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" alt="Unicorn Technoflex">
+        <img class="brand-logo" src="<?= $base ?>assets/img/unicorn_lightlogo.png" <?php $utfLogoSize = @getimagesize(dirname(__DIR__) . '/assets/img/unicorn_lightlogo.png'); if ($utfLogoSize !== false): ?>width="<?= (int) $utfLogoSize[0] ?>" height="<?= (int) $utfLogoSize[1] ?>"<?php endif; ?> alt="Unicorn Technoflex">
       </a>
       <p>Established in 2012, Unicorn Technoflex develops and supplies custom metal components to customer drawings. Our manufacturing capabilities in Gondal, Gujarat, India include investment casting, sand casting, forging, CNC/VMC/HMC machining and laboratory inspection.</p>
       <div class="utf-footer-certificates" aria-label="Company certificates">
