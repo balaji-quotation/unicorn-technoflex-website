@@ -15,24 +15,45 @@ $common = __DIR__ . '/common/';
 <?php require $common . 'head.php'; ?>
 <body id="top" data-root="<?= $base ?>">
   <?php require $common . 'header.php'; ?>
-  <main>
-<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Share your drawing or specifications for a current or upcoming requirement. Include the revision, material grade, part weight, quantity and delivery destination.</p></div></section><section class="section grid-paper"><div class="container quote-layout rfq-layout">
-          <figure class="rfq-photo"><img src="assets/img/processes/cnc-machining.webp" alt="CNC milling machines at the workshop"><figcaption>Precision machining</figcaption></figure>
+  <main class="utf-rfq">
+<section class="page-hero grid-paper"><div class="container page-hero-copy"><div class="breadcrumb"><a href="index.php">Home</a> / Request a Quote</div><span class="eyebrow">Buyer enquiries</span><h1>Request a Quote</h1><p>Share your drawing or specifications for a current or upcoming requirement. Include the revision, material grade, part weight, quantity and delivery destination.</p></div></section><style>
+.utf-rfq .rfq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
+.utf-rfq .rfq-aside{display:grid;gap:20px;min-width:0}
+.utf-rfq .rfq-info{border:1px solid #191713;padding:24px;background:#efede5}
+.utf-rfq .rfq-info h2{font-family:var(--display);font-size:30px;margin:0 0 16px}
+.utf-rfq .rfq-info p,.utf-rfq .rfq-info li{line-height:1.6;margin-bottom:10px}
+.utf-rfq .rfq-info a{overflow-wrap:anywhere}
+.utf-rfq .rfq-photo{margin:0;position:relative}
+.utf-rfq .rfq-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.utf-rfq .quote-form{min-width:0;padding:clamp(18px,3vw,36px);border:1px solid #191713;background:#f6f3ec;display:grid;gap:18px}
+.utf-rfq .quote-form .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.utf-rfq .quote-form label{min-width:0}
+.utf-rfq .quote-form input:not([type=checkbox]),.utf-rfq .quote-form textarea{width:100%;min-width:0;box-sizing:border-box}
+.utf-rfq .quote-form input[type=file]{font-size:14px}
+.utf-rfq .rfq-step{font-family:var(--display);font-size:25px;text-transform:uppercase;border-bottom:1px solid #b8b6aa;padding-bottom:10px;margin:12px 0 0}
+.utf-rfq .process-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.utf-rfq .rfq-actions{display:flex;flex-wrap:wrap;gap:12px}
+.utf-rfq .rfq-actions .btn{flex:1 1 210px;justify-content:center;white-space:normal;text-align:center}
+.utf-rfq .rfq-note{font-size:14px;line-height:1.6;margin:0}
+@media(max-width:900px){.utf-rfq .rfq-layout{grid-template-columns:1fr}.utf-rfq .rfq-aside{order:2}}
+@media(max-width:560px){.utf-rfq .quote-form .form-row,.utf-rfq .process-options{grid-template-columns:1fr}}
+</style><section class="section grid-paper"><div class="container quote-layout rfq-layout"><aside class="rfq-aside">
+          <figure class="rfq-photo"><img src="assets/img/processes/cnc-machining.webp" alt="CNC milling machines at the workshop"><figcaption>Precision machining</figcaption></figure><div class="rfq-info"><h2>Prepare your RFQ</h2><ul class="check-list"><li>Drawing and revision number</li><li>Material grade and specifications</li><li>Sample and production quantities</li><li>Critical tolerances and inspection requirements</li><li>Delivery destination and target date</li></ul><a href="resources/drawing-submission-guide.php">Drawing submission guide →</a></div><div class="rfq-info"><h2>Contact our team</h2><p>Need help with a component or manufacturing process?</p><p><a href="mailto:kishan@unicorntechnoflex.com">kishan@unicorntechnoflex.com</a></p><p><a href="tel:+919727201111">+91 97272 01111</a></p><a href="quality/certificates-documents.php">Certificates &amp; Documents →</a></div></aside>
           <form method="post" action="send-enquiry.php" enctype="multipart/form-data" id="quoteForm" class="quote-form">
-            <h2>Your enquiry</h2>
+            <h2>Your enquiry</h2><p class="rfq-note">Fields marked * are required. Other details help our team review your requirement.</p><h3 class="rfq-step">01 / Contact details</h3>
             <div class="form-row">
-              <label>Name <input required name="name" autocomplete="name">
+              <label>Name * <input required name="name" autocomplete="name">
               </label>
-              <label>Company <input required name="company" autocomplete="organization">
+              <label>Company * <input required name="company" autocomplete="organization">
               </label>
             </div>
             <div class="form-row">
-              <label>Work email <input required type="email" name="email" autocomplete="email">
+              <label>Work email * <input required type="email" name="email" autocomplete="email">
               </label>
-              <label>Country <input required name="country" autocomplete="country-name">
+              <label>Country * <input required name="country" autocomplete="country-name">
               </label>
             </div>
-            <div class="form-row">
+            <h3 class="rfq-step">02 / Component requirements</h3><div class="form-row">
               <label>Part name / number <input name="part" value="<?= enquiryValue('part') ?>">
               </label>
               <label>Material specification <input name="material" value="<?= enquiryValue('material') ?>">
@@ -53,7 +74,7 @@ $common = __DIR__ . '/common/';
                 <label><input type="checkbox" name="process[]" value="Laboratory and quality inspection">Laboratory &amp; quality inspection</label>
               </div>
             </fieldset>
-            <div class="form-row">
+            <h3 class="rfq-step">03 / Quantity &amp; delivery</h3><div class="form-row">
               <label>Sample quantity <input name="sample_qty" inputmode="numeric">
               </label>
               <label>Production quantity <input name="production_qty" value="<?= enquiryValue('production_qty') ?>" inputmode="numeric">
@@ -66,16 +87,16 @@ $common = __DIR__ . '/common/';
               </label>
             </div>
             
-            <label class="check-agree">
+            <h3 class="rfq-step">04 / Drawings &amp; submission</h3><label class="check-agree">
               <input type="checkbox" name="nda"> I need an NDA / confidential drawing handling before sharing files.</label>
             <label>Additional requirements <textarea name="message" rows="4"></textarea>
             </label>
             <?php if (filter_var(require __DIR__ . '/common/mail-settings.php', FILTER_VALIDATE_EMAIL)): ?>
             <label>Drawing for email (PDF, up to 5 MB)<input type="file" name="drawing" accept="application/pdf"></label>
-            <button type="submit" name="channel" value="email" class="btn btn-outline">Send by email</button>
             <?php endif; ?>
-            <button class="btn btn-orange" name="channel" value="whatsapp" type="submit">Continue on WhatsApp <b>↗</b>
-            </button>
+            <p class="rfq-note">If you need an NDA, please arrange confidentiality terms before uploading sensitive drawings.</p><div class="rfq-actions"><?php if (filter_var(require __DIR__ . '/common/mail-settings.php', FILTER_VALIDATE_EMAIL)): ?><button type="submit" name="channel" value="email" class="btn btn-orange">Send RFQ by email ↗</button><?php endif; ?>
+            <button class="btn btn-outline" name="channel" value="whatsapp" type="submit">Continue on WhatsApp <b>↗</b>
+            </button></div>
             <p class="form-status" id="formStatus" role="status">Review your message in WhatsApp before sending. Attach drawings in the chat after agreeing any confidentiality requirements.</p>
           </form></div></section>
 </main>
