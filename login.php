@@ -1,6 +1,6 @@
 <?php
-$title = 'Login | Unicorn Technoflex';
-$description = 'Customer portal coming soon.';
+$title = 'Customer Portal | Unicorn Technoflex';
+$description = 'Customer support, quotation requests, engineering drawing submissions and quality documents for Unicorn Technoflex manufacturing partners.';
 $canonicalPath = 'login.php';
 $base = './';
 $common = __DIR__ . '/common/';
@@ -24,9 +24,10 @@ $common = __DIR__ . '/common/';
 .utf-login .login-status{display:inline-block;border:1px solid #a49c8e;padding:6px 12px;font-size:13px;font-weight:600}
 .utf-login .login-copy p{max-width:580px;line-height:1.7}
 @media(max-width:800px){.utf-login .login-grid{grid-template-columns:1fr;gap:28px}.utf-login .page-hero{padding:24px 0 40px}}
+.utf-login .portal-services{display:grid;gap:0;margin:24px 0}.utf-login .portal-services a{display:block;padding:16px 0;border-bottom:1px solid #b8b6aa;text-decoration:none;color:inherit}.utf-login .portal-services a strong{display:block;font-size:18px}.utf-login .portal-services a span{display:block;font-size:14px;margin-top:5px}.utf-login .portal-services a:hover strong{color:#b86518}
 </style>
 <main class="utf-login"><section class="page-hero grid-paper"><div class="container"><div class="breadcrumb"><a href="index.php">Home</a> / Login</div>
-<div class="login-grid"><div class="login-copy"><span class="eyebrow">Customer portal</span><h1>WELCOME TO <span style="color:#fa8f2f">UNICORN TECHNOFLEX.</span></h1><p>We are preparing an online customer portal for our manufacturing partners. Account access is not yet available.</p><p>For quotation requests, drawing submissions or existing order enquiries, please contact our team directly.</p><div class="login-actions"><a href="request-quote.php" class="btn btn-orange">Request a Quote ↗</a><a href="contact.php" class="btn btn-outline">Contact us →</a></div></div>
-<div class="login-panel"><span class="login-status">Coming soon</span><h2>Customer Login</h2><p>Online sign-in is currently unavailable.</p><fieldset disabled><label for="demo-email">Email address</label><input id="demo-email" type="email" placeholder="Your work email" autocomplete="off"><label for="demo-password">Password</label><input id="demo-password" type="password" placeholder="Password" autocomplete="off"><button type="button" class="btn btn-orange" disabled>Login — Coming soon</button></fieldset><p>Need assistance? <a href="mailto:kishan@unicorntechnoflex.com">Email our team</a>.</p></div></div></div></section></main>
+<div class="login-grid"><div class="login-copy"><span class="eyebrow">Customer portal</span><h1>WELCOME TO <span style="color:#fa8f2f">UNICORN TECHNOFLEX.</span></h1><p>A dedicated point of contact for our customers and manufacturing partners. Connect with our team for technical requirements, quotations and order-related assistance.</p><p>For quotation requests, drawing submissions or existing order enquiries, please contact our team directly.</p><div class="login-actions"><a href="request-quote.php" class="btn btn-orange">Request a Quote ↗</a><a href="contact.php" class="btn btn-outline">Contact us →</a></div></div>
+<div class="login-panel"><span class="eyebrow">Customer services</span><h2>HOW CAN WE HELP?</h2><p>Connect directly with our team for assistance.</p><div class="portal-services"><a href="request-quote.php"><strong>Request a Quotation</strong><span>Share your component requirements and drawings.</span></a><a href="mailto:kishan@unicorntechnoflex.com?subject=Existing%20Order%20Enquiry"><strong>Order Support</strong><span>Contact our team regarding an existing order.</span></a><a href="quality/certificates-documents.php"><strong>Certificates &amp; Documents</strong><span>Review available company certificates.</span></a><a href="resources/drawing-submission-guide.php"><strong>Engineering Support</strong><span>Prepare drawings and technical specifications.</span></a></div><p>For account access or other assistance, <a href="contact.php">contact our team</a>.</p></div></div></div></section></main>
 <?php require $common . 'footer.php'; ?>
 </body></html>
