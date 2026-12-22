@@ -95,6 +95,8 @@ $previewSize = @getimagesize(dirname(__DIR__) . '/' . $previewImage);
     <meta name="theme-color" content="#fa8f2f">
     <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="icon" href="<?= $base ?>assets/img/favicon-01.png" type="image/png" sizes="36x36">
+    <link rel="preload" href="<?= $base ?>assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?= $base ?>assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css?v=sitemap-1">
     <link rel="stylesheet" href="<?= $base ?>assets/css/visitor-settings.css?v=2">
     <script src="<?= $base ?>assets/js/visitor-settings.js?v=4" <?= $pixelEnabled ? 'data-pixel="' . $pixelId . '"' : '' ?> defer></script>
