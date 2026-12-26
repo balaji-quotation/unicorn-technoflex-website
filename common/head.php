@@ -99,6 +99,7 @@ $previewSize = @getimagesize(dirname(__DIR__) . '/' . $previewImage);
     <link rel="preload" href="<?= $base ?>assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css?v=sitemap-1">
     <link rel="stylesheet" href="<?= $base ?>assets/css/visitor-settings.css?v=2">
-    <script src="<?= $base ?>assets/js/visitor-settings.js?v=4" <?= $pixelEnabled ? 'data-pixel="' . $pixelId . '"' : '' ?> defer></script>
-    <script src="<?= $base ?>assets/js/main.js?v=enquiry-security-2" defer></script>
+    <script src="<?= $base ?>assets/js/enquiry-language.js?v=1" data-translation-enabled="<?= is_readable(dirname(__DIR__, 2) . '/unicorn-translation.key') ? '1' : '0' ?>" defer></script>
+    <script src="<?= $base ?>assets/js/visitor-settings.js?v=5" <?= $pixelEnabled ? 'data-pixel="' . $pixelId . '"' : '' ?> defer></script>
+    <script src="<?= $base ?>assets/js/main.js?v=enquiry-language-1" defer></script>
   </head>

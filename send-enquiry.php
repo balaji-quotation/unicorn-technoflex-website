@@ -147,13 +147,49 @@ function reserveEnquiryQuota(string $email): void {
     }
 }
 
+// Only translate opted-in, non-confidential fields after CAPTCHA and rate limits.
+function translateEnquiryFields(array $fields): ?array {
+    $keyFile = dirname(__DIR__) . '/unicorn-translation.key';
+    if (!$fields || !function_exists('curl_init') || !is_readable($keyFile)) return null;
+    $key = trim((string) @file_get_contents($keyFile, false, null, 0, 512));
+    if (!preg_match('/^[A-Za-z0-9_-]{20,128}$/D', $key)) return null;
+    $payload = json_encode(['q' => array_values($fields), 'target' => 'en', 'format' => 'text'], JSON_UNESCAPED_UNICODE);
+    if ($payload === false || strlen($payload) > 32000) return null;
+    $curl = curl_init('https://translation.googleapis.com/language/translate/v2');
+    if ($curl === false) return null;
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true, CURLOPT_POSTFIELDS => $payload,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json; charset=UTF-8', 'X-Goog-Api-Key: ' . $key],
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 8,
+        CURLOPT_FOLLOWLOCATION => false,
+    ]);
+    $response = curl_exec($curl);
+    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    curl_close($curl);
+    if ($status !== 200 || !is_string($response)) return null;
+    $decoded = json_decode($response, true);
+    $translations = $decoded['data']['translations'] ?? null;
+    if (!is_array($translations) || count($translations) !== count($fields)) return null;
+    $result = [];
+    foreach (array_keys($fields) as $i => $field) {
+        $value = $translations[$i]['translatedText'] ?? null;
+        if (!is_string($value) || trim($value) === '' || preg_match('//u', $value) !== 1) return null;
+        $result[$field] = $value;
+    }
+    return $result;
+}
+
 $chat = $channel === 'chat';
 $recipient = $chat ? 'kishan@unicorntechnoflex.com' : (require __DIR__ . '/common/mail-settings.php');
 if (!filter_var($recipient, FILTER_VALIDATE_EMAIL)) stopRequest(503, 'Please return to the form and choose WhatsApp.');
 $emailInput = $_POST['email'] ?? '';
 $email = is_string($emailInput) && strlen($emailInput) <= 254 ? filter_var(trim($emailInput), FILTER_VALIDATE_EMAIL) : false;
 if (!$email || preg_match('/[\r\n]/', $email)) stopRequest(422, 'Enter a valid work email.');
-$lines = [];
+$languages = ['en'=>'English','de'=>'German','fr'=>'French','es'=>'Spanish','it'=>'Italian','nl'=>'Dutch','da'=>'Danish','sv'=>'Swedish','pl'=>'Polish','pt'=>'Portuguese','ru'=>'Russian','tr'=>'Turkish','ar'=>'Arabic','hi'=>'Hindi','gu'=>'Gujarati','bn'=>'Bengali','mr'=>'Marathi','ta'=>'Tamil','id'=>'Indonesian','ja'=>'Japanese','ko'=>'Korean','zh-CN'=>'Simplified Chinese','zh-TW'=>'Traditional Chinese'];
+$languageInput = $_POST['enquiry_language'] ?? 'en';
+$language = is_string($languageInput) && isset($languages[$languageInput]) ? $languageInput : 'en';
+$lines = ['Website language: ' . $languages[$language] . ' (' . $language . ')', 'Original enquiry:'];
+$translationFields = [];
 $required = $chat ? ['name','part','material','production_qty','conversation'] : ['name','company','country'];
 $fields = $chat ? ['name','email','part','production_qty','material','conversation'] : ['name','company','email','country','part','material','process','sample_qty','production_qty','destination','target_date','nda','message'];
 foreach ($fields as $key) {
@@ -176,8 +212,8 @@ foreach ($fields as $key) {
     }
     $value = trim($value);
     if (!$chat && in_array($key, ['sample_qty', 'production_qty'], true) && $value !== ''
-        && !preg_match('/[0-9]/', $value)
-        && !preg_match('/^(?:tbd|tbc|not sure|not decided|not known|unknown|n\/a|na|to be confirmed|to be decided|to be determined|on request|prototype|sample)$/i', $value)) {
+        && !preg_match('/\p{Nd}/u', $value)
+        && !preg_match('/^(?:tbd|tbc|not sure|not decided|not known|unknown|n\/a|na|to be confirmed|to be decided|to be determined|on request|prototype|sample|unbekannt|noch offen|noch nicht festgelegt|à confirmer|inconnu|à déterminer|por confirmar|desconocido|da confermare|sconosciuto|onbekend|nader te bepalen|okänt|ukendt|nieznane|a confirmar|неизвестно|belirsiz|غير معروف|未定|待定|未確認|미정|अज्ञात|અજ્ઞાત|অজানা|தெரியவில்லை|belum ditentukan)$/iu', $value)) {
         stopRequest(422, 'Enter an estimated quantity (for example 500 pcs), or TBD.');
     }
     if ($key === 'target_date' && $value !== '') {
@@ -191,10 +227,13 @@ foreach ($fields as $key) {
         stopRequest(422, 'Please review the NDA selection.');
     }
     if (in_array($key, $required, true) && trim($value) === '') stopRequest(422, 'Complete the required fields.');
-    if ($value !== '') $lines[] = ucfirst(str_replace('_', ' ', $key)) . ': ' . $value;
+    if ($value !== '') {
+        $lines[] = ucfirst(str_replace('_', ' ', $key)) . ': ' . $value;
+        if (in_array($key, ['part','material','sample_qty','production_qty','destination','message'], true)) $translationFields[$key] = $value;
+    }
 }
 $boundary = bin2hex(random_bytes(16));
-$body = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode(implode("\n", $lines)));
+$attachmentBody = '';
 $file = $_FILES['drawing'] ?? null;
 if ($file !== null && (!is_array($file) || !isset($file['error'], $file['size'], $file['tmp_name'])
     || !is_int($file['error']) || !is_int($file['size']) || !is_string($file['tmp_name']))) {
@@ -204,11 +243,32 @@ if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
     if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 5242880 || !is_uploaded_file($file['tmp_name'])) stopRequest(422, 'Attach a PDF drawing up to 5 MB.');
     $bytes = file_get_contents($file['tmp_name']);
     if (!is_string($bytes) || !str_starts_with($bytes, '%PDF-')) stopRequest(422, 'Please upload a PDF drawing.');
-    $body .= "--$boundary\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment; filename=\"drawing.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($bytes));
+    $attachmentBody .= "--$boundary\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment; filename=\"drawing.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($bytes));
 }
-$body .= "--$boundary--\r\n";
 verifyEnquiryTurnstile($chat);
 reserveEnquiryQuota($email);
+if (($_POST['translate_enquiry'] ?? '') === '1') {
+    if (($_POST['nda'] ?? '') === 'on') {
+        $lines[] = "\nEnglish translation skipped because an NDA was requested.";
+    } else {
+        try {
+            $translated = translateEnquiryFields($translationFields);
+        } catch (Throwable $error) {
+            // Translation is optional; never prevent original enquiry delivery.
+            $translated = null;
+        }
+        if ($translated !== null) {
+            $lines[] = "\nEnglish machine translation (reference only — verify technical specifications):";
+            foreach ($translated as $field => $value) {
+                $lines[] = ucfirst(str_replace('_', ' ', $field)) . ': ' . $value;
+            }
+        } else {
+            $lines[] = "\nEnglish translation unavailable; original enquiry preserved.";
+        }
+    }
+}
+$body = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode(implode("\n", $lines)));
+$body .= $attachmentBody . "--$boundary--\r\n";
 $headers = ['MIME-Version'=>'1.0','Content-Type'=>'multipart/mixed; boundary="'.$boundary.'"','Reply-To'=>$email];
 $subject = $chat ? 'Website chat enquiry | Unicorn Technoflex' : 'Component quotation enquiry';
 if ($chat) {

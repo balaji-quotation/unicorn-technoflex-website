@@ -133,6 +133,8 @@
   let requested = 'en';
   async function choose(code) {
     requested = code;
+    window.utfEnquiryLanguage?.set(code);
+    remember(code);
     if (code === 'en') {
       remember('en');
       for (const scope of new Set([path, '/'])) {

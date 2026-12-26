@@ -55,6 +55,7 @@ const verifyEnquiryHuman = (() => {
           widgetId = api.render(container, {
             sitekey,
             action,
+            language: window.utfEnquiryLanguage?.captchaLanguage() || 'auto',
             appearance: 'interaction-only',
             size: action === 'enquiry_chat' || container.clientWidth < 320 ? 'compact' : 'flexible',
             'response-field': false,
@@ -87,6 +88,10 @@ const verifyEnquiryHuman = (() => {
   };
 })();
 
+function enquiryStatus(el,key,message) {
+  if (window.utfEnquiryLanguage) window.utfEnquiryLanguage.status(el,key,message);
+  else if (el) el.textContent = message;
+}
 async function enquiryResponseError(response) {
   if ([403, 422, 429, 503].includes(response.status) &&
       (response.headers.get('Content-Type') || '').includes('text/plain')) {
@@ -125,26 +130,27 @@ async function enquiryResponseError(response) {
       if (!emailButton || emailButton.disabled) return;
       const status = document.getElementById('formStatus');
       emailButton.disabled = true;
-      if (status) status.textContent = 'Checking your submission…';
+      enquiryStatus(status,'checking','Checking your submission…');
       try {
         const token = await verifyEnquiryHuman(form, 'rfq_email', form.querySelector('.rfq-actions') || emailButton);
         if (!form.reportValidity()) {
-          if (status) status.textContent = 'Please review the highlighted fields and try again.';
+          enquiryStatus(status,'review','Please review the highlighted fields and try again.');
           return;
         }
         const data = new FormData(form);
         data.set('channel', 'email');
+        data.set('enquiry_language', window.utfEnquiryLanguage?.get() || 'en');
         data.set('cf-turnstile-response', token);
-        if (status) status.textContent = 'Sending your enquiry…';
+        enquiryStatus(status,'sending','Sending your enquiry…');
         const response = await fetch(form.action, {method:'POST', body:data});
         if (!response.ok) throw await enquiryResponseError(response);
         const result = (await response.text()).trim();
         if (result !== 'Your enquiry has been accepted for email delivery.') {
           throw new Error('We could not confirm your enquiry. Please retry or contact us on WhatsApp.');
         }
-        if (status) status.textContent = result;
+        enquiryStatus(status,'success',result);
       } catch (error) {
-        if (status) status.textContent = error instanceof Error ? error.message : 'Please retry or use WhatsApp.';
+        enquiryStatus(status,'retry',error instanceof Error ? error.message : 'Please retry or use WhatsApp.');
       } finally {
         emailButton.disabled = false;
       }
@@ -153,7 +159,7 @@ async function enquiryResponseError(response) {
     event.preventDefault();
     const fields = new FormData(form);
     const labels = {name:'Name', company:'Company', email:'Work email', country:'Country', part:'Part', material:'Material', 'process[]':'Process', sample_qty:'Sample quantity', production_qty:'Production quantity', destination:'Delivery location', target_date:'Target date', nda:'NDA requested', message:'Requirements'};
-    const lines = ['Quotation enquiry for Unicorn Technoflex'];
+    const lines = ['Quotation enquiry for Unicorn Technoflex', 'Website language: ' + (window.utfEnquiryLanguage?.get() || 'en')];
     for (const [key, label] of Object.entries(labels)) {
       const value = fields.getAll(key).join(', ').trim();
       if (value) lines.push(label + ': ' + (key === 'nda' ? 'Yes' : value));
@@ -226,18 +232,22 @@ if (whatsappWidget) {
   const log = document.querySelector('.enquiry-log');
   const input = replyForm.querySelector('input');
   const steps = [
-    ['part', 'Which component would you like us to quote?'],
-    ['production_qty', 'What production quantity should we review? An estimated batch size or annual volume is fine.'],
-    ['material', 'Which material grade does your drawing specify? If it is still under review, enter “To be confirmed”.']
+    ['part', 'Which component would you like us to quote?', 'part'],
+    ['production_qty', 'What production quantity should we review? An estimated batch size or annual volume is fine.', 'qty'],
+    ['material', 'Which material grade does your drawing specify? If it is still under review, enter “To be confirmed”.', 'material']
   ];
   let step = 0;
   replyForm.hidden = false;
   reviewForm.hidden = true;
 
-  function addMessage(message, buyer = false) {
+  function addMessage(message, buyer = false, key = '') {
     const line = document.createElement('p');
     line.textContent = message;
-    if (buyer) line.className = 'buyer-reply';
+    if (buyer) { line.className = 'buyer-reply'; line.dir = 'auto'; }
+    else if (key && window.utfEnquiryLanguage) {
+      window.utfEnquiryLanguage.mark(line,key);
+      line.textContent = window.utfEnquiryLanguage.t(key);
+    }
     log.append(line);
     log.scrollTop = log.scrollHeight;
   }
@@ -249,7 +259,7 @@ if (whatsappWidget) {
     input.value = '';
     addMessage(answer, true);
     if (/^(hi|hello|hey|good morning)[!. ]*$/i.test(answer)) {
-      addMessage(steps[step][1]);
+      addMessage(steps[step][1], false, steps[step][2]);
       input.focus();
       return;
     }
@@ -260,10 +270,10 @@ if (whatsappWidget) {
     reviewForm.append(field);
     step++;
     if (step < steps.length) {
-      addMessage(steps[step][1]);
+      addMessage(steps[step][1], false, steps[step][2]);
       input.focus();
     } else {
-      addMessage(contact ? 'Your component brief is ready. Add your name and work email to send these details and this conversation to our team for review.' : 'Your enquiry draft is ready. Open the quotation form to review your details.');
+      addMessage(contact ? 'Your component brief is ready. Add your name and work email to send these details and this conversation to our team for review.' : 'Your enquiry draft is ready. Open the quotation form to review your details.', false, 'ready');
       replyForm.hidden = true;
       reviewForm.hidden = false;
       if (contact) contact.hidden = false;
@@ -276,33 +286,35 @@ if (whatsappWidget) {
     const button = contact.querySelector('button');
     if (button.disabled) return;
     button.disabled = true;
-    status.textContent = 'Checking your submission…';
+    enquiryStatus(status,'checking','Checking your submission…');
     try {
       const token = await verifyEnquiryHuman(contact, 'enquiry_chat', button);
       if (!contact.reportValidity()) {
         button.disabled = false;
-        status.textContent = 'Please review your contact details and try again.';
+        enquiryStatus(status,'review','Please review your contact details and try again.');
         return;
       }
       const data = new FormData(contact);
       for (const [key, value] of new FormData(reviewForm)) data.set(key, value);
       data.set('channel', 'chat');
+      data.set('enquiry_language', window.utfEnquiryLanguage?.get() || 'en');
       data.set('cf-turnstile-response', token);
       data.set('conversation', Array.from(log.children, line => {
         const speaker = line.classList.contains('buyer-reply') ? 'Buyer' : 'Quotation assistant';
-        return speaker + ': ' + line.textContent;
+        const content = line.dataset.utfEnquiryKey ? (window.utfEnquiryLanguage?.t(line.dataset.utfEnquiryKey,'en') || line.textContent) : line.textContent;
+        return speaker + ': ' + content;
       }).join('\n\n'));
-      status.textContent = 'Submitting your enquiry…';
+      enquiryStatus(status,'sending','Submitting your enquiry…');
       const response = await fetch(contact.action, { method: 'POST', body: data });
       if (!response.ok) throw await enquiryResponseError(response);
       const result = await response.json();
       if (!result.accepted) throw new Error('Submission unconfirmed');
       contact.hidden = true;
       reviewForm.hidden = true;
-      status.textContent = 'Thank you. Your enquiry has been accepted for email delivery. Our team can reply to the address you provided.';
+      enquiryStatus(status,'success','Thank you. Your enquiry has been accepted for email delivery. Our team can reply to the address you provided.');
     } catch (error) {
       button.disabled = false;
-      status.textContent = error instanceof Error ? error.message : 'We could not confirm submission. Please retry or contact Kishan on WhatsApp.';
+      enquiryStatus(status,'retry',error instanceof Error ? error.message : 'We could not confirm submission. Please retry or contact Kishan on WhatsApp.');
     }
   });
 
