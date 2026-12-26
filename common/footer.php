@@ -103,6 +103,7 @@
       <button type="submit">Reply</button>
     </form>
     <form class="enquiry-contact" action="<?= $base ?>send-enquiry.php" method="post" hidden>
+      <div hidden aria-hidden="true"><label>Leave this field blank <input type="text" name="website_url" value="" tabindex="-1" autocomplete="off"></label></div>
       <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
       <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
       <button type="submit">Send enquiry to Unicorn Technoflex</button>

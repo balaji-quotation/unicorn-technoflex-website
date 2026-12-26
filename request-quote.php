@@ -46,17 +46,18 @@ $common = __DIR__ . '/common/';
 </style><section class="section grid-paper"><div class="container quote-layout rfq-layout"><aside class="rfq-aside">
           <figure class="rfq-photo"><img src="assets/img/processes/cnc-machining.webp" alt="CNC milling machines at the workshop"><figcaption>Precision machining</figcaption></figure><div class="rfq-info"><h2>Prepare your RFQ</h2><ul class="check-list"><li>Drawing and revision number</li><li>Material grade and specifications</li><li>Sample and production quantities</li><li>Critical tolerances and inspection requirements</li><li>Delivery destination and target date</li></ul><a href="resources/drawing-submission-guide.php">Drawing submission guide →</a></div><div class="rfq-info"><h2>Contact our team</h2><p>Need help with a component or manufacturing process?</p><p><a href="mailto:kishan@unicorntechnoflex.com">kishan@unicorntechnoflex.com</a></p><p><a href="tel:+919727201111">+91 97272 01111</a></p><a href="quality/certificates-documents.php">Certificates &amp; Documents →</a></div></aside>
           <form method="post" action="send-enquiry.php" enctype="multipart/form-data" id="quoteForm" class="quote-form">
+            <div hidden aria-hidden="true"><label>Leave this field blank <input type="text" name="website_url" value="" tabindex="-1" autocomplete="off"></label></div>
             <h2>Your enquiry</h2><p class="rfq-note">Fields marked * are required. Other details help our team review your requirement.</p><h3 class="rfq-step">01 / Contact details</h3>
             <div class="form-row">
-              <label>Name * <input required name="name" autocomplete="name">
+              <label>Name * <input required name="name" autocomplete="name" maxlength="120">
               </label>
-              <label>Company * <input required name="company" autocomplete="organization">
+              <label>Company * <input required name="company" autocomplete="organization" maxlength="200">
               </label>
             </div>
             <div class="form-row">
-              <label>Work email * <input required type="email" name="email" autocomplete="email">
+              <label>Work email * <input required type="email" name="email" autocomplete="email" maxlength="254">
               </label>
-              <label>Country * <input required name="country" autocomplete="country-name">
+              <label>Country * <input required name="country" autocomplete="country-name" maxlength="120">
               </label>
             </div>
             <h3 class="rfq-step">02 / Component requirements</h3><div class="form-row">
@@ -81,21 +82,21 @@ $common = __DIR__ . '/common/';
               </div>
             </fieldset>
             <h3 class="rfq-step">03 / Quantity &amp; delivery</h3><div class="form-row">
-              <label>Sample quantity <input name="sample_qty" inputmode="numeric">
+              <label>Sample quantity <input name="sample_qty" inputmode="numeric" maxlength="120">
               </label>
-              <label>Production quantity <input name="production_qty" value="<?= enquiryValue('production_qty') ?>" inputmode="numeric">
+              <label>Production quantity <input name="production_qty" value="<?= enquiryValue('production_qty') ?>" inputmode="numeric" maxlength="250">
               </label>
             </div>
             <div class="form-row">
               <label>Delivery location <input name="destination">
               </label>
-              <label>Target date <input name="target_date" type="date">
+              <label>Target date <input name="target_date" type="date" min="<?= (new DateTimeImmutable('today', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d') ?>">
               </label>
             </div>
             
             <h3 class="rfq-step">04 / Drawings &amp; submission</h3><label class="check-agree">
               <input type="checkbox" name="nda"> I need an NDA / confidential drawing handling before sharing files.</label>
-            <label>Additional requirements <textarea name="message" rows="4"></textarea>
+            <label>Additional requirements <textarea name="message" rows="4" maxlength="6000"></textarea>
             </label>
             <?php if (filter_var(require __DIR__ . '/common/mail-settings.php', FILTER_VALIDATE_EMAIL)): ?>
             <label>Drawing for email (PDF, up to 5 MB)<input type="file" name="drawing" accept="application/pdf"></label>
