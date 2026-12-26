@@ -1,3 +1,101 @@
+// Load Turnstile only when a visitor submits an email enquiry.
+const verifyEnquiryHuman = (() => {
+  const sitekey = '0x4AAAAAAHCHQ2l2Gh78KYl8';
+  let loading;
+  function getApi() {
+    if (window.turnstile && typeof window.turnstile.render === 'function') {
+      return Promise.resolve(window.turnstile);
+    }
+    if (!loading) {
+      loading = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        const timer = window.setTimeout(fail, 15000);
+        function fail() {
+          window.clearTimeout(timer);
+          script.remove();
+          reject(new Error('Security check could not load. Please retry or use WhatsApp.'));
+        }
+        script.addEventListener('error', fail, {once:true});
+        script.addEventListener('load', () => {
+          if (!window.turnstile || typeof window.turnstile.render !== 'function') {
+            fail();
+            return;
+          }
+          window.clearTimeout(timer);
+          resolve(window.turnstile);
+        }, {once:true});
+        document.head.append(script);
+      }).catch(error => {
+        loading = undefined;
+        throw error;
+      });
+    }
+    return loading;
+  }
+  return async (form, action, anchor) => {
+    const api = await getApi();
+    const container = document.createElement('div');
+    container.className = 'utf-enquiry-security';
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(container, anchor);
+    else form.append(container);
+    let widgetId;
+    try {
+      return await new Promise((resolve, reject) => {
+        const timeout = window.setTimeout(() => fail('Security check timed out. Please retry or use WhatsApp.'), 120000);
+        let finished = false;
+        function fail(message) {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timeout);
+          reject(new Error(message));
+        }
+        try {
+          widgetId = api.render(container, {
+            sitekey,
+            action,
+            appearance: 'interaction-only',
+            size: action === 'enquiry_chat' || container.clientWidth < 320 ? 'compact' : 'flexible',
+            'response-field': false,
+            retry: 'never',
+            'refresh-expired': 'never',
+            callback(token) {
+              if (finished) return;
+              if (!token) { fail('Security check failed. Please retry.'); return; }
+              finished = true;
+              window.clearTimeout(timeout);
+              resolve(token);
+            },
+            'error-callback': () => {
+              fail('Security check could not complete. Please retry or use WhatsApp.');
+              return true;
+            },
+            'expired-callback': () => fail('Security check expired. Please retry.'),
+            'timeout-callback': () => fail('Security check timed out. Please retry.')
+          });
+        } catch {
+          fail('Security check could not start. Please retry or use WhatsApp.');
+        }
+      });
+    } finally {
+      try {
+        if (widgetId !== undefined) api.remove(widgetId);
+      } catch { /* widget already removed */ }
+      container.remove();
+    }
+  };
+})();
+
+async function enquiryResponseError(response) {
+  if ([403, 422, 429, 503].includes(response.status) &&
+      (response.headers.get('Content-Type') || '').includes('text/plain')) {
+    const message = (await response.text()).trim();
+    if (message && message.length <= 300) return new Error(message);
+  }
+  return new Error('We could not confirm your enquiry. Please retry or contact us on WhatsApp.');
+}
+
 (() => {
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('mainNav');
@@ -20,8 +118,38 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   const form = document.getElementById('quoteForm');
-  if (form) form.addEventListener('submit', event => {
-    if (event.submitter?.value === 'email') return;
+  if (form) form.addEventListener('submit', async event => {
+    const emailButton = form.querySelector('button[name="channel"][value="email"]');
+    if (event.submitter?.value === 'email' || (!event.submitter && emailButton)) {
+      event.preventDefault();
+      if (!emailButton || emailButton.disabled) return;
+      const status = document.getElementById('formStatus');
+      emailButton.disabled = true;
+      if (status) status.textContent = 'Checking your submission…';
+      try {
+        const token = await verifyEnquiryHuman(form, 'rfq_email', form.querySelector('.rfq-actions') || emailButton);
+        if (!form.reportValidity()) {
+          if (status) status.textContent = 'Please review the highlighted fields and try again.';
+          return;
+        }
+        const data = new FormData(form);
+        data.set('channel', 'email');
+        data.set('cf-turnstile-response', token);
+        if (status) status.textContent = 'Sending your enquiry…';
+        const response = await fetch(form.action, {method:'POST', body:data});
+        if (!response.ok) throw await enquiryResponseError(response);
+        const result = (await response.text()).trim();
+        if (result !== 'Your enquiry has been accepted for email delivery.') {
+          throw new Error('We could not confirm your enquiry. Please retry or contact us on WhatsApp.');
+        }
+        if (status) status.textContent = result;
+      } catch (error) {
+        if (status) status.textContent = error instanceof Error ? error.message : 'Please retry or use WhatsApp.';
+      } finally {
+        emailButton.disabled = false;
+      }
+      return;
+    }
     event.preventDefault();
     const fields = new FormData(form);
     const labels = {name:'Name', company:'Company', email:'Work email', country:'Country', part:'Part', material:'Material', 'process[]':'Process', sample_qty:'Sample quantity', production_qty:'Production quantity', destination:'Delivery location', target_date:'Target date', nda:'NDA requested', message:'Requirements'};
@@ -148,25 +276,33 @@ if (whatsappWidget) {
     const button = contact.querySelector('button');
     if (button.disabled) return;
     button.disabled = true;
-    status.textContent = 'Submitting your enquiry…';
-    const data = new FormData(contact);
-    for (const [key, value] of new FormData(reviewForm)) data.set(key, value);
-    data.set('channel', 'chat');
-    data.set('conversation', Array.from(log.children, line => {
-      const speaker = line.classList.contains('buyer-reply') ? 'Buyer' : 'Quotation assistant';
-      return speaker + ': ' + line.textContent;
-    }).join('\n\n'));
+    status.textContent = 'Checking your submission…';
     try {
+      const token = await verifyEnquiryHuman(contact, 'enquiry_chat', button);
+      if (!contact.reportValidity()) {
+        button.disabled = false;
+        status.textContent = 'Please review your contact details and try again.';
+        return;
+      }
+      const data = new FormData(contact);
+      for (const [key, value] of new FormData(reviewForm)) data.set(key, value);
+      data.set('channel', 'chat');
+      data.set('cf-turnstile-response', token);
+      data.set('conversation', Array.from(log.children, line => {
+        const speaker = line.classList.contains('buyer-reply') ? 'Buyer' : 'Quotation assistant';
+        return speaker + ': ' + line.textContent;
+      }).join('\n\n'));
+      status.textContent = 'Submitting your enquiry…';
       const response = await fetch(contact.action, { method: 'POST', body: data });
-      if (!response.ok) throw new Error('Submission failed');
+      if (!response.ok) throw await enquiryResponseError(response);
       const result = await response.json();
       if (!result.accepted) throw new Error('Submission unconfirmed');
       contact.hidden = true;
       reviewForm.hidden = true;
       status.textContent = 'Thank you. Your enquiry has been accepted for email delivery. Our team can reply to the address you provided.';
-    } catch {
+    } catch (error) {
       button.disabled = false;
-      status.textContent = 'We could not confirm submission. Your details are still here. Please retry or contact Kishan on WhatsApp.';
+      status.textContent = error instanceof Error ? error.message : 'We could not confirm submission. Please retry or contact Kishan on WhatsApp.';
     }
   });
 

@@ -100,5 +100,5 @@ $previewSize = @getimagesize(dirname(__DIR__) . '/' . $previewImage);
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css?v=sitemap-1">
     <link rel="stylesheet" href="<?= $base ?>assets/css/visitor-settings.css?v=2">
     <script src="<?= $base ?>assets/js/visitor-settings.js?v=4" <?= $pixelEnabled ? 'data-pixel="' . $pixelId . '"' : '' ?> defer></script>
-    <script src="<?= $base ?>assets/js/main.js?v=search-1" defer></script>
+    <script src="<?= $base ?>assets/js/main.js?v=enquiry-security-2" defer></script>
   </head>

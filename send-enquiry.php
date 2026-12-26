@@ -25,6 +25,61 @@ if (!in_array($channel, ['email', 'chat'], true)) {
     stopRequest(422, 'Please choose a valid submission method.');
 }
 
+
+// Mandatory server-side Turnstile check. The secret lives outside public_html.
+function verifyEnquiryTurnstile(bool $chat): void {
+    $token = $_POST['cf-turnstile-response'] ?? '';
+    if (!is_string($token) || trim($token) === '' || strlen($token) > 2048) {
+        stopRequest(422, 'Please complete the security check on the website and submit again.');
+    }
+    $secretPath = dirname(__DIR__) . '/unicorn-turnstile.secret';
+    $secret = is_readable($secretPath) ? @file_get_contents($secretPath, false, null, 0, 512) : false;
+    $secret = is_string($secret) ? trim($secret) : '';
+    if ($secret === '' || strlen($secret) > 256 || !function_exists('curl_init')) {
+        error_log('Turnstile: private secret or cURL is unavailable.');
+        stopRequest(503, 'Email verification is temporarily unavailable. Please contact us on WhatsApp.');
+    }
+    $curl = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    if ($curl === false) {
+        stopRequest(503, 'Email verification is temporarily unavailable. Please use WhatsApp.');
+    }
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query(['secret' => $secret, 'response' => $token]),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded', 'Accept: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 12,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_FOLLOWLOCATION => false,
+    ]);
+    $raw = curl_exec($curl);
+    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    curl_close($curl);
+    if (!is_string($raw) || $status !== 200) {
+        error_log('Turnstile: verification endpoint unavailable (HTTP ' . $status . ').');
+        stopRequest(503, 'Email verification is temporarily unavailable. Please retry or use WhatsApp.');
+    }
+    $result = json_decode($raw, true);
+    if (!is_array($result)) {
+        error_log('Turnstile: invalid verification response.');
+        stopRequest(503, 'Email verification is temporarily unavailable. Please retry or use WhatsApp.');
+    }
+    $errors = $result['error-codes'] ?? [];
+    if (is_array($errors) && (in_array('invalid-input-secret', $errors, true) ||
+        in_array('missing-input-secret', $errors, true) || in_array('internal-error', $errors, true))) {
+        error_log('Turnstile: verification configuration or service error.');
+        stopRequest(503, 'Email verification is temporarily unavailable. Please contact us on WhatsApp.');
+    }
+    $expectedAction = $chat ? 'enquiry_chat' : 'rfq_email';
+    if (($result['success'] ?? false) !== true
+        || !in_array($result['hostname'] ?? '', ['unicorntechnoflex.com', 'www.unicorntechnoflex.com'], true)
+        || ($result['action'] ?? '') !== $expectedAction) {
+        stopRequest(422, 'Security verification failed or expired. Please retry the enquiry.');
+    }
+}
+
 // Bound email delivery attempts using a short rolling window and a private
 // temporary directory. Never trust client-supplied forwarding headers.
 function reserveEnquiryQuota(string $email): void {
@@ -152,6 +207,7 @@ if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
     $body .= "--$boundary\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment; filename=\"drawing.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($bytes));
 }
 $body .= "--$boundary--\r\n";
+verifyEnquiryTurnstile($chat);
 reserveEnquiryQuota($email);
 $headers = ['MIME-Version'=>'1.0','Content-Type'=>'multipart/mixed; boundary="'.$boundary.'"','Reply-To'=>$email];
 $subject = $chat ? 'Website chat enquiry | Unicorn Technoflex' : 'Component quotation enquiry';
