@@ -218,7 +218,17 @@ if ($chat) {
         $password = rtrim((string) file_get_contents($localSecret), "\r\n");
     }
     if (!$password || !function_exists('curl_init')) {
-        stopRequest(503, 'Email service is not configured.');
+        // cPanel has a local mail transport, so no separate SMTP password is
+        // needed when the host's PHP mail service is available.
+        $chatHeaders = $headers;
+        $chatHeaders['From'] = 'Unicorn Technoflex <' . $recipient . '>';
+        if (!function_exists('mail') || !@mail($recipient, $subject, $body, $chatHeaders)) {
+            error_log('Chat enquiry: local mail transport rejected the message.');
+            stopRequest(503, 'Email submission failed. Please retry or contact us on WhatsApp.');
+        }
+        header('Content-Type: application/json; charset=UTF-8');
+        echo json_encode(['accepted' => true]);
+        exit;
     }
 
     $message = fopen('php://temp', 'w+b');
